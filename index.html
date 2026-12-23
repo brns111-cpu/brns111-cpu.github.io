@@ -328,44 +328,6 @@ body:has(#app:not([hidden]) #vp.fs){overflow:hidden}
 .sibv .mdh{margin:6px 0 2px;font-weight:700;color:var(--ga,#1d6848)}
 .sibv .sb{display:inline-block;margin:3px;border:1px solid #cfe0d4;border-radius:12px;padding:5px 10px;background:#fff;font:inherit}
 .sibv button.sb{cursor:pointer}
-.brc{border:1px solid #cfe0d4;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff;line-height:1.8}
-.brc small{display:block;opacity:.8}
-.sgbox .sb{display:block;width:100%;text-align:right;margin:3px 0;border:1px solid #cfe0d4;border-radius:10px;padding:6px 10px;background:#fff;font:inherit;cursor:pointer}
-#pa .bsec{page-break-after:always;break-after:page}
-#pa .bsec:last-of-type{page-break-after:auto;break-after:auto}
-#pa .bfit{display:flex;justify-content:center;overflow:hidden;width:100%}
-#pa .bsc{flex:none;width:max-content;transform-origin:top center}
-#pa .btree,#pa .btree ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;position:relative;direction:rtl}
-#pa .btree ul{padding-top:14px}
-#pa .btree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:14px 5px 0}
-#pa .btree>li{padding-top:0}
-#pa .btree ul::before{content:'';position:absolute;top:0;left:50%;border-left:1.5px solid #444;height:14px}
-#pa .btree li::before,#pa .btree li::after{content:'';position:absolute;top:0;width:50%;height:14px;border-top:1.5px solid #444}
-#pa .btree li::before{right:50%}
-#pa .btree li::after{left:50%;border-left:1.5px solid #444}
-#pa .btree>li::before,#pa .btree>li::after,#pa .btree li:only-child::before,#pa .btree li:only-child::after{display:none}
-#pa .btree li:first-child::after{border:0 none}
-#pa .btree li:first-child::before{border-right:1.5px solid #444;border-radius:0 6px 0 0}
-#pa .btree li:last-child::before{border:0 none}
-#pa .btree li:last-child::after{border-left:1.5px solid #444;border-radius:6px 0 0 0}
-#pa .bx{border:1.5px solid #333;border-radius:6px;padding:3px 6px;min-width:74px;max-width:132px;text-align:center;font-size:11px;line-height:1.5;background:#fff;color:#000;white-space:normal;word-break:normal;overflow-wrap:normal}
-#pa .bx small{display:block;color:#555;font-size:10px}
-#pa .reg3{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 14px}
-#pa .reg3 th,#pa .reg3 td{border:1px solid #888;padding:3px 6px}
-#pa .reg3 th{background:#e8e8e8}
-#pa .reg3 td:nth-child(2),#pa .reg3 td:nth-child(3){text-align:center;direction:ltr;white-space:nowrap;width:1%}
-#pa .reg3 thead{display:table-header-group}
-#pa .reg3 tr{page-break-inside:avoid}
-.vbn{margin:10px 0;border:2px solid #c9a227;border-radius:18px;background:linear-gradient(135deg,#0f5132,#157347);color:#fff;padding:10px 12px;cursor:pointer;box-shadow:0 0 0 0 rgba(201,162,39,.6);animation:vgl 2.4s infinite}
-.vbn .vhd{font-weight:700;color:#f3d77a;font-size:14px;margin-bottom:6px}
-.vbn .vrow{display:flex;gap:12px;align-items:center}
-.vbn .vth{position:relative;flex:none;width:64px;height:112px;border-radius:12px;background:#0a3d26;overflow:hidden;border:2px solid #f3d77a}
-.vbn .vth img{width:100%;height:100%;object-fit:cover;display:block}
-.vbn .vpl{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:#c9a227;color:#0f5132;display:flex;align-items:center;justify-content:center;font-size:16px}
-.vbn .vtx{display:flex;flex-direction:column;gap:3px;line-height:1.5}
-.vbn .vtx b{font-size:17px}.vbn .vtx span{font-size:13px;opacity:.9}.vbn .vedit{margin-top:8px;background:#fff;color:#0f5132;border:0;border-radius:10px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-.vbn .vtx em{font-style:normal;color:#f3d77a;font-size:13px;font-weight:700}
-@keyframes vgl{0%{box-shadow:0 0 0 0 rgba(201,162,39,.55)}70%{box-shadow:0 0 0 12px rgba(201,162,39,0)}100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}}
 </style>
 <style id="pgs"></style>
 <style id="sx-merge">
@@ -436,7 +398,6 @@ body:has(#app:not([hidden]) #vp.fs){overflow:hidden}
 <label>كلمة المرور / الكود<input id="lp" type="password" autocomplete="current-password"></label>
 <p id="le" style="color:#a22"></p><button class="btn" style="width:100%">دخول</button></form>
 <button type="button" id="rq" style="width:100%;margin-top:10px;padding:10px">📲 طلب كود الدخول عبر واتساب</button>
-  <div id="vlogbox" style="margin-top:12px"></div>
 <button type="button" id="gst" hidden style="width:100%;margin-top:10px;padding:10px">👤 الدخول كضيف</button>
 <p class="sub" style="text-align:center">اسم المستخدم لعضو العائلة: سنة الميلاد. الكود يمنحه لك المدير.</p></div>
 <div id="app" hidden>
@@ -470,8 +431,8 @@ const note=t=>addDoc(collection(fs,'notes'),{t,d:Date.now()});
 const TABS=[['tree','الشجرة'],['people','الأفراد'],['council','مجلس العائلة'],['news','المناسبات والأخبار'],['polls','الاستفتاءات'],['memory','ذاكرة العائلة'],['wa','مجموعة واتساب'],['mediation','لجنة الإصلاح والوساطة'],['dir','دليل الأفراد والمهارات'],['assist','المساعد العائلي'],['forms','الأكواد والنماذج'],['guide','دليل الاستخدام'],['rep','الكشوف'],['stats','التقارير والإحصائيات'],['backup','النسخ الاحتياطي'],['log','سجل التعديلات']];
 const TC={tree:'#2e7d5b',people:'#237b8a',council:'#3b57a5',news:'#c26d0e',polls:'#7b4fb0',memory:'#b5533c',wa:'#1f9d57',mediation:'#2f7aa3',dir:'#55803a',forms:'#5d6d7e',guide:'#259082',rep:'#8a6a3f',stats:'#7a5c2e',backup:'#3f6b8a',log:'#6f757d'};
 let GS={on:false,tabs:[]},chk=false,gUn=null;
-const GUESTOK=['tree'];
-const vis=k=>S&&S.guest?k=='tree':k=='mediation'?can('mediation'):k=='wa'?can('wa'):k=='rep'?adm():k=='stats'?SL()>0:k=='backup'?adm():k=='log'?S.role!='member':true;
+const GUESTOK=['tree','people','council','news','polls','memory','dir','assist','guide'];
+const vis=k=>S&&S.guest?(GUESTOK.includes(k)&&(GS.tabs||[]).includes(k)):k=='mediation'?can('mediation'):k=='wa'?can('wa'):k=='rep'?adm():k=='stats'?SL()>0:k=='backup'?adm():k=='log'?S.role!='member':true;
 function watchGuest(){if(gUn)gUn();gUn=onSnapshot(doc(fs,'settings','guest'),d=>{const x=d.exists()?d.data():{};GS={on:!!x.on,tabs:x.tabs||[]};const b=$('#gst');if(b)b.hidden=!GS.on;if(S&&S.guest){if(!GS.on){signOut(auth).then(()=>location.reload())}else render()}else if(S)ui()},()=>{const b=$('#gst');if(b)b.hidden=true})}
 const PERMS=[['council','مجلس العائلة'],['news','المناسبات والأخبار'],['mediation','الإصلاح والوساطة'],['forms','النماذج'],['people','تعديل بيانات الأفراد'],['ads','إعلانات الدليل'],['polls','الاستفتاءات'],['memory','مراجعة الذاكرة'],['wa','طلبات انضمام واتساب']];
 /* دخول وبيانات */
@@ -480,8 +441,6 @@ const rebuild=()=>db.persons.forEach(p=>Object.assign(p,db.sens[p.id]||{}));
 const sub=(n,f)=>subs.push(onSnapshot(collection(fs,n),q=>{f(q.docs.map(d=>({id:d.id,...d.data()})));ui()},e=>console.warn(n,e.code)));
 function listen(){
 sub('persons',a=>{db.persons=a;rebuild();if(S.role=='admin'&&!a.length&&!seeded){seeded=true;setDoc(doc(fs,'persons','root'),{name:'سالم',parent:null,alive:true})}});
-if(SL()>0)sub('branches',a=>{db.br=a;brRefresh()});
-if(!S.guest)sub('vidmeta',a=>{db.vm={};a.forEach(x=>{db.vm[x.id]=x})});
 if(!S.guest){const mdq=S.role=='admin'?collection(fs,'mdaughters'):(S.pid?query(collection(fs,'mdaughters'),where('fatherPid','==',S.pid)):null);if(mdq)subs.push(onSnapshot(mdq,x=>{db.md=x.docs.map(d=>({id:d.id,...d.data()}));ui()},e=>console.warn('md',e.code)))}
 sub('posts',a=>{db.posts={council:[],news:[],mediation:[],forms:[],ads:[]};if(S.role=='admin'){const old=a.filter(p=>p.k=='mediation');if(old.length){const b=writeBatch(fs);old.forEach(p=>{const{id,...d}=p;b.set(doc(fs,'posts_med',id),d);b.delete(doc(fs,'posts',id))});b.commit().catch(()=>{})}}a.sort((x,y)=>y.ts-x.ts).forEach(p=>{if(p.k!='mediation')db.posts[p.k]?.push(p)});db.posts.mediation=db.med});
 if(can('mediation'))sub('posts_med',a=>{db.med=a.sort((x,y)=>y.ts-x.ts);db.posts.mediation=db.med});
@@ -535,43 +494,9 @@ forms:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&
 guide:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80',
 rep:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80',stats:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80',backup:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80',
 log:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80'};
-const VID={login:['كيف أدخل الموقع؟','v-login.mp4'],tree:['الشجرة','v-tree.mp4'],people:['الأفراد','v-people.mp4'],profile:['ملفي الشخصي','v-profile.mp4'],council:['مجلس العائلة','v-council.mp4'],news:['المناسبات والأخبار','v-news.mp4'],polls:['الاستفتاءات','v-polls.mp4'],memory:['ذاكرة العائلة','v-memory.mp4'],wa:['مجموعة واتساب','v-wa.mp4'],dir:['دليل الأفراد والمهارات','v-dir.mp4'],assist:['المساعد العائلي','v-assist.mp4']};
-const VCH=524288,VMAX=9000000;let VUP=null;const VCACHE={};
-const vidB64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-const vidUnb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-async function vidSplit(f){const n=Math.ceil(f.size/VCH),o=[];for(let i=0;i<n;i++)o.push(vidB64(new Uint8Array(await f.slice(i*VCH,(i+1)*VCH).arrayBuffer())));return o}
-const vidJoin=(p,t)=>new Blob(p.map(vidUnb64),{type:t||'video/mp4'});
-const vidYT=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);return m?m[1]:null};
-const vidTag=u=>`<video src="${u}" controls playsinline preload="metadata" style="width:100%;max-height:68vh;border-radius:12px;background:#000"></video>`;
-const vidEmbed=u=>{const y=vidYT(u);if(y)return `<iframe src="https://www.youtube.com/embed/${y}" style="width:100%;height:60vh;border:0;border-radius:12px" allowfullscreen></iframe>`;if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return vidTag(esc(u));return `<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">فتح الفيديو في نافذة جديدة</a></p>`};
-async function vidBlobUrl(k,m){const key=k+'@'+m.rev;if(VCACHE[key])return VCACHE[key];const s=await getDocs(query(collection(fs,'vidchunks'),where('k','==',k)));const rows=s.docs.map(d=>d.data()).filter(x=>x.rev==m.rev).sort((a,b)=>a.i-b.i);if(rows.length!=m.n)throw new Error('الفيديو غير مكتمل ('+rows.length+'/'+m.n+')');return VCACHE[key]=URL.createObjectURL(vidJoin(rows.map(x=>x.d),m.type))}
-const vidDur=f=>new Promise(r=>{try{const v=document.createElement('video');v.preload='metadata';const u=URL.createObjectURL(f);v.onloadedmetadata=()=>{try{URL.revokeObjectURL(u)}catch(_){}r(v.duration||0)};v.onerror=()=>r(0);setTimeout(()=>r(0),6000);v.src=u}catch(_){r(0)}});
-function vidAdmin(){const rows=Object.keys(VID).map(k=>{const m=(db.vm||{})[k],st=m?(m.url?'رابط':'مرفوع ('+Math.round((m.size||0)/1024)+' ك.ب)'):'الافتراضي';return `<div class="brc"><b>${esc(VID[k][0])}</b><small>الحالة: ${st}</small><div class="row"><button data-a="vidup" data-i="${k}">📤 رفع فيديو</button><button data-a="vidlk" data-i="${k}">🔗 رابط</button>${m?`<button data-a="vidrs" data-i="${k}">↩ الافتراضي</button>`:''}<button data-a="vid" data-i="${k}">▶ معاينة</button></div></div>`}).join('');md(`<h3>🎬 فيديوهات الشرح</h3><p class="sub">ارفع فيديو لكل قسم (من 45 إلى 60 ثانية)، والحد الأقصى للملف 9 ميغابايت. إن كان أكبر فأرسله لنفسك على واتساب ثم نزّله فيصغر حجمه، أو ضع رابط يوتيوب. الفيديو المرفوع يحل محل الافتراضي ويمكنك الرجوع إليه.</p><div class="sgbox" style="max-height:60vh">${rows}</div><div class="row"><button data-a="cl">إغلاق</button></div>`)}
-function vidUp(k){if(!VID[k])return;VUP=k;md(`<h3>📤 رفع فيديو: ${esc(VID[k][0])}</h3><label>اختر الفيديو (MP4، من 45 إلى 60 ثانية، حتى 9 ميغابايت)<input id="vidf" type="file" accept="video/*"></label><p id="vidp" class="sub"></p><div class="row"><button data-a="vidm">رجوع</button></div>`)}
-async function vidUpload(k,f){const p=$('#vidp'),say=t=>{if(p)p.textContent=t};if(!f||!VID[k]||!adm())return;
-if(!/^video\//.test(f.type||'')){alert('اختر ملف فيديو');return}
-if(f.size>VMAX){alert('حجم الفيديو '+(f.size/1048576).toFixed(1)+' ميغابايت وهو أكبر من الحد (9). أرسله لنفسك على واتساب ثم نزّله فيصغر، أو استعمل رابطاً.');return}
-const dur=await vidDur(f);if(dur&&(dur<30||dur>90)&&!confirm('مدة الفيديو '+Math.round(dur)+' ثانية، والموصى بها من 45 إلى 60. هل تتابع؟'))return;
-try{say('جارٍ التجهيز…');const parts=await vidSplit(f),rev=Date.now(),old=(db.vm||{})[k];for(let i=0;i<parts.length;i++){say('جارٍ الرفع '+(i+1)+' من '+parts.length);await setDoc(doc(fs,'vidchunks',k+'_'+i),{k,i,rev,d:parts[i]})}
-await setDoc(doc(fs,'vidmeta',k),{name:f.name||'video',type:f.type||'video/mp4',size:f.size,n:parts.length,rev,dur:Math.round(dur||0),ts:Date.now(),by:S.uid});
-if(old&&old.n>parts.length)for(let i=parts.length;i<old.n;i++)await deleteDoc(doc(fs,'vidchunks',k+'_'+i)).catch(()=>{});
-db.vm=db.vm||{};db.vm[k]={id:k,type:f.type||'video/mp4',size:f.size,n:parts.length,rev};lg('رفع فيديو شرح: '+VID[k][0]);toast('تم رفع الفيديو');vidAdmin()}catch(e){alert('تعذّر الرفع: '+(e&&e.code||e&&e.message||e)+(e&&e.code=='permission-denied'?'\nأضف قواعد vidmeta وvidchunks في Firebase (راجع الملف المرفق).':''))}}
-async function vidClear(k){const s=await getDocs(query(collection(fs,'vidchunks'),where('k','==',k)));for(const d of s.docs)await deleteDoc(d.ref)}
-function vidLink(k){if(!VID[k])return;fm('رابط فيديو: '+VID[k][0],[{k:'u',l:'رابط الفيديو (يوتيوب أو رابط مباشر لملف mp4) يبدأ بـ https://',v:((db.vm||{})[k]||{}).url||''}],async d=>{const u=String(d.u||'').trim();if(!/^https:\/\/\S+$/.test(u)){alert('الرابط يجب أن يبدأ بـ https://');return}await vidClear(k);await setDoc(doc(fs,'vidmeta',k),{url:u,rev:Date.now(),ts:Date.now(),by:S.uid});db.vm=db.vm||{};db.vm[k]={id:k,url:u};lg('ربط فيديو شرح: '+VID[k][0]);cl();vidAdmin()})}
-async function vidReset(k){if(!confirm('الرجوع إلى الفيديو الافتراضي لهذا القسم؟'))return;try{await vidClear(k);await deleteDoc(doc(fs,'vidmeta',k));if(db.vm)delete db.vm[k];lg('استعادة فيديو الشرح الافتراضي: '+VID[k][0]);vidAdmin()}catch(e){alert('تعذّر: '+(e&&e.code||e))}}
-document.addEventListener('change',e=>{if(e.target.id=='vidf')vidUpload(VUP,e.target.files&&e.target.files[0])});
-const vidSeen=new Set();
-const vidBanner=(k,id)=>{const v=VID[k];return `<div class="vbn"${id?` id="${id}"`:` data-a="vid" data-i="${k}"`}><div class="vhd">🎬 ركن الشرح — شاهد قبل أن تبدأ</div><div class="vrow"><div class="vth"><img src="p-${k}.jpg" alt="" onerror="this.style.display='none'"><span class="vpl">▶</span></div><div class="vtx"><b>${esc(v[0])}</b><span>فيديو قصير يشرح هذا القسم في أقل من دقيقة</span><em>اضغط للمشاهدة</em></div></div>${adm()&&!id?`<button class="vedit" data-a="vidup" data-i="${k}">⬆ تغيير الفيديو</button>`:''}</div>`};
-const vidBar=k=>VID[k]&&S&&!S.guest?vidBanner(k):'';
-function vidOpen(k,auto){const v=VID[k];if(!v)return;const m=(db.vm||{})[k];md(`<h3>🎬 ${esc(v[0])}</h3><div id="vidbox">${m&&m.n?'<p class="sub">جارٍ تحميل الفيديو…</p>':(m&&m.url?vidEmbed(m.url):vidTag(v[1]))}</div><p class="sub">${auto?'شرح قصير قبل أن تدخل هذا القسم لأول مرة. يمكنك مشاهدته لاحقاً من «ركن الشرح» أعلى القسم.':'شرح قصير.'}</p><div class="row"><button class="btn vclose" data-a="cl">${auto?'فهمت، أدخل القسم':'إغلاق'}</button></div>`);if(m&&m.n)vidBlobUrl(k,m).then(u=>{const x=$('#vidbox');if(x)x.innerHTML=vidTag(u)}).catch(e=>{const x=$('#vidbox');if(x)x.innerHTML='<p class="sub">تعذّر تحميل الفيديو: '+esc(e.message||e.code||e)+'</p>'})}
-function vidAuto(){if(!S||S.guest||!tab||!VID[tab]||vidSeen.has(tab))return;vidSeen.add(tab);try{if(localStorage.getItem('ah_vid_'+tab)=='1')return;localStorage.setItem('ah_vid_'+tab,'1')}catch(_){}setTimeout(()=>{if(tab&&VID[tab]&&S&&!S.guest)vidOpen(tab,true)},700)}
-{const vb=document.getElementById('vlogbox');if(vb)vb.innerHTML=vidBanner('login','vlog')}
-document.addEventListener('click',e=>{if(e.target.closest('#vlog'))vidOpen('login',false);else if(e.target.closest('.vclose'))cl()});
-const pollOpts=t=>[...new Set(String(t||'').split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,30).map(x=>x.slice(0,120));
-function pollCard(q){const O=q.opts||q.pair||[],v=db.votes.filter(x=>x.poll==q.id),my=v.find(x=>x.uid==S.uid),c=O.map((_,i)=>v.filter(x=>x.c==i).length),tot=v.length;return `<article class="pc" data-sx id="p-${q.id}"><h3>${esc(q.q)}</h3>${O.map((t,i)=>`<button data-a="vt" data-i="${q.id}" data-k="${i}" ${my?'disabled':''} class="${my&&my.c==i?'btn':''}" style="display:block;width:100%;text-align:right;margin:6px 0">${esc(t)} <small>(${c[i]}${tot?' • '+Math.round(c[i]*100/tot)+'%':''})</small></button>`).join('')}<p><small>${my?'تم تسجيل صوتك':'لم تصوّت بعد'} • المشاركون: ${tot}</small></p>${can('polls')?`<button data-a="shq" data-i="${q.id}">مشاركة في المجموعة</button> `:''}${adm()?`<button data-a="qd" data-i="${q.id}">حذف</button>`:''}</article>`}
 function sectionVisual(){const m=SECTION_META[tab]||['🌿','عائلة أبوهربيد','جذور راسخة وأجيال متواصلة.'];const custom=localStorage.getItem('ah_section_image_'+tab);const photo=custom||SECTION_PHOTOS[tab]||SECTION_PHOTOS.tree;return `<section class="section-visual" style="background-image:url('${photo.replace(/'/g,'%27')}')"><div class="sv-icon" aria-hidden="true">${m[0]}</div><div><div class="sv-kicker">شجرة عائلة أبوهربيد</div><h2>${m[1]}</h2><p>${m[2]}</p>${adm()?`<div class="sv-tools"><button data-a="sectionimg" data-i="${tab}">🖼️ تغيير صورة هذا القسم</button><button data-a="sectionreset" data-i="${tab}">↺ الصورة الافتراضية</button><input type="file" id="sectionFile" accept="image/*" hidden></div>`:''}</div></section>`}
 function render(){if(S&&!vis(tab)){const f=TABS.find(x=>vis(x[0]));tab=f?f[0]:null}document.body.style.setProperty('--ac',TC[tab]||'#2e7d5b');const saved=localStorage.ah_tab_order;let order=TABS;if(saved){try{const ids=JSON.parse(saved),rank=new Map(ids.map((id,i)=>[id,i]));order=[...TABS].sort((a,b)=>(rank.get(a[0])??999)-(rank.get(b[0])??999))}catch{}}$('#nv').innerHTML=order.filter(t=>vis(t[0])).map(t=>`<button draggable="true" data-a="tab" data-i="${t[0]}" style="--c:${TC[t[0]]}" class="${t[0]==tab?'on':''}" title="اضغط مطولًا واسحب لتغيير الترتيب">${t[1]}</button>`).join('');
-const navPhoto={tree:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=500&q=75',people:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=75',council:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=75',news:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=75',polls:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=75',memory:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=500&q=75',mediation:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=75',dir:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=75',forms:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',guide:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=75',rep:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',stats:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',backup:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',log:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=75'};const navEmoji={tree:'🌳',people:'👨‍👩‍👧‍👦',council:'🏛️',news:'🎉',polls:'🗳️',memory:'📚',mediation:'🤝',dir:'🎓',forms:'🔐',guide:'🧭',rep:'🖨️',stats:'📊',backup:'💾',log:'🛡️'};$('#nv').querySelectorAll('button[data-a="tab"]').forEach(b=>{const k=b.dataset.i;if(navPhoto[k])b.style.backgroundImage=`url("${navPhoto[k]}")`;b.dataset.emoji=navEmoji[k]||'🌿'});$('#mn').innerHTML=profBanner()+(tab?sectionVisual()+vidBar(tab)+V[tab]():'<p class="empty">لا توجد أقسام متاحة للضيف حالياً.</p>');flt();bindImageTools();vidAuto();const n=db.notes.filter(x=>x.d>(+localStorage.ah_seen||0)).length;$('#bc').textContent=n||'';wjUpdate();if(tab=='tree')gest();if(tab=='rep')pick();if(deep)focusDeep()}
+const navPhoto={tree:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=500&q=75',people:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=75',council:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=75',news:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=75',polls:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=75',memory:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=500&q=75',mediation:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=75',dir:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=75',forms:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',guide:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=75',rep:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',stats:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',backup:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=75',log:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=75'};const navEmoji={tree:'🌳',people:'👨‍👩‍👧‍👦',council:'🏛️',news:'🎉',polls:'🗳️',memory:'📚',mediation:'🤝',dir:'🎓',forms:'🔐',guide:'🧭',rep:'🖨️',stats:'📊',backup:'💾',log:'🛡️'};$('#nv').querySelectorAll('button[data-a="tab"]').forEach(b=>{const k=b.dataset.i;if(navPhoto[k])b.style.backgroundImage=`url("${navPhoto[k]}")`;b.dataset.emoji=navEmoji[k]||'🌿'});$('#mn').innerHTML=profBanner()+(tab?sectionVisual()+V[tab]():'<p class="empty">لا توجد أقسام متاحة للضيف حالياً.</p>');flt();bindImageTools();const n=db.notes.filter(x=>x.d>(+localStorage.ah_seen||0)).length;$('#bc').textContent=n||'';wjUpdate();if(tab=='tree')gest();if(tab=='rep')pick();if(deep)focusDeep()}
 const V={
 tree:()=>`<button class="sbtn" data-a="sb"><span class="ic">🔍</span><span>ابحث عن فرعك<small>اكتب اسمك وسنعرض لك فرع عائلتك من الأب فنازلًا</small></span></button><div class="bar"><input id="q" placeholder="ابحث عن فرد بالاسم"><button data-a="vw">${view=='list'?'🌳 مخطط':'☰ قائمة'}</button></div>${focus&&P(focus)?fpanel(P(focus)):''}${focus&&hl&&hl!=focus&&P(focus)&&P(hl)?`<p class="bn">📍 هذا فرع <b>${esc(P(focus).name)}</b>، وقد ميّزنا لك <b>${esc(P(hl).name)}</b></p>`:''}<div class="bar" style="margin-top:6px;flex-wrap:wrap">${canEd()?'<button data-a="nobd">🟠 بدون سنة ميلاد ('+db.persons.filter(p=>!p.year&&!p.daughter).length+')</button>':''}<button data-a="ea">فتح الكل</button><button data-a="ec">إغلاق الكل</button>${view=='tree'?'<button data-a="zi">+</button><button data-a="zo">−</button><button data-a="fit">⟲ ملاءمة</button>':''}</div><div id="res"></div><div id="lt" ${view=='list'?'':'hidden'}></div>${view=='tree'&&fsOn?FSB():''}<div id="vp" class="${view=='tree'&&fsOn?'fs':''}" ${view=='tree'?'':'hidden'}><div id="tw"><div id="cv" class="tr"></div></div></div>`,
 people:()=>`<h2>الأفراد</h2>${adm()?'<button class="btn" data-a="pa">+ إضافة فرد</button> <button data-a="pab">+ أبناء دفعة واحدة</button>':''}<input id="pq" placeholder="بحث بالاسم" oninput="$('#pl').innerHTML=pl(this.value)"><div id="pl">${pl('')}</div>`,
@@ -581,7 +506,7 @@ council:()=>posts('council','مجلس العائلة','شؤون المجلس و�
 news:()=>posts('news','المناسبات والأخبار','أخبار العائلة والمناسبات والإعلانات.'),
 mediation:()=>posts('mediation','لجنة الإصلاح والوساطة','أعمال اللجنة والوساطة والإصلاح بين أفراد العائلة.'),
 dir:()=>`<h2>دليل الأفراد والمهارات</h2><p class="sub">تعرّف على أفراد العائلة ومهنهم ومهاراتهم وخبراتهم.</p>${sbar('ابحث بالاسم أو المهنة أو المهارة أو الحي').replace('oninput="sq(this.value)"','oninput="dq(this.value)"')}${posts('ads','📢 إعلانات','مصالح ومحلات ومهارات أفراد العائلة.',1)}<h3>الأفراد</h3><div id="dl">${dl(SQ.dir||'')}</div>`,
-polls:()=>`<h2>الاستفتاءات</h2>${can('polls')?'<button class="btn" data-a="qa">+ استفتاء جديد</button>':''}${sbar('ابحث في الاستفتاءات')}`+(db.polls.map(pollCard).join('')||'<p class="empty">لا توجد استفتاءات.</p>'),
+polls:()=>`<h2>الاستفتاءات</h2>${can('polls')?'<button class="btn" data-a="qa">+ استفتاء جديد</button>':''}${sbar('ابحث في الاستفتاءات')}`+(db.polls.map(q=>{const v=db.votes.filter(x=>x.poll==q.id),my=v.find(x=>x.uid==S.uid),c=[0,1].map(i=>v.filter(x=>x.c==i).length);return `<article class="pc" data-sx id="p-${q.id}"><h3>${esc(q.q)}</h3>${q.pair.map((t,i)=>`<button data-a="vt" data-i="${q.id}" data-k="${i}" ${my?'disabled':''} class="${my&&my.c==i?'btn':''}">${esc(t)} (${c[i]})</button>`).join(' ')}<p><small>${my?'تم تسجيل صوتك':'لم تصوّت بعد'} • المشاركون: ${v.length}</small></p>${can('polls')?`<button data-a="shq" data-i="${q.id}">مشاركة في المجموعة</button> `:''}${adm()?`<button data-a="qd" data-i="${q.id}">حذف</button>`:''}</article>`}).join('')||'<p class="empty">لا توجد استفتاءات.</p>'),
 forms:()=>posts('forms','الأكواد التلقائية والنماذج','نماذج جاهزة وإجراءات الحصول على كود الدخول.')+(adm()?codesPanel():''),
 memory:()=>{const all=allMem(),ap=all.filter(e=>e.status=='approved'&&(memF=='all'||e.kind==memF)),mine=all.filter(e=>e.uid==S.uid&&e.status!='approved'),pend=can('memory')?all.filter(e=>e.status=='pending'):[];
 return `<div class="mem-h"><div style="font-size:42px">🌳</div><h2>ذاكرة عائلة أبوهربيد</h2><p>حكاياتنا، تاريخنا، وأجيالنا</p></div><div class="bar" style="flex-wrap:wrap;margin:10px 0">${[['all','الكل'],['حدث تاريخي','الأحداث'],['مناسبة عائلية','المناسبات'],['رواية عائلية','الروايات'],['صورة أو وثيقة','الصور والوثائق']].map(f=>`<button data-a="mf" data-k="${f[0]}" class="${memF==f[0]?'btn':''}">${f[1]}</button>`).join('')}</div>
@@ -595,14 +520,13 @@ guide:()=>{const G=[
 ['🔑','الدخول والخروج',`<ol><li>في شاشة الدخول اكتب <b>اسم المستخدم</b>، وهو سنة ميلادك.</li><li>اكتب <b>كلمة المرور / الكود</b> الذي أعطاك إياه المدير، ثم اضغط «دخول».</li><li>إن لم يكن لديك كود، اضغط «📲 طلب كود الدخول عبر واتساب» للتواصل مع المدير.</li></ol><p><b>إذا فشل الدخول:</b> تأكد من سنة الميلاد، ومن كتابة الكود كما هو دون مسافات، ثم أعد المحاولة. وإن استمر الفشل اطلب من المدير كوداً جديداً.</p><p><b>الدخول كضيف:</b> يظهر زر «👤 الدخول كضيف» فقط إذا فعّله المدير، ويتيح الاطلاع على الأقسام التي يحددها المدير فقط.</p><p><b>الخروج:</b> اضغط «خروج» في أعلى الصفحة، وخاصة إذا كنت على جهاز مشترك.</p>`,1],
 ['🧭','التنقل والإشعارات',`<ol><li>أقسام الموقع في الشريط الأفقي تحت الصورة العلوية. مرّره يميناً ويساراً واضغط القسم الذي تريده.</li><li>الجرس 🔔 يعرض الإشعارات، ويظهر عليه عدد عند وصول جديد. ومن نافذته يمكنك تفعيل إشعارات الجهاز.</li><li>زر 🎨 يبدّل بين المظهر الكلاسيكي والمظهر العصري، ويحفظ الموقع اختيارك على جهازك.</li><li>زر واتساب الأخضر العائم يفتح محادثة مع المدير. وفتح واتساب لا يرسل رسالة حتى تضغط أنت إرسال.</li><li>لتثبيت الموقع كتطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».</li></ol><p>الأقسام التي تظهر لك تعتمد على صلاحياتك، فقد لا ترى بعض الأقسام المذكورة هنا.</p>`],
 ['🌳','شجرة العائلة',`<ol><li>الجد الأول في الأعلى، وتحته أبناؤه ثم أحفاده. الخط الذهبي يربط كل أب بأبنائه.</li><li>اضغط (+) على بطاقة لفتح أبنائه، و(−) لإغلاقهم. وللتحكم في الكل: «فتح الكل» و«إغلاق الكل».</li><li>للتكبير والتصغير: بإصبعين على الشاشة، أو الأزرار (+) و(−). ولتحريك الشجرة: بإصبع واحد. وزر «⟲ ملاءمة» يعيد الشجرة لتناسب الشاشة. ونقرتان على فراغ الشجرة تفتحان وضع ملء الشاشة. وعند فتح فرع بالضغط على (+) تنتقل الشجرة تلقائياً إلى ملء الشاشة، ولإغلاقه اضغط «✕ إغلاق» أو زر الرجوع في جوالك.</li><li>زر «☰ قائمة» يعرض الشجرة كقائمة، و«🌳 مخطط» يعيدها مخططاً.</li><li>اضغط على بطاقة أي فرد لترى بياناته وأبناءه.</li><li><b>البحث عن الفرع:</b> اضغط «🔍 ابحث عن فرعك»، واكتب اسمك أو اسم أي فرد، ثم اضغط على النتيجة فيظهر فرعه من أبيه فنازلاً مع تمييز الفرد. وإن كان حسابك مرتبطاً بشخص في الشجرة يظهر زر «🌿 فرعي أنا» لفتح فرعك مباشرة.</li><li><b>البحث بالاسم:</b> اكتب في خانة «ابحث عن فرد بالاسم» واضغط على النتيجة، فتظهر واجهة خاصة بالفرد فيها أبناؤه وذريته كلها. اضغط «رجوع للشجرة الكاملة» للعودة.</li></ol><p><b>معنى العلامات على البطاقات:</b></p><ul><li><b>شريط أسود مائل</b> في الزاوية العليا اليسرى: الفرد متوفى.</li><li><b>شريط أزرق مكتوب عليه «في الخارج»</b> في الزاوية العليا اليمنى: الفرد مقيم خارج البلاد.</li><li><b>«🧒 طفل»:</b> عمر الفرد أقل من 16 سنة، وتختفي العلامة تلقائياً عند بلوغه 16. ولا تظهر إذا لم تكن سنة الميلاد تؤكد ذلك.</li><li><b>«سنة الميلاد غير مدخلة» (برتقالي):</b> لم تُسجّل سنة ميلاد لهذا الفرد. والمخوّل بالتعديل يضغطها لإدخالها. وبعد الحفظ تختفي العلامة.</li></ul><p><b>ألوان البطاقات:</b> الأخضر الغامق للجد الأول في العرض، والأخضر الفاتح للجيل الثاني، والأبيض لما بعده.</p><p>المخوّلون بتعديل الأفراد يرون زراً إضافياً «🟠 بدون سنة ميلاد» يعرض قائمة من لم تُدخل سنة ميلادهم.</p>`],
-['👥','الأفراد وملفي الشخصي',`<ol><li>قسم «الأفراد» يعرض أسماء العائلة. اكتب جزءاً من الاسم في «بحث بالاسم».</li><li>اضغط على اسم لتفتح بياناته: سنة الميلاد، والحالة (حي، متوفى، في الخارج)، والمهنة، والحي، والمهارات، والأب والأبناء. وفي النافذة نفسها زرّا «👬 الإخوة» و«👭 الأخوات» يعرضان إخوته (أبناء الأب نفسه) وأخواته المسجّلات. ويجد المخوّلون وصاحب الملف زر «📎 سند الميلاد» لرفع سند الميلاد (اختياري) وعرضه وتنزيله. وللأب زر «تعديل بيانات ابني» لأبنائه المباشرين: يستكمل الحي والمهنة والمهارات وعدد الأفراد واسم الزوجة والإقامة في الخارج فقط، ولا يعدّل الاسم ولا سنة الميلاد ولا حالة الحياة ولا الجوال ولا الهوية، ولا يحذف، وتُسجَّل تعديلاته في سجل المدير.</li></ol><p><b>ما لا يظهر لك:</b> رقم الجوال لا يظهر إلا لصاحبه أو للمخوّلين. ورقم الهوية وهوية الزوجة لا يظهران إلا للمدير أو لصاحب الملف.</p><p><b>استكمال ملفك:</b></p><ol><li>اضغط «⚠ أكمل ملفك» أو «👤 ملفي» في أعلى الصفحة.</li><li>أكمل الحقول: الصورة (رفع أو التقاط بالكاميرا)، ورقم الهوية (9 أرقام)، ورقم الجوال (10 أرقام)، وعدد أفراد الأسرة، والحي، والمهنة. بيانات الزوجة اختيارية.</li><li>بجانب كل حقل صحيح علامة ✓، وبجانب الحقل الخاطئ رسالة تشرح الخطأ.</li></ol><p>تعديل ملفات الآخرين للمخوّلين فقط، وإضافة الأفراد وحذفهم للمدير فقط.</p><p><b>البنات المتزوجات:</b> في نافذة بيانات الأب زر «👧 البنات المتزوجات» لتسجيل البنات المتزوجات واسم الزوج الكامل (ثلاثي أو رباعي) مع ملاحظة اختيارية. يسجّل ويعدّل الأب أو أخو البنت أو المشرف أو المدير. وتظهر أسماؤهن وأسماء أزواجهن داخل ملف الأب لكل عضو مسجّل يتصفحه (ولا تظهر للضيف)، لتعزيز التعارف وصلة الرحم. ولا تدخل في الشجرة ولا الكشوف ولا الإحصائيات ولا البحث إلا إذا أظهرها المدير. والملاحظة تظهر لمن يعدّل فقط.</p>`],
+['👥','الأفراد وملفي الشخصي',`<ol><li>قسم «الأفراد» يعرض أسماء العائلة. اكتب جزءاً من الاسم في «بحث بالاسم».</li><li>اضغط على اسم لتفتح بياناته: سنة الميلاد، والحالة (حي، متوفى، في الخارج)، والمهنة، والحي، والمهارات، والأب والأبناء. وفي النافذة نفسها زرّا «👬 الإخوة» و«👭 الأخوات» يعرضان إخوته (أبناء الأب نفسه) وأخواته المسجّلات.</li></ol><p><b>ما لا يظهر لك:</b> رقم الجوال لا يظهر إلا لصاحبه أو للمخوّلين. ورقم الهوية وهوية الزوجة لا يظهران إلا للمدير أو لصاحب الملف.</p><p><b>استكمال ملفك:</b></p><ol><li>اضغط «⚠ أكمل ملفك» أو «👤 ملفي» في أعلى الصفحة.</li><li>أكمل الحقول: الصورة (رفع أو التقاط بالكاميرا)، ورقم الهوية (9 أرقام)، ورقم الجوال (10 أرقام)، وعدد أفراد الأسرة، والحي، والمهنة. بيانات الزوجة اختيارية.</li><li>بجانب كل حقل صحيح علامة ✓، وبجانب الحقل الخاطئ رسالة تشرح الخطأ.</li></ol><p>تعديل ملفات الآخرين للمخوّلين فقط، وإضافة الأفراد وحذفهم للمدير فقط.</p><p><b>البنات المتزوجات:</b> في نافذة بيانات الأب زر «👧 البنات المتزوجات» لتسجيل البنات المتزوجات واسم الزوج الكامل (ثلاثي أو رباعي) مع ملاحظة اختيارية. يسجّل ويعدّل الأب أو أخو البنت أو المشرف أو المدير. وتظهر أسماؤهن وأسماء أزواجهن داخل ملف الأب لكل عضو مسجّل يتصفحه (ولا تظهر للضيف)، لتعزيز التعارف وصلة الرحم. ولا تدخل في الشجرة ولا الكشوف ولا الإحصائيات ولا البحث إلا إذا أظهرها المدير. والملاحظة تظهر لمن يعدّل فقط.</p>`],
 ['🏛️','مجلس العائلة والمناسبات والأخبار',`<ol><li>«مجلس العائلة»: شؤون المجلس واجتماعاته وقراراته.</li><li>«المناسبات والأخبار»: أخبار العائلة ومناسباتها وإعلاناتها.</li><li>اقرأ المنشور من القائمة، واضغط على الصورة إن وُجدت لتكبيرها.</li><li>استخدم خانة البحث أعلى القسم للوصول إلى منشور معيّن.</li></ol><p>إضافة المنشورات وتعديلها للمخوّلين فقط.</p>`],
 ['🗳️','الاستفتاءات',`<ol><li>افتح قسم «الاستفتاءات» لترى الأسئلة المطروحة.</li><li>اضغط على الخيار الذي تريده لتصوّت.</li><li>بعد التصويت يُسجَّل صوتك وتتعطل أزرار هذا الاستفتاء، وتظهر الأعداد بجانب كل خيار وعدد المشاركين.</li></ol><p>يظهر لك دائماً هل صوّتّ أم لا. ولا يمكن التصويت أكثر من مرة في الاستفتاء نفسه.</p>`],
 ['📜','ذاكرة العائلة',`<ol><li>تصفّح الأرشيف، وقصّر العرض بأزرار: الكل، الأحداث، المناسبات، الروايات، الصور والوثائق.</li><li>للبحث استخدم خانة «ابحث في ذاكرة العائلة».</li><li><b>لإضافة مشاركة:</b> اضغط «＋ إضافة مشاركة»، واكتب العنوان والنوع والتاريخ والتفاصيل ومصدر المعلومة واسمك، وأرفق صورة أو وثيقة إن أردت.</li><li>مشاركتك تُراجَع من المدير أو المشرف قبل نشرها. وتجد مشاركاتك التي لم تُنشر بعد تحت «مشاركاتي».</li></ol>`],
 ['🧰','دليل الأفراد والمهارات',`<ol><li>اكتب في خانة البحث اسماً أو مهنة أو مهارة أو حياً سكنياً.</li><li>اضغط على أي نتيجة لفتح بيانات الفرد.</li><li>تحت «📢 إعلانات» تجد إعلانات المصالح والمحلات ومهارات أفراد العائلة.</li></ol><p>تظهر في الدليل المعلومات التي سجّلها الأفراد فقط، وهي حسب قواعد الخصوصية نفسها.</p>`],
 ['🤖','المساعد العائلي',`<p>الزر الدائري الأخضر ✦ ثابت في كل صفحات الموقع. اضغطه لفتح محادثة المساعد من أي قسم: اكتب سؤالك أو اضغط 🎤 وانطقه. يمكنك تشغيل الرد الصوتي 🔊 أو إسكاته، ونسخ الإجابة أو حفظها كملف نصي TXT. المساعد متخصص بشؤون العائلة فقط ويعتذر عن غيرها، ولا يخترع معلومات. وهو يجيب أولاً من بيانات الموقع المسجلة على جهازك. وإذا فعّل المدير المساعد الذكي واحتاج سؤالك عن العائلة صياغة أوسع، فقد يُرسَل سؤالك مع معلومات قليلة عامة من الشجرة (أسماء وقرابات ومقتطفات ذاكرة منشورة) إلى خدمة ذكاء اصطناعي (Cloudflare Workers AI) لتصوغ الجواب، ويظهر الجواب حينها تحت عنوان «✦ المساعد الذكي». ولا تُرسَل أرقام هويات ولا جوالات ولا بيانات البنات المتزوجات. وللمساعد الذكي سقف يومي، وإذا انتهى أو تعذّر الاتصال تبقى الإجابة المحلية. وإن فعّل المدير خيار «استخدام Gemini لكل سؤال عن العائلة» فستُصاغ به كل إجابة عائلية، على أن تبقى الأسئلة الخارجية مرفوضة ولا ترسل معها أي بيانات. ويبحث أيضاً في ذاكرة العائلة (الأحداث والروايات والوثائق المنشورة) ويميّز الرواية غير المؤكدة عن غيرها.</p><p><b>التعديل بعد الإرسال:</b> تحت كل رسالة كتبتها زر «✏️ تعديل». اضغطه لتصحيح اسم أو كلمة ثم أعد الإرسال، فتُستبدل إجابتها بإجابة جديدة. ويتسامح المساعد مع الأخطاء الإملائية البسيطة في الأسماء ويخبرك بالاسم الذي فهمه.</p><p><b>الصوت:</b> الرد الصوتي مفعّل افتراضياً (الزر 🔊 أعلى النافذة). يقرأ المساعد سؤالك أولاً ثم إجابته كاملة بصيغة «سؤالك كذا… والجواب هو…»، لمن لا يرتاح للقراءة. اضغط 🔊 لإسكاته ويتذكر الموقع اختيارك. وللإدخال الصوتي اضغط 🎤 وتحدّث فيُرسل سؤالك مباشرة، ويمكنك تعديل أي سؤال بزر «✏️ تعديل». وإن لم يدعم جهازك الصوت تظهر رسالة والكتابة تعمل دائماً. ويمكنك فتح المساعد أيضاً من زر «✦ المساعد الذكي» في ملفك الشخصي.</p><ol><li><b>كيف أُقرِّب لفلان؟</b> اكتب اسمك في «من» واختر اسمك من القائمة (أو اضغط 🎤 وانطق الاسم)، ثم اسم القريب في «إلى» واضغط «اعرف القرابة». يظهر نوع القرابة ودرجتها والجد المشترك والمسار بين الاثنين.</li><li><b>ملخص سيرة:</b> اختر الفرد واضغط «أنشئ الملخص»، فيُكتب لك نص قصير من بياناته المسجلة فقط دون إضافة أي معلومة.</li><li>تحت كل نتيجة أزرار: «🔊 اقرأ» لقراءتها بصوت الجهاز، و«📋 نسخ»، و«📲 واتساب»، و«🖼️ صورة» لحفظها صورة جاهزة للمشاركة.</li></ol><p>يعمل المساعد على جهازك من بيانات الشجرة نفسها، ولا يرسل بياناتك إلى أي جهة. ودرجة القرابة تُحسب بعدد الأجيال صعوداً إلى الجد المشترك ونزولاً إلى القريب. وأسماء القرابة بصيغة المذكر لأن الشجرة تعرض سلالة الآباء.</p>`],
-['📊','التقارير والإحصائيات',`<p>هذا القسم مخفي عن الجميع عدا المدير العام، ويظهر للمشرف الذي منحه المدير صلاحية التقارير فقط، ولا يظهر للأعضاء العاديين. ولكل مشرف مستوى: «المشاهدة فقط»، أو «المشاهدة والعمل»، أو «إدارة التقارير». وقد يُحدَّد له نطاق فروع معيّن.</p><ol><li><b>ترتيب الفروع:</b> اختر الترتيب حسب إجمالي الأفراد، أو عدد من بلغوا العمر المحدد، أو النسبة المئوية، أو اسم الفرع، ثم الاتجاه تنازلياً أو تصاعدياً.</li><li><b>المقارنة بين مجموعتين</b> (لمستوى «المشاهدة والعمل» فأعلى) في أربع خطوات: (1) اختر نوع التقرير. (2) اختر المجموعتين: ابحث بالاسم أو اضغط «أ» أو «ب» بجانب اسم الفرع، واختر «وحده» أو «+ ذريته». (3) خيارات إضافية مثل المجموعة المرجعية للنسبة. (4) اضغط «⚡ إنشاء التقرير». وزر «↺ إعادة ضبط الاختيارات» يبدأ من جديد.</li><li>شروط العمر (العمر من، والسنة المرجعية، والأحياء داخل البلد فقط أو كل المسجلين) في شريط «⚙ شروط الحساب» أعلى الصفحة، اضغطه لفتحه.</li><li>تظهر النتيجة: بطاقتان بالأرقام الأساسية لكل مجموعة، ثم جدول مقارنة فيه الفرق والفرق النسبي، ومخططات بسيطة، وقائمة بأفراد كل مجموعة. وقسم «🧮 طريقة الحساب» مطوي، افتحه لتعرف كيف حُسبت الأرقام.</li><li>زر الطباعة 🖨️ وزر «⬇️ تنزيل CSV» لفتح النتائج في Excel يظهران لغير الأعضاء العاديين ممن لديهم صلاحية.</li><li>تحت جدول الفروع زرّان: «🖨️ طباعة الشجرة»، وهي شجرة نسب تقليدية: رأس الفرع في الأعلى وأبناؤه تحته ثم الأجيال التالية، على ورق A4 أو A3 بالعرض أو الطول، وتُصغَّر لتتسع صفحة واحدة دون قطع أسماء. و«🖨️ طباعة الكشوفات»: جدول بثلاثة أعمدة (الاسم، سنة الميلاد، رقم الجوال) يظهر فيه الأب أولاً وأبناؤه تحته بإزاحة وعلامة └، وتُترك الخانة فارغة إن لم تُسجَّل البيانات. وأرقام الجوال تظهر للمدير فقط. ويمكن طباعة فرع واحد أو كل الفروع.</li><li>شرط الاحتساب يُطبَّق على كل الفروع: «الأحياء داخل البلد فقط» (دون المقيمين في الخارج والمتوفين) أو «جميع المسجلين». وللفروع سنة ميلاد رأس الفرع، ويمكن الترتيب بها أو بالعدد أو بالنسبة أو بالترتيب الذي حددته.</li>
-</ol><p><b>قراءة النتائج:</b> العمر = السنة المرجعية − سنة الميلاد. ومن لا سنة ميلاد له لا يدخل في النسب العمرية ويظهر مستقلاً.</p>`],
+['📊','التقارير والإحصائيات',`<p>هذا القسم مخفي عن الجميع عدا المدير العام، ويظهر للمشرف الذي منحه المدير صلاحية التقارير فقط، ولا يظهر للأعضاء العاديين. ولكل مشرف مستوى: «المشاهدة فقط»، أو «المشاهدة والعمل»، أو «إدارة التقارير». وقد يُحدَّد له نطاق فروع معيّن.</p><ol><li><b>ترتيب الفروع:</b> اختر الترتيب حسب إجمالي الأفراد، أو عدد من بلغوا العمر المحدد، أو النسبة المئوية، أو اسم الفرع، ثم الاتجاه تنازلياً أو تصاعدياً.</li><li><b>المقارنة بين مجموعتين</b> (لمستوى «المشاهدة والعمل» فأعلى) في أربع خطوات: (1) اختر نوع التقرير. (2) اختر المجموعتين: ابحث بالاسم أو اضغط «أ» أو «ب» بجانب اسم الفرع، واختر «وحده» أو «+ ذريته». (3) خيارات إضافية مثل المجموعة المرجعية للنسبة. (4) اضغط «⚡ إنشاء التقرير». وزر «↺ إعادة ضبط الاختيارات» يبدأ من جديد.</li><li>شروط العمر (العمر من، والسنة المرجعية، والأحياء فقط أو كل المسجلين) في شريط «⚙ شروط الحساب» أعلى الصفحة، اضغطه لفتحه.</li><li>تظهر النتيجة: بطاقتان بالأرقام الأساسية لكل مجموعة، ثم جدول مقارنة فيه الفرق والفرق النسبي، ومخططات بسيطة، وقائمة بأفراد كل مجموعة. وقسم «🧮 طريقة الحساب» مطوي، افتحه لتعرف كيف حُسبت الأرقام.</li><li>زر الطباعة 🖨️ وزر «⬇️ تنزيل CSV» لفتح النتائج في Excel يظهران لغير الأعضاء العاديين ممن لديهم صلاحية.</li></ol><p><b>قراءة النتائج:</b> العمر = السنة المرجعية − سنة الميلاد. ومن لا سنة ميلاد له لا يدخل في النسب العمرية ويظهر مستقلاً.</p>`],
 ['📲','مجموعة واتساب العائلة',`<ol><li>عندما يظهر في أعلى الصفحة زر «📢 انضم للمجموعة» اضغطه واقرأ الرسالة.</li><li>لتقديم طلب انضمام: اكتب رقم جوالك (9 أرقام بدون الصفر في البداية)، واختر المقدمة +972 أو +970. رقم واحد لكل حساب.</li><li>يراجع المدير أو المشرف طلبك. وبعد الموافقة يظهر لك رابط الانضمام.</li></ol><p>إن رُفض طلبك يمكنك تقديم طلب جديد. وحسابك يجب أن يكون مرتبطاً باسمك في الشجرة؛ وإن لم يكن كذلك اطلب من المدير ربطه.</p>`],
 ['⚖️','لجنة الإصلاح والوساطة',`<p>قسم يظهر لأعضاء اللجنة والمخوّلين فقط، لعرض أعمال اللجنة والوساطة والإصلاح بين أفراد العائلة. إذا لم يظهر لك فليس لديك صلاحية الاطلاع عليه.</p>`],
 ['📝','الأكواد والنماذج',`<p>قسم فيه نماذج جاهزة وإجراءات الحصول على كود الدخول. اقرأ منشوراته واتبع الخطوات المكتوبة، أو تواصل مع المدير عبر زر واتساب.</p>`],
@@ -640,16 +564,13 @@ const A=S&&!S.guest&&S.role!='member'?[
 ['📲','طلبات واتساب',`<ol><li>افتح «مجموعة واتساب» (تظهر لمن عنده صلاحية الطلبات).</li><li>راجع الطلب، واضغط «موافقة» أو «رفض».</li><li>بعد الموافقة اضغط «إرسال الرابط عبر واتساب».</li><li>المدير فقط يعيّن رابط المجموعة ويحذف الطلبات. والرابط لا يظهر للعضو إلا بعد الموافقة على طلبه.</li></ol>`],
 ['💾','النسخ الاحتياطي والاستعادة (للمدير)',`<ol><li>افتح تبويب «النسخ الاحتياطي».</li><li>اكتب كلمة مرور للتشفير (8 أحرف فأكثر) واضغط «⬇️ إنشاء النسخة وتنزيلها». تُحفظ النسخة على جهازك.</li><li>بدون كلمة مرور تُنشأ نسخة غير مشفّرة تستثني البيانات الحساسة (الهويات والهواتف وأرقام واتساب). وأكواد الدخول لا تُحفظ في أي حال.</li><li>«🔍 التحقق من نسخة»: اختر الملف، واكتب كلمة المرور إن كان مشفّراً، ثم اضغط «تحقق».</li><li>«♻️ استعادة نسخة»: اختر الملف واضغط «معاينة الاستعادة»، وراجع المعاينة قبل التنفيذ. الاستعادة تضيف السجلات وتحدّث المطابقة لها ولا تحذف شيئاً موجوداً، وتُنزَّل نسخة من وضعك الحالي تلقائياً قبل أي كتابة.</li></ol><p>كلمة مرور التشفير لا تُحفظ في الموقع، فاحفظها في مكان آمن.</p>`],
 ['📊','صلاحيات التقارير (للمدير)',`<p>تبويب «التقارير والإحصائيات» مخفي عن الجميع عدا المدير العام. وفي أسفله قسم «صلاحيات التقارير» تظهر فيه قائمة المشرفين فقط. لكل مشرف اختر: عدم السماح (الافتراضي)، أو المشاهدة فقط، أو المشاهدة والعمل، أو إدارة التقارير. ويحدد زر «النطاق» الفروع التي يراها (كل الفروع أو فروع معيّنة). تستطيع سحب الصلاحية في أي وقت باختيار «عدم السماح». والتغيير يسري عند تسجيل الدخول التالي للمشرف. ولا يستطيع المشرف منح الصلاحية لنفسه أو لغيره. وللتأكد من ذلك على الخادم لا بد من ضبط قواعد Firebase كما في الملف المرفق.</p>`],
-['🌿','إدارة الفروع (للمدير ومن عنده مستوى «إدارة التقارير»)',`<ol><li>افتح «التقارير والإحصائيات» ثم «🌿 إدارة الفروع».</li><li>«＋ إضافة فرع»: ابحث في كل أسماء العائلة المسجلة واختر الشخص الذي تريده رأساً للفرع، ثم سمّ الفرع. لا يوجد حدّ لعدد الفروع.</li><li>✏️ لتغيير اسم الفرع، 🎯 لتغيير رأسه في أي وقت، ⬆️⬇️ للترتيب (ويظهر بخيار «الترتيب الذي حددته»)، 👥 لحذف أسرة أو فرد من عرض هذا الفرع وإعادته، 🗑️ لحذف الفرع من الإدارة.</li><li>اختيار الرأس لا يغيّر نسب أحد ولا اسم أبيه، فهو نقطة بداية لعرض الفرع وإحصائه وطباعته فقط. وحذف أسرة من فرع لا يحذف بياناتها ولا يؤثر على ظهورها في الفروع الأخرى.</li><li>إن لم تعرّف فروعاً تُستعمل الفروع الافتراضية، وزر «نسخ الفروع الحالية إلى الإدارة» يبدأ منها.</li></ol><p>تُحفظ الفروع في مجموعة <b>branches</b> ولا تعمل الإدارة قبل إضافة قواعدها في Firebase (راجع الملف المرفق).</p>`],
-['📎','سند الميلاد',`<p>من نافذة بيانات أي فرد زر «📎 سند الميلاد» (للمدير ومن عنده صلاحية تعديل الأفراد وصاحب الملف). ارفع صورة أو PDF، فتُضغط الصورة تلقائياً. الرفع اختياري ولا يمنع حفظ بيانات الفرد. ويمكن عرض السند وتنزيله وحذفه. ويُحفظ في مجموعة <b>attachments</b> التي تحتاج قاعدتها في Firebase، ولا يدخل في النسخ الاحتياطي لكبر حجمه.</p>`],
-['🎬','فيديوهات الشرح (رفع من الموقع)',`<ol><li>من ⚙ إعدادات المدير اضغط «🎬 فيديوهات الشرح»، أو من «ركن الشرح» داخل أي قسم اضغط «⬆ تغيير الفيديو».</li><li>«📤 رفع فيديو»: اختر ملف الفيديو (من 45 إلى 60 ثانية، حتى 9 ميغابايت). إن كان أكبر فأرسله لنفسك على واتساب ثم نزّله فيصغر، أو استعمل «🔗 رابط» (يوتيوب أو رابط ملف mp4).</li><li>الفيديو المرفوع يحل محل الافتراضي لكل المستخدمين، و«↩ الافتراضي» يعيد الأصلي.</li></ol><p>يُحفظ الفيديو المرفوع في مجموعتي <b>vidmeta</b> و<b>vidchunks</b> وتحتاج قواعدهما في Firebase (الملف المرفق).</p>`],
-['⚙️','إعدادات الموقع (للمدير)',`<p>اضغط ⚙ في أعلى الصفحة، وتجد: رقم واتساب المدير (الزر العائم)، ورابط مجموعة واتساب، ورسالة التذكير بالانضمام، و«🤖 رابط المساعد الذكي» (رابط الوسيط الذي نشرته على Cloudflare، ويُترك فارغاً لإيقافه، ولا يعمل للضيف)، وخيار «استخدام Gemini لكل سؤال عن العائلة» (مفعّل: يصوغ Gemini كل إجابة عائلية ضمن الأسقف اليومية، وغير مفعّل: يُستعمل عندما لا يجد المساعد المحلي جواباً)، ودخول الضيف (تشغيل وإيقاف؛ والضيف يقرأ هيكل الشجرة فقط)، وتغيير كلمة المرور.</p><p>سجّل كل تغيير في الإعدادات الحساسة، وخذ نسخة احتياطية قبل تغييرها. وراجع «سجل التعديلات» دورياً لمعرفة من نفّذ ماذا ومتى. و«الكشوف» تعرض كشوفاً للطباعة (سجل الأنساب، الأحياء، الأموات، المقيمون في الخارج، وغيرها).</p>`],
+['⚙️','إعدادات الموقع (للمدير)',`<p>اضغط ⚙ في أعلى الصفحة، وتجد: رقم واتساب المدير (الزر العائم)، ورابط مجموعة واتساب، ورسالة التذكير بالانضمام، و«🤖 رابط المساعد الذكي» (رابط الوسيط الذي نشرته على Cloudflare، ويُترك فارغاً لإيقافه، ولا يعمل للضيف)، وخيار «استخدام Gemini لكل سؤال عن العائلة» (مفعّل: يصوغ Gemini كل إجابة عائلية ضمن الأسقف اليومية، وغير مفعّل: يُستعمل عندما لا يجد المساعد المحلي جواباً)، ودخول الضيف (تشغيل وإيقاف واختيار الأقسام)، وتغيير كلمة المرور.</p><p>سجّل كل تغيير في الإعدادات الحساسة، وخذ نسخة احتياطية قبل تغييرها. وراجع «سجل التعديلات» دورياً لمعرفة من نفّذ ماذا ومتى. و«الكشوف» تعرض كشوفاً للطباعة (سجل الأنساب، الأحياء، الأموات، المقيمون في الخارج، وغيرها).</p>`],
 ['🔐','حماية البيانات',`<ol><li>الحماية الحقيقية في <b>قواعد Firebase</b> على الخادم، وليست في الواجهة. راجعها عند كل تغيير في الصلاحيات، وتأكد أن كل دور لا يتجاوز صلاحياته.</li><li>رقم الهوية والجوال وبيانات الزوجة محفوظة في مجموعة منفصلة، ولا تظهر في الواجهة إلا بصلاحية.</li><li>أرشيف البنات المتزوجات في مجموعة منفصلة اسمها <b>mdaughters</b>. يقرؤه أي عضو مسجّل (غير الضيف) لعرضه في ملف الأب، فالقواعد لا تستطيع تحديد أي ملف يتصفحه المستخدم. ويكتب فيه الأب أو أخو البنت أو المشرف أو المدير، أما الإظهار في الشجرة والحذف فللمدير فقط. اضبط قواعد Firebase كما في الملف المرفق.</li><li>لا تنشر كلمة مرور المدير ولا أكواد الأعضاء في أي مكان عام، ولا تضع مفاتيح الخدمة في رسائل أو صور.</li><li>سجل التعديلات يحفظ اسم المنفّذ ووقته للعمليات الإدارية المهمة.</li></ol>`],
 ['🛠️','التعامل مع المشكلات',`<ol><li><b>تعذّر الدخول:</b> تأكد من اتصال الإنترنت، لأن الدخول يحتاج اتصالاً. ثم تأكد أن اسم المستخدم هو سنة الميلاد الصحيحة. وإذا ظهرت «هذا الكود غير فعّال» فالكود ملغى أو غير موجود، فأنشئ كوداً جديداً.</li><li><b>البيانات لا تُحفظ:</b> افحص الاتصال أولاً، ثم هل لدى المستخدم صلاحية القسم، ثم اقرأ رسالة الخطأ. إذا ذكرت الرسالة عدم السماح فالمشكلة في قواعد Firebase.</li><li><b>الروابط لا تعمل:</b> تأكد أن رابط مجموعة واتساب ورقم المدير مُعيَّنان في ⚙ وأنهما صحيحان.</li><li><b>أين الخلل؟</b> شاشة بيضاء أو صفحة لا تفتح: الواجهة أو النشر. الصفحة تفتح لكن لا تُقرأ بيانات أو لا تُحفظ: قاعدة البيانات وقواعدها. تعديلات رفعتها ولا تظهر: النشر، فموقعك على GitHub Pages قد يتأخر دقائق، فحدّث الصفحة بقوة أو امسح الذاكرة المؤقتة.</li><li><b>الرجوع لنسخة سابقة:</b> استرجع النسخة السابقة من ملف الموقع من سجل GitHub وانشرها من جديد. وللبيانات استخدم «استعادة نسخة» من تبويب النسخ الاحتياطي.</li></ol><p><b>النسخ الاحتياطي:</b> أنشئ نسخة مشفّرة من تبويب «النسخ الاحتياطي» قبل أي تعديل كبير، واحتفظ بنسخة من ملف الموقع نفسه أيضاً.</p>`]
 ]:null;
 return `<h2>دليل استخدام الموقع</h2><p class="sub">شرح مبسّط لأقسام الموقع. اضغط على أي موضوع ليتّسع.</p>${sbar('ابحث في الدليل')}<div class="gdl">${G.map(gdt).join('')}</div>${A?`<h2 style="margin-top:22px">دليل الإدارة والإشراف على الموقع</h2><p class="sub">يظهر لك لأنك مشرف أو مدير. ما فيه مأخوذ من الواجهة الحالية.</p><div class="gdl">${A.map(gdt).join('')}</div>`:''}`},
 rep:()=>`<h2>الكشوف والطباعة</h2><select id="rt">${Object.entries(RT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><div id="pk"></div><label>اتجاه الصفحة<select id="ori"><option value="landscape">أفقي (عرضي)</option><option value="portrait">عمودي</option></select></label><div class="row"><button class="btn" data-a="rs">عرض</button><button data-a="rp">طباعة</button></div><div id="rb"></div>`,
-stats:()=>{const L=SL();if(!L)return'<p class="empty">لا تملك صلاحية هذا القسم.</p>';const op=(v,c,t)=>`<option value="${v}" ${v==c?'selected':''}>${t}</option>`;return `<h2>التقارير والإحصائيات</h2>${L>=2?`<details class="cnd"><summary id="cndsum">${cndSum()}</summary><div class="bar"><label style="flex:1">العمر من (سنة فأكثر)<input id="sgage" type="number" inputmode="numeric" value="${SG.age}"></label><label style="flex:1">السنة المرجعية<input id="sgref" type="number" inputmode="numeric" value="${SG.ref}"></label><label style="flex:1">الأفراد المحتسبون<select id="sgal">${op('1',SG.alive?'1':'0','الأحياء داخل البلد فقط')}${op('0',SG.alive?'1':'0','جميع المسجلين (أحياء داخل البلد وفي الخارج ومتوفون)')}</select></label></div><p class="sub">العمر = السنة المرجعية − سنة الميلاد. من لا سنة ميلاد له لا يدخل في النسب العمرية ويظهر مستقلًا.</p></details>`:''}<h3>ترتيب الفروع حسب عدد الأفراد</h3><div class="bar"><label style="flex:1">الترتيب حسب<select id="sgsort">${op('total',SG.sort,'إجمالي الأفراد')}${op('over',SG.sort,'عدد من بلغوا العمر المحدد')}${op('pct',SG.sort,'النسبة المئوية')}${op('name',SG.sort,'اسم الفرع')}${op('year',SG.sort,'سنة ميلاد رأس الفرع')}${op('order',SG.sort,'الترتيب الذي حددته')}</select></label><label style="flex:1">الاتجاه<select id="sgdir">${op('desc',SG.dir,'تنازلي')}${op('asc',SG.dir,'تصاعدي')}</select></label>${sPb('rank')}</div><div id="sgr">${sRankHtml()}</div>${SL()>=1?`<div class="bar"><button data-a="brpt">🖨️ طباعة الشجرة</button><button data-a="brpr">🖨️ طباعة الكشوفات</button></div>`:''}${SL()>=3?`<div id="brm">${brAdmin()}</div>`:''}${L>=2?`<h3>⚖️ المقارنة بين مجموعتين</h3><div class="sstep"><h4><span>1</span> نوع التقرير</h4><div class="bar cmpbar"><label style="flex:1"><select id="sgmode">${op('both',SG.mode,'الإجمالي + العمر معًا')}${op('total',SG.mode,'إجمالي الأفراد')}${op('over',SG.mode,'العمر المحدد فأكثر')}</select></label></div></div><div class="sstep"><h4><span>2</span> اختر المجموعتين</h4>${sQk()}<div class="vs">${sCard('A')}${sCard('B')}</div><div id="sgov">${sgOv()}</div></div><details class="sstep sopt"><summary><span>3</span> خيارات إضافية</summary><div class="bar cmpbar"><label style="flex:1">المجموعة المرجعية للنسبة<select id="sgrg">${op('B',SG.refG,'المجموعة (ب)')}${op('A',SG.refG,'المجموعة (أ)')}</select></label></div><p class="sub">شروط العمر والسنة المرجعية في «شروط الحساب» أعلى الصفحة.</p></details><div class="sstep"><h4><span>4</span> إنشاء التقرير</h4><div class="bar"><button class="btn xbtn" data-a="sgx">⚡ إنشاء التقرير</button><button data-a="sgz">↺ إعادة ضبط الاختيارات</button>${sPb('res')}</div></div><div id="sgo">${SG.res?sResHtml(SG.res):''}</div>`:''}${adm()?sAdmin():''}`},
+stats:()=>{const L=SL();if(!L)return'<p class="empty">لا تملك صلاحية هذا القسم.</p>';const op=(v,c,t)=>`<option value="${v}" ${v==c?'selected':''}>${t}</option>`;return `<h2>التقارير والإحصائيات</h2>${L>=2?`<details class="cnd"><summary id="cndsum">${cndSum()}</summary><div class="bar"><label style="flex:1">العمر من (سنة فأكثر)<input id="sgage" type="number" inputmode="numeric" value="${SG.age}"></label><label style="flex:1">السنة المرجعية<input id="sgref" type="number" inputmode="numeric" value="${SG.ref}"></label><label style="flex:1">الأفراد المحتسبون<select id="sgal">${op('1',SG.alive?'1':'0','الأحياء فقط')}${op('0',SG.alive?'1':'0','كل المسجلين (مع المتوفين)')}</select></label></div><p class="sub">العمر = السنة المرجعية − سنة الميلاد. من لا سنة ميلاد له لا يدخل في النسب العمرية ويظهر مستقلًا.</p></details>`:''}<h3>ترتيب الفروع حسب عدد الأفراد</h3><div class="bar"><label style="flex:1">الترتيب حسب<select id="sgsort">${op('total',SG.sort,'إجمالي الأفراد')}${op('over',SG.sort,'عدد من بلغوا العمر المحدد')}${op('pct',SG.sort,'النسبة المئوية')}${op('name',SG.sort,'اسم الفرع')}</select></label><label style="flex:1">الاتجاه<select id="sgdir">${op('desc',SG.dir,'تنازلي')}${op('asc',SG.dir,'تصاعدي')}</select></label>${sPb('rank')}</div><div id="sgr">${sRankHtml()}</div>${L>=2?`<h3>⚖️ المقارنة بين مجموعتين</h3><div class="sstep"><h4><span>1</span> نوع التقرير</h4><div class="bar cmpbar"><label style="flex:1"><select id="sgmode">${op('both',SG.mode,'الإجمالي + العمر معًا')}${op('total',SG.mode,'إجمالي الأفراد')}${op('over',SG.mode,'العمر المحدد فأكثر')}</select></label></div></div><div class="sstep"><h4><span>2</span> اختر المجموعتين</h4>${sQk()}<div class="vs">${sCard('A')}${sCard('B')}</div><div id="sgov">${sgOv()}</div></div><details class="sstep sopt"><summary><span>3</span> خيارات إضافية</summary><div class="bar cmpbar"><label style="flex:1">المجموعة المرجعية للنسبة<select id="sgrg">${op('B',SG.refG,'المجموعة (ب)')}${op('A',SG.refG,'المجموعة (أ)')}</select></label></div><p class="sub">شروط العمر والسنة المرجعية في «شروط الحساب» أعلى الصفحة.</p></details><div class="sstep"><h4><span>4</span> إنشاء التقرير</h4><div class="bar"><button class="btn xbtn" data-a="sgx">⚡ إنشاء التقرير</button><button data-a="sgz">↺ إعادة ضبط الاختيارات</button>${sPb('res')}</div></div><div id="sgo">${SG.res?sResHtml(SG.res):''}</div>`:''}${adm()?sAdmin():''}`},
 backup:()=>{if(!adm())return'<p class="empty">هذا القسم للمدير فقط.</p>';let last='لا توجد';try{if(localStorage.ah_bklast)last=dt(new Date(+localStorage.ah_bklast))}catch(e){}return `<h2>💾 النسخ الاحتياطي والاستعادة</h2><div class="it"><h3>إنشاء نسخة على هذا الجهاز</h3><p class="sub">آخر نسخة أُنشئت من هذا الجهاز: ${last}</p><label>كلمة مرور التشفير (8 أحرف فأكثر)<input id="bkpw" type="password" autocomplete="new-password" placeholder="تُكتب في كل مرة ولا تُحفظ في الموقع"></label><label class="ck"><input type="checkbox" id="bksn" checked> تضمين البيانات الحساسة (الهويات والهواتف وأرقام واتساب) — يتطلب كلمة مرور</label><p class="sub">بدون كلمة مرور: تُنشأ نسخة غير مشفّرة تستثني البيانات الحساسة. أكواد الدخول لا تُحفظ في أي حال.</p><button class="btn" data-a="bkm">⬇️ إنشاء النسخة وتنزيلها</button><div id="bko"></div></div><div class="it"><h3>🔍 التحقق من نسخة</h3><input type="file" id="bkf1" accept=".json,application/json"><input id="bkpw1" type="password" autocomplete="off" placeholder="كلمة المرور (إن كانت مشفّرة)"><button data-a="bkv">تحقق</button><div id="bkvo"></div></div><div class="it"><h3>♻️ استعادة نسخة</h3><p class="sub">تُضاف السجلات وتُحدَّث المطابقة لها، ولا يُحذف شيء مما هو موجود الآن. تُنزَّل نسخة من وضعك الحالي تلقائيًا قبل أي كتابة.</p><input type="file" id="bkf2" accept=".json,application/json"><input id="bkpw2" type="password" autocomplete="off" placeholder="كلمة المرور (إن كانت مشفّرة)"><button data-a="bkp">معاينة الاستعادة</button><div id="bkr"></div></div><h3>🧾 سجل النسخ</h3>${bkLogHtml()}`},
 log:()=>`<h2>سجل التعديلات</h2>${db.log.map(l=>`<div class="it"><b>${esc(l.w)}</b> — ${esc(l.t)}<br><small>${l.d}</small></div>`).join('')||'<p class="empty">لا توجد تعديلات بعد.</p>'}`};
 const nz=t=>nd(t).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
@@ -776,7 +697,7 @@ const mdNorm=s=>asN(s).replace(/\s*ابوهربيد$/,'');
 const mdMatch=h=>{const n=mdNorm(h),m=db.persons.filter(p=>mdNorm(p.name)==n);return m.length==1?m[0].id:null};
 const mdW=s=>String(s||'').trim().split(/\s+/).filter(Boolean);
 const mdRev=p=>{if(!S||S.role!='admin')return'';const L=mdList().filter(x=>x.husbandPid==p.id);return L.length?`<small style="flex-basis:100%">🔗 مسجّل كزوج لـ: ${L.map(x=>esc(x.name)+' بنت '+esc((P(x.fatherPid)||{}).name||'')).join('، ')}</small>`:''};
-const mdBtn=p=>{if(!S||S.guest)return'';const mng=mdCan(p.id)?`<button data-a="mdp" data-i="${p.id}">👧 البنات المتزوجات${(S.role=='admin'||S.pid==p.id)?' ('+mdOf(p.id).length+')':''}</button>`:'';return mng+`<div id="mdv" data-f="${esc(p.id)}" style="flex-basis:100%"></div>`+mdRev(p)};
+const mdBtn=p=>{if(!S||S.guest)return'';const mng=mdCan(p.id)?`<button data-a="mdl" data-i="${p.id}">👧 البنات المتزوجات${(S.role=='admin'||S.pid==p.id)?' ('+mdOf(p.id).length+')':''}</button>`:'';return mng+`<div id="mdv" data-f="${esc(p.id)}" style="flex-basis:100%"></div>`+mdRev(p)};
 const mdLine=d=>{const h=d.husbandPid?P(d.husbandPid):null;return `<div class="mdr">• <b>${esc(d.name)}</b> <small>— زوجها: ${esc(d.husband)}</small>${h?` <button data-a="sp" data-i="${esc(h.id)}" title="مسجّل في الشجرة">🔗</button>`:''}</div>`};
 async function mdLoad(f,e){let L=await mdFetch(f);if(!e.isConnected||e.dataset.f!=f)return;L=L.filter(d=>!d.show);e.innerHTML=L.length?'<p class="mdh">👧 البنات المتزوجات</p>'+L.map(mdLine).join(''):''}
 function mdHook(){const e=$('#mdv');if(!e||!S||S.guest)return;mdLoad(e.dataset.f,e)}
@@ -790,7 +711,7 @@ try{if(d){await updateDoc(doc(fs,'mdaughters',d.id),rec);lg('تعديل في ا�
 else{await addDoc(collection(fs,'mdaughters'),{...rec,fatherPid:fid,show:false,pubId:null,by:S.uid,ts:Date.now()});lg('إضافة إلى الأرشيف الخاص (للأب: '+((P(fid)||{}).name||'')+')')}
 cl();setTimeout(()=>mdPanel(fid),600)}catch(e){alert('تعذّر الحفظ: '+(e.code||e))}})}
 async function mdToggle(id){const d=mdGet(id);if(!d||!S||S.role!='admin')return;const f=P(d.fatherPid);if(!f){alert('الأب غير موجود في الشجرة');return}
-try{if(!d.show){if(!confirm('إظهار «'+d.name+'» في الشجرة والكشوف؟'))return;const pid=uid();await setDoc(doc(fs,'persons',pid),{name:fullName(d.name,f.id),first:d.name,parent:f.id,alive:true,daughter:true,sex:'f',hus:d.husband,mdId:d.id});await updateDoc(doc(fs,'mdaughters',id),{show:true,pubId:pid});exp.add(f.id);lg('إظهار بنت متزوجة في الشجرة (للأب: '+f.name+')')}
+try{if(!d.show){if(!confirm('إظهار «'+d.name+'» في الشجرة والكشوف؟'))return;const pid=uid();await setDoc(doc(fs,'persons',pid),{name:fullName(d.name,f.id),first:d.name,parent:f.id,alive:true,daughter:true,hus:d.husband,mdId:d.id});await updateDoc(doc(fs,'mdaughters',id),{show:true,pubId:pid});exp.add(f.id);lg('إظهار بنت متزوجة في الشجرة (للأب: '+f.name+')')}
 else{if(!confirm('إخفاء «'+d.name+'» من الشجرة؟ تبقى في الأرشيف الخاص.'))return;if(d.pubId){await deleteDoc(doc(fs,'persons',d.pubId));try{await deleteDoc(doc(fs,'sens',d.pubId))}catch(_){}}await updateDoc(doc(fs,'mdaughters',id),{show:false,pubId:null});lg('إخفاء بنت متزوجة من الشجرة (للأب: '+f.name+')')}
 setTimeout(()=>mdPanel(d.fatherPid),600)}catch(e){alert('تعذّر التنفيذ: '+(e.code||e))}}
 const mdRel=fid=>{const me=S&&S.pid?P(S.pid):null,f=P(fid);if(!me||!f)return'';const r=asRel(me,f);if(r.same)return'بنتك';if(r.none)return'';if(r.da==0&&r.db==1)return'حفيدتك';if(r.da==1&&r.db==0)return'أختك';if(r.db==0)return r.da==2?'عمّتك':'عمّة أحد أجدادك';return'بنت '+asTerm(r.da,r.db)};
@@ -877,23 +798,23 @@ else ub=aiMsg('u','<span class="aiu">'+esc(q)+'</span>',q);
 AC.fromMic=false;
 setTimeout(async()=>{let r;try{r=await aiAnswer(q)}catch(e){console.warn(e);r={text:'حدث خطأ غير متوقع أثناء البحث، حاول مرة أخرى.'}}aiMsg('a',r.html||aiHt(r.text),r.text,ub,q)},120)}
 function aiTxt(i){const t=AC.t[i]||'',slug=t.split(/\s+/).slice(0,4).join('-').replace(/[^\u0600-\u06FFa-zA-Z0-9\-]/g,'')||'إجابة',b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='مساعد-أبوهربيد-'+slug+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function aiFab(){const f=$('#aifab');if(f)f.hidden=!!(S&&S.guest)}
+function aiFab(){const f=$('#aifab');if(f)f.hidden=!!(S&&S.guest&&!(GS.tabs||[]).includes('assist'))}
 document.addEventListener('submit',e=>{if(e.target.id=='aif'){e.preventDefault();aiSend()}});
 {const app=document.getElementById('app');if(app)app.insertAdjacentHTML('beforeend','<button id="aifab" type="button" data-a="aio" aria-label="المساعد العائلي"><span>✦</span></button>')}
 
 const sibLbl=p=>`<button class="sb" data-a="sp" data-i="${esc(p.id)}">${esc(p.name)}</button>`;
-const sibBtns=p=>{if(!p||!p.parent||!P(p.parent))return'';const n=ch(p.parent).filter(x=>x.id!=p.id&&!x.daughter&&x.sex!='f').length;return `<button data-a="sib" data-i="${p.id}" data-k="b">👬 الإخوة (${n})</button>${S&&!S.guest?`<button data-a="sib" data-i="${p.id}" data-k="s">👭 الأخوات</button>`:''}<div id="sibv" class="sibv" style="flex-basis:100%"></div>`};
+const sibBtns=p=>{if(!p||!p.parent||!P(p.parent))return'';const n=ch(p.parent).filter(x=>x.id!=p.id&&!x.daughter).length;return `<button data-a="sib" data-i="${p.id}" data-k="b">👬 الإخوة (${n})</button>${S&&!S.guest?`<button data-a="sib" data-i="${p.id}" data-k="s">👭 الأخوات</button>`:''}<div id="sibv" class="sibv" style="flex-basis:100%"></div>`};
 async function sibShow(id,k){const box=$('#sibv');if(!box)return;const p=P(id);if(!p||!p.parent)return;
 if(box.dataset.k==k&&box.innerHTML.trim()){box.innerHTML='';box.dataset.k='';return}
 box.dataset.k=k;const fa=P(p.parent);
-if(k=='b'){const L=ch(p.parent).filter(x=>x.id!=p.id&&!x.daughter&&x.sex!='f').sort((x,y)=>(+x.year||9999)-(+y.year||9999));box.innerHTML='<p class="mdh">👬 إخوة '+esc(p.name)+' (أبناء '+esc(fa?fa.name:'')+')</p>'+(L.length?L.map(sibLbl).join(''):'<p class="sub">لا يوجد إخوة آخرون مسجّلون في الشجرة.</p>');return}
+if(k=='b'){const L=ch(p.parent).filter(x=>x.id!=p.id&&!x.daughter).sort((x,y)=>(+x.year||9999)-(+y.year||9999));box.innerHTML='<p class="mdh">👬 إخوة '+esc(p.name)+' (أبناء '+esc(fa?fa.name:'')+')</p>'+(L.length?L.map(sibLbl).join(''):'<p class="sub">لا يوجد إخوة آخرون مسجّلون في الشجرة.</p>');return}
 if(!S||S.guest){box.innerHTML='<p class="sub">قائمة الأخوات غير متاحة للضيف.</p>';return}
 if(!navigator.onLine&&S.role!='admin'&&S.pid!=p.parent){box.innerHTML='<p class="sub">تعذّر جلب قائمة الأخوات بدون اتصال بالإنترنت.</p>';return}
 box.innerHTML='<p class="sub">جارٍ التحميل…</p>';
-const arch=(await mdFetch(p.parent)).filter(d=>!d.show),pub=ch(p.parent).filter(x=>(x.daughter||x.sex=='f')&&x.id!=p.id);
+const arch=(await mdFetch(p.parent)).filter(d=>!d.show),pub=ch(p.parent).filter(x=>x.daughter&&x.id!=p.id);
 if(box.dataset.k!='s'||!box.isConnected)return;
 const rows=pub.map(sibLbl).join('')+arch.map(d=>`<span class="sb">${esc(d.name)}</span>`).join('');
-box.innerHTML='<p class="mdh">👭 أخوات '+esc(p.name)+' (بنات '+esc(fa?fa.name:'')+')</p>'+(rows||'<p class="sub">لا توجد أخوات مسجّلات.</p>')+'<p class="sub">الأخوات المعروضات: البنات المتزوجات في أرشيف العائلة، والمسجّلات في الشجرة بجنس «أنثى». وقد لا تظهر أخت لم يُسجَّل جنسها بعد.</p>'}
+box.innerHTML='<p class="mdh">👭 أخوات '+esc(p.name)+' (بنات '+esc(fa?fa.name:'')+')</p>'+(rows||'<p class="sub">لا توجد أخوات مسجّلات.</p>')+'<p class="sub">الأخوات المسجّلات هنّ البنات المتزوجات في أرشيف العائلة والمنشورات في الشجرة، ولا يسجّل الموقع البنات غير المتزوجات.</p>'}
 function node(p){const k=ch(p.id),o=exp.has(p.id),n=k.length;return `<li><div class="cd g${gd(p)} ${hl==p.id?'hit':''} ${p.alive===false?'dead':p.abroad?'ab':''}" data-a="sp" data-i="${p.id}"><b>${av(p)}${esc(p.name)}</b><small>${p.year||''}${agex(p)}${n?' • '+n+' أبناء':''}</small>${p.hus?`<small class="hs">زوجة: ${esc(p.hus)}</small>`:''}${bdg(p)}</div>${n?`<button class="tg" data-a="tg" data-i="${p.id}">${o?'−':'+'}</button>`:''}${o&&n?'<ul>'+k.map(node).join('')+'</ul>':''}</li>`}
 function lnode(p){const k=ch(p.id),o=exp.has(p.id),n=k.length;return `<div class="ln"><div class="lr ${hl==p.id?'hit':''}">${n?`<button class="tg" data-a="tg" data-i="${p.id}">${o?'▾':'◂'}</button>`:'<span class="dot">•</span>'}<span class="nm" data-a="sp" data-i="${p.id}"><b>${av(p)}${esc(p.name)}</b> <small>${p.year||''}${agex(p)}${n?' • '+n+' أبناء':''}</small> ${bdg(p)}</span></div>${o&&n?'<div class="lc">'+k.map(lnode).join('')+'</div>':''}</div>`}
 function curves(){const cv=$('#cv');if(!cv)return;const old=cv.querySelector('svg.cu');if(old)old.remove();
@@ -957,7 +878,7 @@ if(!w){w=document.createElement('div');w.id='wm';document.body.append(w)}w.style
 document.addEventListener('keydown',e=>{if(!prot())return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey,inp=['INPUT','TEXTAREA'].includes(e.target.tagName);
 if(e.key=='PrintScreen'||e.key=='F12'||(c&&e.shiftKey&&['i','j','c','s'].includes(k))||(!inp&&c&&['c','x','s','p','u','a'].includes(k))||(c&&['s','p','u'].includes(k)))e.preventDefault()});
 document.addEventListener('keyup',e=>{if(prot()&&e.key=='PrintScreen'){try{navigator.clipboard.writeText('محتوى محمي')}catch(_){}}});
-const GEMINI_PROXY_URL="https://abuharbid-gemini-proxy.abuharbid-2026.workers.dev";
+const GEMINI_PROXY_URL = "https://abuharbid-gemini-proxy.abuharbid-2026.workers.dev";
 const aiUrlFrom=x=>x.aiUrl===undefined?GEMINI_PROXY_URL:(/^https:\/\/\S+$/.test(x.aiUrl||'')?String(x.aiUrl).replace(/\/+$/,''):'');
 let AIURL='',AIALL=false;
 onSnapshot(doc(fs,'settings','app'),d=>{const x=d.exists()?d.data():{},n=x.waNumber;if(n)$('#fab').href='https://wa.me/'+n;AIURL=aiUrlFrom(x);AIALL=!!x.aiAll},()=>{});
@@ -979,11 +900,8 @@ if(S.pid&&db.sensOk&&!profOk()){const b=document.createElement('button');b.id='p
 if(r&&r.link&&r.on!==false&&!db.joined){const b=document.createElement('button');b.id='wjb';b.className='pls';b.dataset.a='wjo';b.textContent='📢 انضم للمجموعة';h.append(b)}}
 function rmdCard(){const r=db.remind||{},g=(k,d)=>esc(r[k]||d);return `<div style="background:#e9f3ec;border-radius:16px;padding:14px"><b style="font-size:17px">🔔 ${g('t','تذكير أفراد العائلة')}</b><div style="color:#1d7a4a;font-weight:500;margin:2px 0">${g('s','عائلة أبو هربيد 🌳')}</div><p style="margin:8px 0;line-height:1.9">${g('m','أهلنا وأحبابنا، انضموا إلى مجموعة العائلة على الواتساب، لتتابعوا أخبار العائلة ومناسباتها وتبقوا على تواصل مع الجميع.')}</p><a href="${esc(r.link||'#')}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#1b6b4a;color:#fff;border-radius:12px;padding:11px;font-weight:700">↗ ${g('b','اضغط هنا للانضمام للمجموعة')}</a><div style="color:#4a5a52;font-size:13px;margin:8px 0">${g('f','معًا نحفظ تاريخنا.. ونبني مستقبل أجيالنا ❤️')}</div></div><div class="row"><button class="btn" data-a="wjd">✅ انضممت للمجموعة</button><button data-a="cl">إغلاق</button></div>`}
 const wjBtn=c=>db.wj.some(x=>x.id==c.id)?'<small>✓ في المجموعة</small> <button data-a="wju" data-i="'+c.id+'">إلغاء</button>':'<button data-a="wjm" data-i="'+c.id+'">تم ضمه للمجموعة</button>';
-const kidCan=p=>!!p&&!!S&&!S.guest&&!!S.pid&&p.parent==S.pid&&p.id!=S.pid;
-const KID_K=['abroad','hood','job','skills','fam','sp'],KID_LB={hood:'الحي',job:'المهنة',skills:'المهارات',fam:'عدد الأفراد',sp:'اسم الزوجة',abroad:'الإقامة في الخارج'};
-const lgKid=t=>addDoc(collection(fs,'log'),{w:S.name,t,d:new Date().toLocaleString('ar'),ts:Date.now(),kid:true,by:S.uid});
-async function editP(i){const p=P(i);if(!p)return;if(!adm()&&!can('people')&&i==S.pid)return profForm(i);const kid=!adm()&&!can('people')&&i!=S.pid&&kidCan(p);if(!adm()&&!can('people')&&i!=S.pid&&!kid)return;setTimeout(()=>loadBig(i),60);const own=!adm()&&!can('people'),K=kid?KID_K:['abroad','hood','job','skills','fam','sp','phone','idn','spid'];
-fm(own?esc((kid?'بيانات ابني — ':'ملفي الشخصي — ')+p.name+(p.year?' ('+p.year+')':'')):'تعديل البيانات',own?[...(p.photo?[{t:'i',l:p.photo}]:[]),{t:'n',l:kid?'يمكنك استكمال البيانات غير المحمية لابنك: الحي والمهنة والمهارات وعدد الأفراد واسم الزوجة والإقامة في الخارج. أما الاسم وسنة الميلاد وحالة الحياة والجوال والهوية فيعدّلها المدير أو صاحب الملف نفسه. وتُسجَّل تعديلاتك في سجل المدير.':'يمكنك تسجيل الدخول باستخدام سنة ميلادك والكود الخاص بك. إذا رغبت في تغيير الكود، يُرجى طلب كود جديد من مدير الموقع.'},...PF(p).filter(x=>K.includes(x.k))]:PF(p),async d=>{const{idn,spid,phone,...pub}=clean(d);{const dyv=tx(pub.dy);if(dyv){if(!/^\d{4}$/.test(dyv)||+dyv>CY||(tx(pub.year)&&+dyv<+tx(pub.year))){alert('سنة الوفاة غير صحيحة: 4 أرقام، ولا تسبق سنة الميلاد، ولا تتجاوز السنة الحالية.');return}if(pub.alive!==false){alert('اكتب سنة الوفاة بعد إلغاء «على قيد الحياة».');return}}}{const bad=[['idn',idn],['spid',spid],['phone',phone],['fam',pub.fam]].filter(([k,v])=>tx(v)&&tx(v)!=tx(p[k])&&fieldErr(k,v));if(bad.length){alert(bad.map(([k,v])=>fieldErr(k,v)).join('\n'));return}}if(own){Object.keys(pub).forEach(k=>{if(!K.includes(k))delete pub[k]})}else if(pub.name!==p.name)pub.first=fw(pub.name);const kch=kid?Object.keys(pub).filter(k=>k=='abroad'?!!pub[k]!=!!p[k]:tx(pub[k])!=tx(p[k])):[];await updateDoc(doc(fs,'persons',i),pub);if(kid&&kch.length)lgKid('تعديل بيانات ابنه '+p.name+' (الحقول: '+kch.map(k=>KID_LB[k]||k).join('، ')+')').catch(()=>{});if(adm()||(own&&!kid)){await setDoc(doc(fs,'sens',i),{idn,spid,phone});if(own){db.sens[i]={id:i,idn,spid,phone};rebuild()}}if(S.role!='member')lg('تعديل بيانات: '+p.name);cl();ui()})}
+async function editP(i){const p=P(i);if(!p)return;if(!adm()&&!can('people')&&i==S.pid)return profForm(i);setTimeout(()=>loadBig(i),60);const own=!adm()&&!can('people'),K=['abroad','hood','job','skills','fam','sp','phone','idn','spid'];
+fm(own?esc('ملفي الشخصي — '+p.name+(p.year?' ('+p.year+')':'')):'تعديل البيانات',own?[...(p.photo?[{t:'i',l:p.photo}]:[]),{t:'n',l:'يمكنك تسجيل الدخول باستخدام سنة ميلادك والكود الخاص بك. إذا رغبت في تغيير الكود، يُرجى طلب كود جديد من مدير الموقع.'},...PF(p).filter(x=>K.includes(x.k))]:PF(p),async d=>{const{idn,spid,phone,...pub}=clean(d);{const bad=[['idn',idn],['spid',spid],['phone',phone],['fam',pub.fam]].filter(([k,v])=>tx(v)&&tx(v)!=tx(p[k])&&fieldErr(k,v));if(bad.length){alert(bad.map(([k,v])=>fieldErr(k,v)).join('\n'));return}}if(own){Object.keys(pub).forEach(k=>{if(!K.includes(k))delete pub[k]})}else if(pub.name!==p.name)pub.first=fw(pub.name);await updateDoc(doc(fs,'persons',i),pub);if(adm()||own){await setDoc(doc(fs,'sens',i),{idn,spid,phone});if(own){db.sens[i]={id:i,idn,spid,phone};rebuild()}}if(S.role!='member')lg('تعديل بيانات: '+p.name);cl();ui()})}
 
 async function profForm(i){const p=P(i);if(!p)return;setTimeout(()=>loadBig(i),60);
 const OPT=['sp','spid'],LB={idn:'رقم الهوية',phone:'الجوال',fam:'عدد الأفراد',hood:'الحي',job:'المهنة',photo:'الصورة',spid:'هوية الزوجة'},
@@ -1046,20 +964,18 @@ const sq=async(f,z,q)=>{const{w,h,d}=await loadImg(f),m=Math.min(w,h),c=document
 function loadBig(id){const p=P(id);if(!p||!p.photo)return;getDoc(doc(fs,'photos',id)).then(d=>{const im=$('#pbig');if(d.exists()&&im&&d.data().b)im.src=d.data().b}).catch(()=>{})}
 /* صور */
 const shrink=async(f,m,q)=>{const{w,h,d}=await loadImg(f),k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(d,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
-async function img(f){try{for(const[m,q]of[[900,.72],[600,.6],[400,.5],[300,.45]]){const u=await shrink(f,m,q);if(u.length<700000)return u}}catch(e){if(f.size<=500000&&/^image\/(jpeg|png|webp)$/.test(f.type||'')){const u=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error('read'));r.readAsDataURL(f)});if(u.length<700000)return u}throw e}throw{code:'الصورة كبيرة جدًا، اختر صورة أصغر'}}
-const fmErr=e=>{const c=String((e&&(e.code||e.message))||e);if(e&&e.message=='file-read')return 'تعذّر قراءة الصورة من جهازك. اختر صورة بصيغة JPG أو PNG (صيغة HEIC لا تعمل)، أو التقط لقطة شاشة للصورة وارفعها.'+(e.detail?'\n('+e.detail+')':'');if(c=='permission-denied')return 'ليس لديك صلاحية حفظ هذا العنصر.';if(/too.?large|exceeds|invalid-argument/i.test(c))return 'حجم البيانات كبير جداً. اختر صورة أصغر.';return 'تعذّر الحفظ: '+c};
+async function img(f){for(const[m,q]of[[900,.72],[600,.6],[400,.5]]){const u=await shrink(f,m,q);if(u.length<700000)return u}throw{code:'الصورة كبيرة جدًا'}}
 /* نوافذ */
 const md=h=>{$('#md').innerHTML=`<div class="mc">${h}</div>`;$('#md').hidden=false;mdHook()},cl=()=>$('#md').hidden=true;
 function fm(t,f,ok){md(`<h3>${t}</h3><form>${f.map(x=>x.t=='i'?`<img id="pbig" class="pbig" src="${x.l}" draggable="false">`:x.t=='n'?`<p class="sub">${x.l}</p>`:x.t=='d'?`<label>${x.l}<input type="date" name="${x.k}"></label>`:x.t=='f'?`<label>${x.l}<input type="file" name="${x.k}" accept="image/*"></label>`:x.t=='c'?`<label class="ck"><input type="checkbox" name="${x.k}" ${x.v?'checked':''}>${x.l}</label>`:x.t=='s'?`<label>${x.l}<select name="${x.k}">${x.o.map(o=>`<option value="${o[0]}" ${o[0]==x.v?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`:x.t=='a'?`<label>${x.l}<textarea name="${x.k}" rows="5">${esc(x.v)}</textarea></label>`:`<label>${x.l}<input name="${x.k}" value="${esc(x.v)}"></label>`).join('')}<div class="row"><button class="btn">حفظ</button><button type="button" data-a="cl">إلغاء</button></div></form>`);
-$('#md form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);f.filter(x=>x.t=='c').forEach(x=>d[x.k]=e.target[x.k].checked);try{await ok(d)}catch(err){console.warn(err);alert(fmErr(err))}}}
-const PF=p=>[{k:'name',l:'الاسم الرباعي',v:p.name},{k:'kunya',l:'الكنية (مثل: أبو محمد) — اختياري',v:p.kunya},{k:'sex',l:'الجنس',t:'s',o:[['','غير محدد'],['m','ذكر'],['f','أنثى']],v:p.sex||''},{k:'mom',l:'اسم الأم (اختياري)',v:p.mom},{k:'year',l:'سنة الميلاد',v:p.year},{k:'alive',l:'على قيد الحياة',t:'c',v:p.alive!==false},{k:'dy',l:'سنة الوفاة (إن كان متوفى)',v:p.dy},{k:'abroad',l:'في الخارج',t:'c',v:p.abroad},{k:'idn',l:'رقم الهوية',v:p.idn},{k:'phone',l:'رقم الجوال',v:p.phone},{k:'fam',l:'عدد أفراد الأسرة',v:p.fam},{k:'sp',l:'اسم الزوجة',v:p.sp},{k:'spid',l:'رقم هوية الزوجة',v:p.spid},{k:'hood',l:'الحي',v:p.hood},{k:'job',l:'المهنة',v:p.job},{k:'skills',l:'المهارات والخبرات',v:p.skills}];
-const clean=d=>{d.year=nd(d.year);d.dy=nd(d.dy);d.fam=nd(d.fam);d.idn=nd(d.idn);d.spid=nd(d.spid);d.phone=nd(d.phone);return d};
-const guestCard=p=>{const f=P(p.parent),k=ch(p.id);return `<h3>${esc(p.name)}</h3><dl>${p.year?`<dt>سنة الميلاد</dt><dd>${esc(p.year)}</dd>`:''}<dt>الحالة</dt><dd>${p.alive===false?'متوفى':'حي'}</dd></dl>${f?`<p>الأب: <button data-a="sp" data-i="${f.id}">${esc(f.name)}</button></p>`:''}${k.length?`<p>الأبناء:</p>${k.map(c=>`<button data-a="sp" data-i="${c.id}">${esc(c.name)}</button> `).join('')}`:''}<div class="row"><button data-a="cl">إغلاق</button></div>`};
-function showP(id){const p=P(id);if(!p)return;if(S&&S.guest){md(guestCard(p));return}const f=P(p.parent),k=ch(id),r=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';
-md(`<h3>${esc(p.name)}</h3>${p.photo?(p.alive===false||p.abroad?`<span class="pbw ${p.alive===false?'dead':'ab'}"><img id="pbig" class="pbig" src="${p.photo}" draggable="false"></span>`:`<img id="pbig" class="pbig" src="${p.photo}" draggable="false">`):''}<dl>${p.year?r('سنة الميلاد',p.year):'<dt>سنة الميلاد</dt><dd style="color:#b45309">غير مدخلة</dd>'}${r('الحالة',(p.alive===false?'متوفى'+(p.dy?' سنة '+p.dy:''):'حي')+(p.abroad?' • في الخارج':'')+(isChild(p)?' • طفل':''))}${r('اسم الأم',p.mom)}${p.daughter?r('زوجها',p.hus):''}${r('المهنة',p.job)}${r('الحي',p.hood)}${r('المهارات',p.skills)}${r('عدد أفراد الأسرة',p.fam)}${r('اسم الزوجة',p.sp)}${S.role!='member'||p.id==S.pid?r('رقم الجوال',p.phone):''}${adm()||p.id==S.pid?r('رقم الهوية',p.idn)+r('هوية الزوجة',p.spid):''}</dl>
+$('#md form').onsubmit=e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);f.filter(x=>x.t=='c').forEach(x=>d[x.k]=e.target[x.k].checked);ok(d)}}
+const PF=p=>[{k:'name',l:'الاسم الرباعي',v:p.name},{k:'kunya',l:'الكنية (مثل: أبو محمد) — اختياري',v:p.kunya},{k:'year',l:'سنة الميلاد',v:p.year},{k:'alive',l:'على قيد الحياة',t:'c',v:p.alive!==false},{k:'abroad',l:'في الخارج',t:'c',v:p.abroad},{k:'idn',l:'رقم الهوية',v:p.idn},{k:'phone',l:'رقم الجوال',v:p.phone},{k:'fam',l:'عدد أفراد الأسرة',v:p.fam},{k:'sp',l:'اسم الزوجة',v:p.sp},{k:'spid',l:'رقم هوية الزوجة',v:p.spid},{k:'hood',l:'الحي',v:p.hood},{k:'job',l:'المهنة',v:p.job},{k:'skills',l:'المهارات والخبرات',v:p.skills}];
+const clean=d=>{d.year=nd(d.year);d.fam=nd(d.fam);d.idn=nd(d.idn);d.spid=nd(d.spid);d.phone=nd(d.phone);return d};
+function showP(id){const p=P(id);if(!p)return;const f=P(p.parent),k=ch(id),r=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';
+md(`<h3>${esc(p.name)}</h3>${p.photo?(p.alive===false||p.abroad?`<span class="pbw ${p.alive===false?'dead':'ab'}"><img id="pbig" class="pbig" src="${p.photo}" draggable="false"></span>`:`<img id="pbig" class="pbig" src="${p.photo}" draggable="false">`):''}<dl>${p.year?r('سنة الميلاد',p.year):'<dt>سنة الميلاد</dt><dd style="color:#b45309">غير مدخلة</dd>'}${r('الحالة',(p.alive===false?'متوفى':'حي')+(p.abroad?' • في الخارج':'')+(isChild(p)?' • طفل':''))}${p.daughter?r('زوجها',p.hus):''}${r('المهنة',p.job)}${r('الحي',p.hood)}${r('المهارات',p.skills)}${r('عدد أفراد الأسرة',p.fam)}${r('اسم الزوجة',p.sp)}${S.role!='member'||p.id==S.pid?r('رقم الجوال',p.phone):''}${adm()||p.id==S.pid?r('رقم الهوية',p.idn)+r('هوية الزوجة',p.spid):''}</dl>
 ${f?`<p>الأب: <button data-a="sp" data-i="${f.id}">${esc(f.name)}</button></p>`:''}
 ${k.length?`<p>الأبناء:</p>${k.map(c=>`<button data-a="sp" data-i="${c.id}">${esc(c.name)}</button> `).join('')}`:''}
-<div class="row" style="flex-wrap:wrap">${k.length?`<button data-a="fo" data-i="${id}">سلسلته كاملة (${desc(id).length})</button>`:''}${can('people')||id==S.pid||kidCan(p)?`<button data-a="pe" data-i="${id}">${can('people')?'تعديل':id==S.pid?'تعديل ملفي':'تعديل بيانات ابني'}</button>`:''}${mdBtn(P(id))}${sibBtns(P(id))}${attBtn(P(id))}${S&&!S.guest&&id==S.pid?'<button data-a="aigo">✦ المساعد الذكي</button><button data-a="vid" data-i="profile">🎬 شرح ملفي</button>':''}${adm()?`<button data-a="pph" data-i="${id}">تغيير الصورة</button><button data-a="pa" data-i="${id}">+ ابن</button><button data-a="pab" data-i="${id}">+ أبناء دفعة واحدة</button><button data-a="pc" data-i="${id}">كود الدخول</button>${p.parent?`<button data-a="pd" data-i="${id}">حذف</button>`:''}`:''}<button data-a="cl">إغلاق</button></div>`)}
+<div class="row" style="flex-wrap:wrap">${k.length?`<button data-a="fo" data-i="${id}">سلسلته كاملة (${desc(id).length})</button>`:''}${can('people')||id==S.pid?`<button data-a="pe" data-i="${id}">${can('people')?'تعديل':'تعديل ملفي'}</button>`:''}${mdBtn(P(id))}${sibBtns(P(id))}${S&&!S.guest&&id==S.pid?'<button data-a="aigo">✦ المساعد الذكي</button>':''}${adm()?`<button data-a="pph" data-i="${id}">تغيير الصورة</button><button data-a="pa" data-i="${id}">+ ابن</button><button data-a="pab" data-i="${id}">+ أبناء دفعة واحدة</button><button data-a="pc" data-i="${id}">كود الدخول</button>${p.parent?`<button data-a="pd" data-i="${id}">حذف</button>`:''}`:''}<button data-a="cl">إغلاق</button></div>`)}
 /* طباعة الشجرة والسجل */
 const sn=n=>String(n||'').trim().split(/\s+/).slice(0,2).join(' '),kd=id=>ch(id).sort((a,b)=>(+a.year||9999)-(+b.year||9999));
 const tag=p=>`<span class="yr">${p.year||''}${agex(p)}</span>${p.alive===false?' <small class="dd">متوفى</small>':''}`,LG='<p class="sub">الرقم بعد كلمة «ذرية» = عدد الأبناء والأحفاد وما بعدهم.</p>';
@@ -1119,7 +1035,7 @@ nav.addEventListener('pointermove',e=>{if(!source)return;if(Math.abs(e.clientX-s
 nav.addEventListener('pointerup',e=>{if(!source)return;const from=source,b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#nv button[data-a="tab"]');if(moved&&b&&b.dataset.i!==from){e.preventDefault();reorder(from,b.dataset.i)}source=null;nav.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'))});
 nav.addEventListener('pointercancel',()=>{source=null;nav.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'))});})();
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=t.dataset.i,k=t.dataset.k;
-if(a=='bg'&&e.target!=t)return;if(drag&&t.classList.contains('cd'))return;if(S&&(S.guest||!navigator.onLine)&&!['tab','tg','sp','cl','bg','zi','zo','fit','find','out','bell','nt','vw','ea','ec','fo','unf','sb','br','fsx','sg1','sg2','sgt','sgr','sgc','sgf','sga','sgb','sgo','sgx','sgp','th','im','mi','sc','mf','sgz','asp','asmic','asgo','asbio','aschk','asread','asstop','ascp','aswa','asimg','sgv','mdp','aio','aivo','aimic','aiq','aicp','aitx','airead','aiopen','aied','aigo','aistopread','sib','brpt','brpr'].includes(a)){if(!S.guest)toast('أنت غير متصل — العرض فقط');return}
+if(a=='bg'&&e.target!=t)return;if(drag&&t.classList.contains('cd'))return;if(S&&(S.guest||!navigator.onLine)&&!['tab','tg','sp','cl','bg','zi','zo','fit','find','out','bell','nt','vw','ea','ec','fo','unf','sb','br','fsx','sg1','sg2','sgt','sgr','sgc','sgf','sga','sgb','sgo','sgx','sgp','th','im','mi','sc','mf','sgz','asp','asmic','asgo','asbio','aschk','asread','asstop','ascp','aswa','asimg','sgc','mdl','aio','aivo','aimic','aiq','aicp','aitx','airead','aiopen','aied','aigo','aistopread','sib'].includes(a)){if(!S.guest)toast('أنت غير متصل — العرض فقط');return}
 if(a=='sectionimg'){const f=$('#sectionFile');if(f){f.value='';f.click()}}
 else if(a=='sectionreset'){localStorage.removeItem('ah_section_image_'+i);render();toast('تمت استعادة صورة القسم الافتراضية')}
 else if(a=='footerimg'){const f=$('#footerFile');if(f){f.value='';f.click()}}
@@ -1139,12 +1055,12 @@ else if(a=='aistopread'){aiStopSpeak()}
 else if(a=='sib'){sibShow(i,k)}
 else if(a=='aigo'){cl();aiOpen()}
 else if(a=='aiopen'){aiClose();tab=i;render()}
-else if(a=='mdp'){mdPanel(i)}
+else if(a=='mdl'){mdPanel(i)}
 else if(a=='mda'){if(mdCan(i))mdForm(i)}
 else if(a=='mde'){const d=mdGet(i);if(d&&mdCan(d.fatherPid))mdForm(d.fatherPid,d)}
 else if(a=='mdv'&&S&&S.role=='admin'){mdToggle(i)}
 else if(a=='mdd'&&S&&S.role=='admin'){const d=mdGet(i);if(!d)return;if(d.show){alert('أخفِها من الشجرة أولًا ثم احذفها');return}if(!confirm('حذف «'+d.name+'» نهائيًا من الأرشيف الخاص؟'))return;try{await deleteDoc(doc(fs,'mdaughters',i));lg('حذف من الأرشيف الخاص (للأب: '+((P(d.fatherPid)||{}).name||'')+')');setTimeout(()=>mdPanel(d.fatherPid),600)}catch(e){alert('تعذّر الحذف: '+(e.code||e))}}
-else if(a=='sgv'&&SL()>=1){sCsv(k)}
+else if(a=='sgc'&&SL()>=1){sCsv(k)}
 else if(a=='asp'){AS['s'+k]=i;const p=P(i);AS['t'+k]=p?p.name:'';const inp=$('#as'+k);if(inp&&p)inp.value=p.name;const r=$('#as'+k+'r');if(r)r.innerHTML=''}
 else if(a=='asmic'){asMic(tx=>{const inp=$('#as'+i);if(inp)inp.value=tx;asSug(i,tx)})}
 else if(a=='asgo'){asKin()}
@@ -1188,28 +1104,6 @@ else if(a=='sgf'&&SL()>=2){SG['q'+k]=($('#sgq'+k)||{}).value||'';gRef(k,true)}
 else if((a=='sga'||a=='sgb')&&SL()>=2){const g=a=='sga'?'A':'B';SG[g].set(i,true);gRef(g);toast('أُضيف إلى المجموعة ('+gn(g)+')')}
 else if(a=='sgo'&&SL()>=2){const o=sOv().map(p=>p.id);if(k=='A')o.forEach(x=>SG.xA.add(x));else if(k=='B')o.forEach(x=>SG.xB.add(x));else SG.ack=true;gRef('A',k=='K');gRef('B',k=='K')}
 else if(a=='sgx'&&SL()>=2){sRun()}
-else if(a=='bra'&&SL()>=3){brAdd()}
-else if(a=='brimp'&&SL()>=3){brImport()}
-else if(a=='brn'&&SL()>=3){brRename(i)}
-else if(a=='brh'&&SL()>=3){brHead(i)}
-else if(a=='brm1'&&SL()>=3){brMove(i,-1)}
-else if(a=='brm2'&&SL()>=3){brMove(i,1)}
-else if(a=='brx'&&SL()>=3){brEx(i)}
-else if(a=='brdel'&&SL()>=3){brDel(i)}
-else if(a=='brp'&&SL()>=3){brPicked(i)}
-else if(a=='bre'&&SL()>=3){brExAdd(i,k)}
-else if(a=='brr'&&SL()>=3){brExRem(i,k)}
-else if(a=='brpt'&&SL()>=1){brPrintDlg('t')}
-else if(a=='brpr'&&SL()>=1){brPrintDlg('r')}
-else if(a=='att'){attOpen(i)}
-else if(a=='attd'){attDownload()}
-else if(a=='atto'){attOpenFile()}
-else if(a=='attx'){attDel()}
-else if(a=='vid'){vidOpen(i,false)}
-else if(a=='vidm'&&adm()){vidAdmin()}
-else if(a=='vidup'&&adm()){vidUp(i)}
-else if(a=='vidlk'&&adm()){vidLink(i)}
-else if(a=='vidrs'&&adm()){vidReset(i)}
 else if(a=='sgz'&&SL()>=2){SG.A=new Map();SG.B=new Map();SG.xA=new Set();SG.xB=new Set();SG.ack=false;SG.mode='both';SG.refG='B';SG.age=16;SG.ref=new Date().getFullYear();SG.alive=true;SG.qA='';SG.qB='';SG.res=null;render()}
 else if(a=='sgp'&&SL()>=1){sPrint(k)}
 else if(a=='sgs'&&adm()){const c=db.codes.find(x=>x.id==i);if(!c)return;const br=sBr().list;md(`<h3>نطاق بيانات ${esc(c.label||'')}</h3><p class="sub">بدون تحديد = كل الفروع.</p><div class="sgbox">${br.map(b=>`<label class="ck"><input type="checkbox" class="sgsc" value="${b.id}" ${(c.statScope||[]).includes(b.id)?'checked':''}> ${esc(b.name)} <small>(${desc(b.id).length+1})</small></label>`).join('')}</div><div class="row"><button class="btn" data-a="sgss" data-i="${c.id}">حفظ</button><button data-a="cl">إلغاء</button></div>`)}
@@ -1220,7 +1114,7 @@ else if(a=='bkv'&&adm()){bkVer()}
 else if(a=='bkp'&&adm()){bkPrev()}
 else if(a=='bkr'&&adm()){bkRun()}
 else if(a=='sb')brOpen();else if(a=='br')brGo(i);else if(a=='unf'){hl=null;focus=null;exp=new Set([R().id]);render()}
-else if(a=='pw'&&adm()){md(`<h3>إعدادات المدير</h3><div class="row" style="flex-direction:column"><button class="btn" data-a="wn">رقم واتساب المدير (الزر العائم)</button><button class="btn" data-a="wl">رابط مجموعة واتساب</button><button class="btn" data-a="wm">رسالة التذكير بالانضمام</button><button class="btn" data-a="vidm">🎬 فيديوهات الشرح (رفع وتغيير)</button><button class="btn" data-a="wai">🤖 رابط المساعد الذكي (Cloudflare)</button><button class="btn" data-a="gset">دخول الضيف (تشغيل/إيقاف وأقسام)</button><button data-a="pwc">تغيير كلمة المرور</button><button data-a="cl">إغلاق</button></div>`)}
+else if(a=='pw'&&adm()){md(`<h3>إعدادات المدير</h3><div class="row" style="flex-direction:column"><button class="btn" data-a="wn">رقم واتساب المدير (الزر العائم)</button><button class="btn" data-a="wl">رابط مجموعة واتساب</button><button class="btn" data-a="wm">رسالة التذكير بالانضمام</button><button class="btn" data-a="wai">🤖 رابط المساعد الذكي (Cloudflare)</button><button class="btn" data-a="gset">دخول الضيف (تشغيل/إيقاف وأقسام)</button><button data-a="pwc">تغيير كلمة المرور</button><button data-a="cl">إغلاق</button></div>`)}
 else if(a=='gset'&&adm()){md(`<h3>دخول الضيف</h3><p class="sub">الحالة: <b>${GS.on?'مفعّل ✅':'متوقف ⛔'}</b></p><p class="sub">الأقسام المتاحة للضيف: ${GUESTOK.filter(k=>(GS.tabs||[]).includes(k)).map(k=>TABS.find(t=>t[0]==k)[1]).join('، ')||'لا شيء'}</p><div class="row" style="flex-direction:column"><button class="btn" data-a="gtg">${GS.on?'إيقاف دخول الضيف':'تشغيل دخول الضيف'}</button><button data-a="gsc">اختيار الأقسام</button><button data-a="cl">إغلاق</button></div>`)}
 else if(a=='gtg'&&adm()){const on=!GS.on;try{await setDoc(doc(fs,'settings','guest'),{on,tabs:GS.tabs||[]},{merge:true})}catch(x){alert('تعذّر الحفظ: '+(x.code||x));return}lg(on?'تشغيل دخول الضيف':'إيقاف دخول الضيف');cl();toast(on?'تم تشغيل دخول الضيف':'تم إيقاف دخول الضيف')}
 else if(a=='gsc'&&adm()){fm('أقسام الضيف',GUESTOK.map(k=>({k,l:TABS.find(t=>t[0]==k)[1],t:'c',v:(GS.tabs||[]).includes(k)})),async d=>{const tabs=GUESTOK.filter(k=>d[k]);try{await setDoc(doc(fs,'settings','guest'),{on:GS.on,tabs},{merge:true})}catch(x){alert('تعذّر الحفظ: '+(x.code||x));return}lg('تعديل أقسام الضيف');cl();toast('تم حفظ أقسام الضيف')})}
@@ -1232,7 +1126,7 @@ fm('تغيير كلمة المرور',[{k:'p1',l:'كلمة المرور الجد
 else if(a=='cn'){const c=db.codes.find(c=>c.code==i);fm('تغيير الكود',[{k:'code',l:'الكود الجديد (حروف إنجليزية وأرقام، 4 فأكثر) — اتركه فارغاً لتوليد كود عشوائي',v:''}],async d=>{const nc=cod(d.code);if(d.code.trim()&&nc.length<4){alert('الكود 4 خانات على الأقل (حروف إنجليزية وأرقام)');return}const n=await mkSafe({role:c.role,year:c.year,label:c.label,pid:c.pid||null,perms:c.perms||[],...(nc?{code:nc}:{})});if(!n)return;await deleteDoc(doc(fs,'users',c.id));codeBox(n,'الكود الجديد')})}
 else if(a=='cp'){const t=decodeURIComponent(k);try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('تم النسخ')}
 
-else if(a=='qa'){fm('استفتاء جديد',[{k:'q',l:'السؤال',t:'a',v:''},{k:'opts',l:'الخيارات: اكتب ما تشاء، كل خيار في سطر مستقل، وبالعدد الذي تريده (خياران على الأقل)',t:'a',v:''}],async d=>{const q=String(d.q||'').trim(),opts=pollOpts(d.opts);if(!q){alert('اكتب السؤال');return}if(opts.length<2){alert('اكتب خيارين على الأقل، كل خيار في سطر مستقل');return}const r=await addDoc(collection(fs,'polls'),{q,opts,pair:opts.slice(0,2),date:today(),ts:Date.now()});lg('استفتاء: '+q);note('استفتاء جديد: '+q);cl();if(confirm('تم النشر بنجاح! هل تريد مشاركة المنشور على واتساب؟'))shareWA('📊 استفتاء: '+q,dlk('polls',r.id))})}
+else if(a=='qa'){fm('استفتاء جديد',[{k:'q',l:'السؤال',t:'a',v:''},{k:'pair',l:'نوع الإجابة',t:'s',v:'موافق|رفض',o:[['صح|خطأ','صح / خطأ'],['موافق|رفض','موافق / رفض'],['أقبل|لا أقبل','أقبل / لا أقبل'],['أحضر|لم أحضر','أحضر / لم أحضر']]}],async d=>{const r=await addDoc(collection(fs,'polls'),{q:d.q,pair:d.pair.split('|'),date:today(),ts:Date.now()});lg('استفتاء: '+d.q);note('استفتاء جديد: '+d.q);cl();if(confirm('تم النشر بنجاح! هل تريد مشاركة المنشور على واتساب؟'))shareWA('📊 استفتاء: '+d.q,dlk('polls',r.id))})}
 else if(a=='vt'){await setDoc(doc(fs,'votes',i+'_'+S.uid),{poll:i,uid:S.uid,c:+k})}
 else if(a=='qd'){if(!confirm('حذف الاستفتاء؟'))return;const b=writeBatch(fs);b.delete(doc(fs,'polls',i));db.votes.filter(x=>x.poll==i).forEach(x=>b.delete(doc(fs,'votes',x.id)));await b.commit()}
 else if(a=='wq'||a=='wqn'){if(a=='wqn'){const m=db.myreq,b=writeBatch(fs);b.delete(doc(fs,'wareq',S.uid));b.delete(doc(fs,'waphones',m.phone));await b.commit()}
@@ -1273,7 +1167,7 @@ else if(a=='rp'){const v=$('#rt').value,o=$('#ori').value;if(v=='tree'&&!selIds(
 /* التقارير والإحصائيات */
 let SG={A:new Map(),B:new Map(),xA:new Set(),xB:new Set(),ack:false,mode:'both',refG:'B',age:16,ref:new Date().getFullYear(),alive:true,sort:'total',dir:'desc',qA:'',qB:'',res:null};
 const LVN={none:'عدم السماح',view:'المشاهدة فقط',work:'المشاهدة والعمل',manage:'إدارة التقارير (دون منح الصلاحيات)'};
-function SL(){return !S||S.guest?0:S.role=='admin'?3:S.role!='sup'?0:({view:1,work:2,manage:3})[S.stats]||0;}
+const SL=()=>!S||S.guest?0:S.role=='admin'?3:S.role!='sup'?0:({view:1,work:2,manage:3})[S.stats]||0;
 const sPool=()=>{if(!S||S.role=='admin'||!(S.scope||[]).length)return db.persons;const z=new Set();S.scope.forEach(id=>{if(P(id)){z.add(id);desc(id).forEach(x=>z.add(x))}});return db.persons.filter(p=>z.has(p.id))};
 const nf=x=>String(Math.round(x*100)/100);
 const SBN=['محمد صالح علي أبوهربيد','ذيب محمد إسماعيل أبوهربيد','يوسف صالح علي أبوهربيد','عبدالله إبراهيم سالم أبوهربيد','عثمان خليل محمد أبوهربيد','محمد إبراهيم محمود أبوهربيد','محمود إبراهيم محمود أبوهربيد','محمد حسن أحمد أبوهربيد'];
@@ -1282,9 +1176,9 @@ const sBr=()=>{const m=new Map(SBN.map(n=>[sKey(n),[]]));db.persons.forEach(p=>{
 const gn=k=>k=='A'?'أ':'ب';
 const p2=n=>String(n).padStart(2,'0'),dt=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 const sAge=p=>{const y=+p.year;return p.year&&!isNaN(y)&&y>1800?SG.ref-y:null};
-const sGrp=(map,ex)=>{const pool=new Set(sPool().map(p=>p.id)),ids=new Set();map.forEach((d,id)=>{if(!pool.has(id))return;ids.add(id);if(d)desc(id).forEach(x=>{if(pool.has(x))ids.add(x)})});if(ex)ex.forEach(x=>ids.delete(x));let a=[...ids].map(P).filter(Boolean);if(SG.alive)a=a.filter(p=>p.alive!==false&&!p.abroad);return a};
+const sGrp=(map,ex)=>{const pool=new Set(sPool().map(p=>p.id)),ids=new Set();map.forEach((d,id)=>{if(!pool.has(id))return;ids.add(id);if(d)desc(id).forEach(x=>{if(pool.has(x))ids.add(x)})});if(ex)ex.forEach(x=>ids.delete(x));let a=[...ids].map(P).filter(Boolean);if(SG.alive)a=a.filter(p=>p.alive!==false);return a};
 const sSt=g=>{const known=g.filter(p=>sAge(p)!==null),over=known.filter(p=>sAge(p)>=SG.age).length;return{n:g.length,known:known.length,over,unk:g.filter(p=>sAge(p)===null),pct:known.length?over/known.length*100:null}};
-const sPb=k=>S&&SL()>=1?`<button data-a="sgp" data-k="${k}">🖨️ طباعة</button><button data-a="sgv" data-k="${k}">⬇️ تنزيل CSV</button>`:'';
+const sPb=k=>S&&SL()>=1?`<button data-a="sgp" data-k="${k}">🖨️ طباعة</button><button data-a="sgc" data-k="${k}">⬇️ تنزيل CSV</button>`:'';
 const sOrd=()=>{const pool=new Set(sPool().map(p=>p.id)),out=[],go=(p,d)=>{if(pool.has(p.id))out.push([p,d]);ch(p.id).forEach(c=>go(c,d+1))},r=R();if(r)go(r,0);return out};
 const sLine=p=>{const f=P(p.parent),g=f&&P(f.parent);return f?'ابن '+fn(f)+(g?' بن '+fn(g):''):'الجذر'};
 const sOv=()=>{const a=new Set(sGrp(SG.A,SG.xA).map(p=>p.id));return sGrp(SG.B,SG.xB).filter(p=>a.has(p.id))};
@@ -1300,8 +1194,8 @@ const sSteps=r=>{const a=r.A,b=r.B,W=r.mode!='over',O=r.mode!='total',E=x=>`<bdi
 if(W){L.push(`إجمالي (أ): ${a.n} فردًا • إجمالي (ب): ${b.n} فردًا.`,`فرق العدد: ${E(a.n+' − '+b.n+' = '+(a.n-b.n))} فردًا.`,rel(s[X].n,s[R].n,`إجمالي (${gn(R)}) = ${s[R].n}`))}
 if(O){const pc=(g,k)=>`نسبة الفئة العمرية في (${gn(k)}) [المقام: من صُنّف عمره في (${gn(k)}) = ${g.known}]: `+(g.known?E('('+g.over+' ÷ '+g.known+') × 100 = '+nf(g.pct)+'%'):'غير متاحة');L.push(`${r.age} سنة فأكثر: (أ) ${a.over} • (ب) ${b.over}. فرق العدد: ${E(a.over+' − '+b.over+' = '+(a.over-b.over))} فردًا.`,pc(a,'A'),pc(b,'B'),rel(s[X].over,s[R].over,`عدد الفئة العمرية في (${gn(R)}) = ${s[R].over}`))}
 return L};
-const sMeta=r=>`📅 ${dt(r.t)} • السنة المرجعية ${r.ref} • ${r.alive?'الأحياء داخل البلد فقط':'جميع المسجلين (أحياء داخل البلد وفي الخارج ومتوفون)'}`;
-const cndSum=()=>`⚙ شروط الحساب: ${SG.age} سنة فأكثر • السنة المرجعية ${SG.ref} • ${SG.alive?'الأحياء داخل البلد فقط':'كل المسجلين'}`;
+const sMeta=r=>`📅 ${dt(r.t)} • السنة المرجعية ${r.ref} • ${r.alive?'الأحياء فقط':'كل المسجلين مع المتوفين'}`;
+const cndSum=()=>`⚙ شروط الحساب: ${SG.age} سنة فأكثر • السنة المرجعية ${SG.ref} • ${SG.alive?'الأحياء فقط':'كل المسجلين'}`;
 const srLab=(r,k)=>{const it=(r.items&&r.items[k])||[],f=s=>String(s).replace(/ \((مع الذرية|وحده)\)$/,'').replace(/ أبوهربيد$/,'');return it.length?f(it[0])+(it.length>1?' و'+(it.length-1)+' آخرين':''):'—'};
 const srRel=(vx,vr,X)=>vr?(vx==vr?'متساويان':`(${gn(X)}) ${vx>vr?'أكثر':'أقل'} بنسبة <bdi dir="ltr">${nf(Math.abs(vx-vr)/vr*100)}%</bdi>`):'—';
 const srD=d=>`<bdi dir="ltr">${d>0?'+':''}${nf(d)}</bdi>`;
@@ -1316,101 +1210,29 @@ rows.push(row('بلا سنة ميلاد',a.unk.length,b.unk.length,srD(a.unk.len
 const ch1=W?srBar('إجمالي الأفراد',a.n,b.n,Math.max(a.n,b.n),v=>v):'',ch2=O?srBar('النسبة من المصنَّف عمره',a.pct||0,b.pct||0,100,v=>nf(v)+'%'):'';
 const nms=r.names||{A:[],B:[]};
 const grp=k=>{const n=(nms[k]||[]);return `<details class="sr-d"><summary>أفراد المجموعة (${gn(k)}) — ${n.length}</summary><p>${n.slice(0,200).map(esc).join('، ')||'—'}${n.length>200?' … و'+(n.length-200)+' آخرون':''}</p></details>`};
-return `<div class="rh">${sMeta(r)}</div>${r.ov?`<p class="sr-warn">⚠ المجموعتان غير مستقلتين: ${r.ov} شخصًا مشتركون بينهما.</p>`:''}<div class="sr-cards">${card('A',a,b)}${card('B',b,a)}</div><div class="sr-tw"><table class="sr-t"><tr><th>المقياس</th><th>(أ)</th><th>(ب)</th><th>الفرق (أ − ب)</th><th>الفرق النسبي — المرجع (${gn(R)})</th></tr>${rows.join('')}</table></div>${ch1||ch2?`<div class="sr-charts">${ch1}${ch2}</div>`:''}${grp('A')}${grp('B')}${a.unk.length+b.unk.length?`<details class="sr-d"><summary>أسماء بلا سنة ميلاد (أ: ${a.unk.length} • ب: ${b.unk.length})</summary><p>أ: ${nm(a.unk)}</p><p>ب: ${nm(b.unk)}</p></details>`:''}<details class="sr-d sr-calc"><summary>🧮 طريقة الحساب</summary><h4>البيانات المعتمدة</h4><p>سنة الميلاد المسجلة لكل فرد، والسنة المرجعية ${r.ref}. العمر = ${r.ref} − سنة الميلاد.</p><h4>من يدخل في النتيجة</h4><p>${r.alive?'الأحياء داخل البلد فقط.':'جميع المسجلين (أحياء داخل البلد وفي الخارج ومتوفون).'} اختيار «مع الذرية» يشمل الأبناء والأحفاد كلهم، و«وحده» يشمل الشخص نفسه فقط. ولا تشمل النتيجة من هم خارج نطاق صلاحيتك.</p><h4>العدد والنسبة</h4><ol>${sSteps(r).map(x=>`<li>${x}</li>`).join('')}</ol><h4>البيانات الناقصة</h4><p>من لا سنة ميلاد له لا يدخل في النسب العمرية، ويُعرض عدده مستقلًا.</p><h4>منع التكرار</h4><p>يُحتسب الشخص مرة واحدة داخل المجموعة الواحدة مهما تداخلت الفروع المختارة. وإن وُجد شخص في المجموعتين معًا ظهر التنبيه أعلاه.</p></details>`};
+return `<div class="rh">${sMeta(r)}</div>${r.ov?`<p class="sr-warn">⚠ المجموعتان غير مستقلتين: ${r.ov} شخصًا مشتركون بينهما.</p>`:''}<div class="sr-cards">${card('A',a,b)}${card('B',b,a)}</div><div class="sr-tw"><table class="sr-t"><tr><th>المقياس</th><th>(أ)</th><th>(ب)</th><th>الفرق (أ − ب)</th><th>الفرق النسبي — المرجع (${gn(R)})</th></tr>${rows.join('')}</table></div>${ch1||ch2?`<div class="sr-charts">${ch1}${ch2}</div>`:''}${grp('A')}${grp('B')}${a.unk.length+b.unk.length?`<details class="sr-d"><summary>أسماء بلا سنة ميلاد (أ: ${a.unk.length} • ب: ${b.unk.length})</summary><p>أ: ${nm(a.unk)}</p><p>ب: ${nm(b.unk)}</p></details>`:''}<details class="sr-d sr-calc"><summary>🧮 طريقة الحساب</summary><h4>البيانات المعتمدة</h4><p>سنة الميلاد المسجلة لكل فرد، والسنة المرجعية ${r.ref}. العمر = ${r.ref} − سنة الميلاد.</p><h4>من يدخل في النتيجة</h4><p>${r.alive?'الأحياء فقط.':'كل المسجلين مع المتوفين.'} اختيار «مع الذرية» يشمل الأبناء والأحفاد كلهم، و«وحده» يشمل الشخص نفسه فقط. ولا تشمل النتيجة من هم خارج نطاق صلاحيتك.</p><h4>العدد والنسبة</h4><ol>${sSteps(r).map(x=>`<li>${x}</li>`).join('')}</ol><h4>البيانات الناقصة</h4><p>من لا سنة ميلاد له لا يدخل في النسب العمرية، ويُعرض عدده مستقلًا.</p><h4>منع التكرار</h4><p>يُحتسب الشخص مرة واحدة داخل المجموعة الواحدة مهما تداخلت الفروع المختارة. وإن وُجد شخص في المجموعتين معًا ظهر التنبيه أعلاه.</p></details>`};
 const sPrintRes=r=>{const a=r.A,b=r.B,W=r.mode!='over',O=r.mode!='total',row=(t,x,y,d)=>`<tr><td>${t}</td><td>${x}</td><td>${y}</td><td>${d}</td></tr>`,sg=d=>(d>0?'+':'')+nf(d);return `<p>${sMeta(r)}</p><h3>المجموعة (أ)</h3><ul>${r.items.A.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>المجموعة (ب)</h3><ul>${r.items.B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><table><tr><th>المقياس</th><th>المجموعة (أ)</th><th>المجموعة (ب)</th><th>الفرق (أ − ب)</th></tr>${W?row('إجمالي الأفراد',a.n,b.n,sg(a.n-b.n)):''}${O?row(r.age+' سنة فأكثر',a.over,b.over,sg(a.over-b.over))+row('نسبتهم من المصنَّف عمرًا',a.pct==null?'—':nf(a.pct)+'%',b.pct==null?'—':nf(b.pct)+'%',a.pct==null||b.pct==null?'—':sg(a.pct-b.pct)+' نقطة'):''}${row('بلا سنة ميلاد',a.unk.length,b.unk.length,sg(a.unk.length-b.unk.length))}</table><h3>طريقة الحساب</h3><ol>${sSteps(r).map(x=>`<li>${x}</li>`).join('')}</ol>${r.ov?`<p>⚠ المجموعتان غير مستقلتين: ${r.ov} شخصًا مشتركون.</p>`:''}`};
 function sRun(){const ga=sGrp(SG.A,SG.xA),gb=sGrp(SG.B,SG.xB);if(!ga.length||!gb.length){toast('حدّد عناصر في المجموعتين أولًا');return}const nm=M=>[...M].map(([id,d])=>{const p=P(id);return p?p.name+(d?' (مع الذرية)':' (وحده)'):''}).filter(Boolean);SG.res={t:new Date(),A:sSt(ga),B:sSt(gb),ov:sOv().length,mode:SG.mode,refG:SG.refG,age:SG.age,ref:SG.ref,alive:SG.alive,items:{A:nm(SG.A),B:nm(SG.B)},names:{A:ga.map(p=>p.name),B:gb.map(p=>p.name)}};const o=$('#sgo');if(o){o.innerHTML=sResHtml(SG.res);if(o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'start'})}}
 const csvQ=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 const csvDown=(name,rows)=>{const t='\ufeff'+rows.map(r=>r.map(csvQ).join(',')).join('\r\n'),b=new Blob([t],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-const sRankRows=()=>{const r=R();if(!r)return[];const SB=brAll().length?{fb:false,miss:[]}:sBr(),BR={list:brEff().map((b,_i)=>({...(P(b.head)||{}),id:b.head,name:b.name,_b:b,_i})),fb:SB.fb,miss:SB.miss},rows=BR.list.map(b=>{const g=sGrp(new Map([[b.id,true]]),b._b&&b._b.ex&&b._b.ex.length?new Set(brExp(b._b.ex)):null);return g.length?{b,...sSt(g)}:null}).filter(Boolean),key={total:x=>x.n,over:x=>x.over,pct:x=>x.pct==null?-1:x.pct,name:x=>x.b.name,year:x=>+x.b.year||9999,order:x=>x.b._i},f=key[SG.sort]||key.total,m=SG.sort=='order'?1:(SG.dir=='asc'?1:-1);rows.sort((x,y)=>{const u=f(x),v=f(y);return(typeof u=='string'?u.localeCompare(v,'ar'):u-v)*m});return rows};
+const sRankRows=()=>{const r=R();if(!r)return[];const BR=sBr(),rows=BR.list.map(b=>{const g=sGrp(new Map([[b.id,true]]),null);return g.length?{b,...sSt(g)}:null}).filter(Boolean),key={total:x=>x.n,over:x=>x.over,pct:x=>x.pct==null?-1:x.pct,name:x=>x.b.name},f=key[SG.sort]||key.total,m=SG.dir=='asc'?1:-1;rows.sort((x,y)=>{const u=f(x),v=f(y);return(typeof u=='string'?u.localeCompare(v,'ar'):u-v)*m});return rows};
 function sCsv(k){const stamp=dt(new Date());
 if(k=='res'){const r=SG.res;if(!r){toast('استخرج التقرير أولًا');return}const a=r.A,b=r.B,W=r.mode!='over',O=r.mode!='total';
-const rows=[['عائلة أبوهربيد — مقارنة بين مجموعتين'],['تاريخ الإعداد',stamp],['السنة المرجعية',r.ref],['الأفراد المحتسبون',r.alive?'الأحياء داخل البلد فقط':'كل المسجلين'],[],['المجموعة (أ)',...r.items.A],['المجموعة (ب)',...r.items.B],[],['المقياس','المجموعة (أ)','المجموعة (ب)','الفرق (أ − ب)']];
+const rows=[['عائلة أبوهربيد — مقارنة بين مجموعتين'],['تاريخ الإعداد',stamp],['السنة المرجعية',r.ref],['الأفراد المحتسبون',r.alive?'الأحياء فقط':'كل المسجلين'],[],['المجموعة (أ)',...r.items.A],['المجموعة (ب)',...r.items.B],[],['المقياس','المجموعة (أ)','المجموعة (ب)','الفرق (أ − ب)']];
 if(W)rows.push(['إجمالي الأفراد',a.n,b.n,a.n-b.n]);
 if(O){rows.push([r.age+' سنة فأكثر',a.over,b.over,a.over-b.over]);rows.push(['نسبتهم من المصنَّف عمرًا (%)',a.pct==null?'':nf(a.pct),b.pct==null?'':nf(b.pct),a.pct==null||b.pct==null?'':nf(a.pct-b.pct)])}
 rows.push(['بلا سنة ميلاد',a.unk.length,b.unk.length,a.unk.length-b.unk.length]);csvDown('مقارنة-المجموعتين.csv',rows)}
-else{const rows=[['عائلة أبوهربيد — ترتيب الفروع حسب عدد الأفراد'],['تاريخ الإعداد',stamp],[],['م','الفرع','سنة ميلاد رأس الفرع','إجمالي الأفراد',SG.age+' فأكثر','النسبة (%)','بلا سنة ميلاد']];sRankRows().forEach((x,i)=>rows.push([i+1,x.b.name,x.b.year||'',x.n,x.over,x.pct==null?'':nf(x.pct),x.unk.length]));csvDown('ترتيب-الفروع.csv',rows)}}
+else{const rows=[['عائلة أبوهربيد — ترتيب الفروع حسب عدد الأفراد'],['تاريخ الإعداد',stamp],[],['م','الفرع','إجمالي الأفراد',SG.age+' فأكثر','النسبة (%)','بلا سنة ميلاد']];sRankRows().forEach((x,i)=>rows.push([i+1,x.b.name,x.n,x.over,x.pct==null?'':nf(x.pct),x.unk.length]));csvDown('ترتيب-الفروع.csv',rows)}}
 function sPrint(k){let h;if(k=='res'){if(!SG.res){toast('استخرج التقرير أولًا');return}h=sPrintRes(SG.res)}else h=sRankHtml(true);const land=k!='res';$('#pa').className=land?'land':'port';$('#pgs').textContent='@page{size:A4 '+(land?'landscape':'portrait')+';margin:10mm}';$('#pa').innerHTML=`<h2>عائلة أبوهربيد — ${k=='res'?'مقارنة بين مجموعتين':'ترتيب الفروع حسب عدد الأفراد'}</h2><p class="dd">تاريخ الإعداد: ${dt(new Date())}${S&&S.name?' — أعدّه: '+esc(S.name):''}${S&&S.role!='admin'&&(S.scope||[]).length?' — ضمن نطاق صلاحياتك':''}</p>${h}<div class="ft">تصميم: سائد أبوهربيد</div>`;print()}
 /* ترتيب الفروع */
-/* ===== إدارة الفروع (مستقلة عن بيانات النسب) ===== */
-const brAll=()=>db.br||[];
-const brSrt=a=>a.slice().sort((x,y)=>(x.order||0)-(y.order||0));
-const brShort=p=>String(p.name||'').split(' ').slice(0,3).join(' ');
-const brExp=ex=>{const s=new Set();(ex||[]).forEach(e=>{if(!P(e))return;s.add(e);desc(e).forEach(d=>s.add(d))});return[...s]};
-const brEff=()=>{const D=brAll();if(D.length)return brSrt(D).filter(b=>P(b.head)).map(b=>({id:b.id,name:b.name||brShort(P(b.head)),head:b.head,ex:b.ex||[],dyn:true}));return sBr().list.map(h=>({id:'d:'+h.id,name:h.name,head:h.id,ex:[],dyn:false}))};
-const brGroup=b=>sGrp(new Map([[b.head,true]]),b.ex&&b.ex.length?new Set(brExp(b.ex)):null);
-const brIds=b=>{const x=new Set(brExp(b.ex||[]));x.delete(b.head);return[b.head,...desc(b.head)].filter(i=>!x.has(i))};
-const brKids=id=>ch(id).slice().sort((a,b)=>(+a.year||9999)-(+b.year||9999));
-const brErr=e=>alert('تعذّر الحفظ: '+(e&&e.code||e)+((e&&e.code=='permission-denied')?'\nأضف قواعد مجموعة branches في Firebase (راجع الملف المرفق).':''));
-let BRP=null;
-function brRefresh(){const e=$('#brm');if(e)e.innerHTML=brAdmin();const r=$('#sgr');if(r)r.innerHTML=sRankHtml()}
-function brAdmin(){if(SL()<3)return'';const D=brSrt(brAll());
-const card=(b,i)=>{const h=P(b.head),g=h?sGrp(new Map([[b.head,true]]),b.ex&&b.ex.length?new Set(brExp(b.ex)):null):[];return `<div class="brc"><b>${i+1}. ${esc(b.name||'')}</b><small>رأس الفرع: ${h?esc(h.name)+(h.year?' ('+esc(h.year)+')':''):'⚠ غير موجود'} • ${g.length} فردًا بحسب الشرط الحالي${(b.ex||[]).length?' • محذوف من العرض: '+(b.ex||[]).length:''}</small><div class="row"><button data-a="brn" data-i="${b.id}">✏️ الاسم</button><button data-a="brh" data-i="${b.id}">🎯 تغيير الرأس</button><button data-a="brx" data-i="${b.id}">👥 الأسر</button><button data-a="brm1" data-i="${b.id}">⬆️</button><button data-a="brm2" data-i="${b.id}">⬇️</button><button data-a="brdel" data-i="${b.id}">🗑️</button></div></div>`};
-return `<h3>🌿 إدارة الفروع</h3><p class="sub">أنت من يحدد رأس كل فرع. الفرع يعرض الرأس وذريته الفعلية دون أي تغيير في نسب أحد أو اسم أبيه، وحذف أسرة من الفرع لا يحذف بياناتها ولا يمس ظهورها في الفروع الأخرى. لا يوجد حدّ لعدد الفروع.</p><div class="bar"><button class="btn" data-a="bra">＋ إضافة فرع</button>${D.length?'':'<button data-a="brimp">نسخ الفروع الحالية إلى الإدارة</button>'}</div>${D.length?D.map(card).join(''):'<p class="sub">لم تُعرَّف فروع بعد، فتُستعمل الفروع الافتراضية الظاهرة في الجدول. أضف فرعاً، أو انسخ الفروع الحالية لتتحكم بها.</p>'}`}
-function brPickModal(title,cb,pred){BRP={cb,pred:pred||null};md(`<h3>${esc(title)}</h3><input id="brq" placeholder="ابحث بالاسم…" autocomplete="off"><div id="brqr" class="sgbox"></div><div class="row"><button data-a="cl">إلغاء</button></div>`);brSearch('')}
-function brSearch(q){const e=$('#brqr');if(!e||!BRP)return;const t=asN(q).split(' ').filter(w=>w.length>1),pr=BRP.pred||(()=>true),L=db.persons.filter(p=>pr(p)&&(!t.length||t.every(w=>asN(p.name).includes(w)))).slice(0,400);e.innerHTML=L.length?L.map(p=>`<button class="sb" data-a="${BRP.act||'brp'}" data-i="${BRP.arg!=null?BRP.arg:p.id}"${BRP.arg!=null?` data-k="${p.id}"`:''}>${esc(p.name)}${p.year?' ('+esc(p.year)+')':''}</button>`).join(''):'<p class="sub">لا توجد نتائج.</p>'}
-document.addEventListener('input',e=>{if(e.target.id=='brq')brSearch(e.target.value)});
-function brPicked(id){const c=BRP&&BRP.cb;if(c){cl();c(id)}}
-function brAdd(){brPickModal('اختر رأس الفرع (أي فرد مسجل)',pid=>{const p=P(pid);if(!p)return;fm('اسم الفرع',[{k:'n',l:'اسم الفرع',v:'فرع '+brShort(p)}],async d=>{const n=String(d.n||'').trim();if(!n){alert('اكتب اسم الفرع');return}try{const mx=Math.max(0,...brAll().map(b=>b.order||0));await addDoc(collection(fs,'branches'),{name:n,head:pid,order:mx+1,ex:[],ts:Date.now()});lg('إضافة فرع: '+n);cl()}catch(e){brErr(e)}})})}
-async function brImport(){const L=sBr().list;if(!L.length){alert('لا توجد فروع افتراضية لنسخها');return}if(!confirm('نسخ '+L.length+' فرعًا حاليًا إلى إدارة الفروع؟ لا يتغير أي شيء في بيانات الأفراد.'))return;try{let i=0;for(const h of L){await addDoc(collection(fs,'branches'),{name:h.name,head:h.id,order:++i,ex:[],ts:Date.now()})}lg('نسخ الفروع الافتراضية إلى إدارة الفروع');toast('تم النسخ')}catch(e){brErr(e)}}
-function brRename(id){const b=brAll().find(x=>x.id==id);if(!b)return;fm('تعديل اسم الفرع',[{k:'n',l:'اسم الفرع',v:b.name||''}],async d=>{const n=String(d.n||'').trim();if(!n){alert('اكتب اسم الفرع');return}try{await updateDoc(doc(fs,'branches',id),{name:n});lg('تعديل اسم فرع إلى: '+n);cl()}catch(e){brErr(e)}})}
-function brHead(id){const b=brAll().find(x=>x.id==id);if(!b)return;brPickModal('اختر رأس الفرع الجديد',async pid=>{try{const keep=(b.ex||[]).filter(e=>e!=pid&&(desc(pid)||[]).includes(e));await updateDoc(doc(fs,'branches',id),{head:pid,ex:keep});lg('تغيير رأس فرع: '+(b.name||''));toast('تم تغيير رأس الفرع')}catch(e){brErr(e)}})}
-async function brMove(id,dir){const L=brSrt(brAll()),i=L.findIndex(x=>x.id==id),j=i+dir;if(i<0||j<0||j>=L.length)return;const a=L.slice();[a[i],a[j]]=[a[j],a[i]];try{for(let k=0;k<a.length;k++){if((a[k].order||0)!=k+1)await updateDoc(doc(fs,'branches',a[k].id),{order:k+1})}}catch(e){brErr(e)}}
-async function brDel(id){const b=brAll().find(x=>x.id==id);if(!b)return;if(!confirm('حذف الفرع «'+(b.name||'')+'» من الإدارة؟ لا يُحذف أي فرد ولا أي بيانات نسب.'))return;try{await deleteDoc(doc(fs,'branches',id));lg('حذف فرع: '+(b.name||''))}catch(e){brErr(e)}}
-function brEx(id){const b=brAll().find(x=>x.id==id);if(!b)return;const ex=(b.ex||[]).filter(e=>P(e));BRP={cb:null,pred:p=>p.id!=b.head&&brIds(b).includes(p.id),act:'bre',arg:id};
-md(`<h3>👥 أسر الفرع: ${esc(b.name||'')}</h3><p class="sub">الحذف من عرض هذا الفرع فقط: لا يُحذف الفرد ولا ذريته من قاعدة البيانات، ولا يتأثر ظهوره في الفروع الأخرى. ويمكنك إعادته متى شئت.</p><h4>المحذوفة من هذا الفرع (${ex.length})</h4>${ex.length?ex.map(e=>`<div class="asi"><b>${esc(P(e).name)}</b> <button data-a="brr" data-i="${id}" data-k="${e}">↩ إعادة إضافة</button></div>`).join(''):'<p class="sub">لا يوجد.</p>'}<h4>حذف أسرة من هذا الفرع (الفرد وذريته)</h4><input id="brq" placeholder="ابحث داخل الفرع…" autocomplete="off"><div id="brqr" class="sgbox"></div><div class="row"><button data-a="cl">إغلاق</button></div>`);brSearch('')}
-async function brExAdd(id,pid){const b=brAll().find(x=>x.id==id);if(!b||!P(pid)||pid==b.head)return;const ex=[...new Set([...(b.ex||[]),pid])];try{await updateDoc(doc(fs,'branches',id),{ex});lg('حذف أسرة من عرض فرع: '+(b.name||''));b.ex=ex;brEx(id)}catch(e){brErr(e)}}
-async function brExRem(id,pid){const b=brAll().find(x=>x.id==id);if(!b)return;const ex=(b.ex||[]).filter(e=>e!=pid);try{await updateDoc(doc(fs,'branches',id),{ex});lg('إعادة أسرة إلى عرض فرع: '+(b.name||''));b.ex=ex;brEx(id)}catch(e){brErr(e)}}
-
-/* ===== طباعة الشجرة والكشوفات ===== */
-const BR_MM={A4:[210,297],A3:[297,420]};
-const brPx=(p,o)=>{const m=BR_MM[p]||BR_MM.A4,W=o=='landscape'?m[1]:m[0],H=o=='landscape'?m[0]:m[1];return{w:Math.floor((W-20)*3.7795),h:Math.floor((H-40)*3.7795)}};
-const brPhone=p=>S&&S.role=='admin'?String(p.phone||''):'';
-const brSet=b=>{const x=new Set(brExp(b.ex||[]));x.delete(b.head);return x};
-const brSections=sel=>{const L=brEff();return sel=='all'||!sel?L:L.filter(b=>b.id==sel)};
-function brTreeHtml(id,X,maxD,d){const p=P(id);if(!p)return'';const k=(maxD&&d>=maxD)?[]:brKids(id).filter(c=>!X.has(c.id));return `<li><div class="bx"><b>${esc(p.name)}</b>${p.year?`<small>${esc(p.year)}</small>`:''}</div>${k.length?`<ul>${k.map(c=>brTreeHtml(c.id,X,maxD,d+1)).join('')}</ul>`:''}</li>`}
-function brTreeSec(b,maxD){const h=P(b.head);return `<section class="bsec"><h2>شجرة نسب ${esc(b.name)}</h2><p class="dd">رأس الفرع: ${esc(h?h.name:'')}${maxD?' — '+maxD+' أجيال':''} — تاريخ الإعداد: ${dt(new Date())}</p><div class="bfit"><div class="bsc"><ul class="btree">${brTreeHtml(b.head,brSet(b),maxD,1)}</ul></div></div></section>`}
-function brRegRows(id,X,d,out){const p=P(id);if(!p)return out;out.push({d,name:p.name,year:p.year?String(p.year):'',phone:brPhone(p)});brKids(id).filter(c=>!X.has(c.id)).forEach(c=>brRegRows(c.id,X,d+1,out));return out}
-function brRegSec(b){const h=P(b.head),rows=brRegRows(b.head,brSet(b),0,[]);return `<section class="bsec"><h2>كشف فرع ${esc(b.name)}</h2><p class="dd">رأس الفرع: ${esc(h?h.name:'')} — تاريخ الإعداد: ${dt(new Date())}${S&&S.name?' — أعدّه: '+esc(S.name):''}</p><table class="reg3"><thead><tr><th>الاسم</th><th>سنة الميلاد</th><th>رقم الجوال</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="padding-right:${6+r.d*12}px">${'└ '.repeat(r.d)}${esc(r.name)}</td><td>${esc(r.year)}</td><td>${esc(r.phone)}</td></tr>`).join('')}</tbody></table></section>`}
-const brRegHtml=L=>L.map(brRegSec).join('')+(S&&S.role!='admin'?'<p class="dd">أرقام الجوال تظهر في الكشف لمن يملك صلاحية الاطلاع عليها فقط.</p>':'')+'<div class="ft">تصميم: سائد أبوهربيد</div>';
-function brFit(pxw,pxh,one){const pa=$('#pa'),prev=pa.style.cssText;pa.style.cssText='display:block;position:absolute;left:-99999px;top:0;visibility:hidden;width:'+pxw+'px';let worst=1;pa.querySelectorAll('.bfit').forEach(f=>{const s=f.querySelector('.bsc');s.style.transform='';const w=s.scrollWidth,h=s.scrollHeight;let k=Math.min(1,pxw/w);if(one)k=Math.min(k,(pxh-90)/h);k=Math.max(k,.05);s.style.transform=k<1?'scale('+k+')':'';f.style.height=Math.ceil(h*k)+'px';worst=Math.min(worst,k)});pa.style.cssText=prev;return worst}
-function brPrint(kind,d){const L=brSections(d.b||'all');if(!L.length){toast('اختر فرعًا');return}const o=d.o||'landscape',pp=d.p||'A4',px=brPx(pp,o),g=parseInt(d.g,10),maxD=g>0?g:0,pa=$('#pa');
-pa.className=kind=='t'?'btp':'brp';$('#pgs').textContent='@page{size:'+pp+' '+o+';margin:10mm}';
-pa.innerHTML=kind=='t'?L.map(b=>brTreeSec(b,maxD)).join('')+'<div class="ft">تصميم: سائد أبوهربيد</div>':brRegHtml(L);
-if(kind=='t'){const k=brFit(px.w,px.h,d.one!==false);if(k<.35)toast('الشجرة كبيرة فصار الخط صغيراً. جرّب A3 أو فرعاً أصغر أو قلّل عدد الأجيال.')}
-print()}
-function brPrintDlg(kind){const L=brEff();if(!L.length){toast('لا توجد فروع للطباعة');return}
-const f=[{k:'b',l:'الفرع',t:'s',v:'all',o:[['all','كل الفروع'],...L.map(b=>[b.id,b.name])]},{k:'p',l:'حجم الورق',t:'s',v:kind=='t'?'A3':'A4',o:[['A4','A4'],['A3','A3']]},{k:'o',l:'الاتجاه',t:'s',v:kind=='t'?'landscape':'portrait',o:[['landscape','بالعرض'],['portrait','بالطول']]}];
-if(kind=='t'){f.push({k:'g',l:'عدد الأجيال (اتركه فارغًا لكل الأجيال)',v:''});f.push({k:'one',l:'ملاءمة كل شجرة في صفحة واحدة دون قطع',t:'c',v:true})}
-fm(kind=='t'?'🖨️ طباعة الشجرة':'🖨️ طباعة الكشوفات',f,async d=>{cl();brPrint(kind,d)})}
-/* ===== سند الميلاد (مرفق اختياري) ===== */
-const ATT_MAX=650000;
-const attCan=p=>!!p&&!!S&&!S.guest&&(adm()||can('people')||(!!S.pid&&S.pid==p.id));
-const attBtn=p=>attCan(p)?`<button data-a="att" data-i="${p.id}">📎 سند الميلاد</button>`:'';
-const attKind=t=>/^image\//.test(t||'')?'img':t=='application/pdf'?'pdf':null;
-const attExt=d=>d&&d.type=='application/pdf'?'pdf':'jpg';
-let ATT=null;
-async function attOpen(id){const p=P(id);if(!attCan(p))return;let d=null;try{const s=await getDoc(doc(fs,'attachments',id));if(s.exists())d=s.data().birth||null}catch(e){}ATT={id,d};
-md(`<h3>📎 سند الميلاد — ${esc(p.name)}</h3>${d?`<div class="asx">${attKind(d.type)=='img'?`<img src="${d.data}" alt="سند الميلاد" style="max-width:100%;border-radius:8px">`:'<p>ملف PDF محفوظ.</p>'}<p class="sub">${esc(d.name||'')} • ${Math.round((d.size||0)/1024)} كيلوبايت</p></div><div class="row"><button class="btn" data-a="attd">⬇️ تنزيل</button>${attKind(d.type)=='pdf'?'<button data-a="atto">فتح الملف</button>':''}<button data-a="attx">🗑 حذف السند</button></div>`:'<p class="sub">لا يوجد سند محفوظ لهذا الفرد.</p>'}<label>${d?'استبدال السند':'رفع سند الميلاد'} (اختياري)<input id="attf" type="file" accept="image/*,application/pdf"></label><p class="sub">صورة أو PDF. تُضغط الصورة تلقائيًا، والحد الأقصى بعد الضغط نحو 650 كيلوبايت. رفع السند اختياري ولا يمنع حفظ بيانات الفرد، ولا يراه إلا المدير ومن لديه صلاحية تعديل الأفراد وصاحب الملف.</p><div class="row"><button data-a="cl">إغلاق</button></div>`)}
-const attLoad=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('read'));r.readAsDataURL(f)});
-const attImg=u=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=u});
-async function attCompress(f){const im=await attImg(await attLoad(f));let w=im.width,h=im.height;const mx=1600;if(Math.max(w,h)>mx){const k=mx/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
-for(let sc=1;sc>.3;sc-=.15){const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);for(let q=.85;q>=.4;q-=.15){const u=c.toDataURL('image/jpeg',q);if(Math.floor((u.length-23)*.75)<=ATT_MAX)return u}}return null}
-async function attUpload(f){if(!f||!ATT)return;const id=ATT.id,p=P(id);if(!attCan(p))return;const k=attKind(f.type);if(!k){alert('اختر صورة أو ملف PDF فقط');return}
-try{let data,type;if(k=='pdf'){if(f.size>ATT_MAX){alert('حجم ملف PDF أكبر من الحد (نحو 650 كيلوبايت). صوّر السند بالجوال كصورة، فتُضغط تلقائيًا.');return}data=await attLoad(f);type='application/pdf'}else{data=await attCompress(f);type='image/jpeg';if(!data){alert('تعذّر ضغط الصورة إلى الحجم المسموح. جرّب صورة أصغر.');return}}
-await setDoc(doc(fs,'attachments',id),{birth:{name:f.name||'سند',type,size:k=='pdf'?f.size:Math.floor((data.length-(data.indexOf(',')+1))*.75),data,ts:Date.now(),by:S.uid}});if(S.role!='member')lg('رفع سند ميلاد لفرد');toast('تم حفظ السند');attOpen(id)}catch(e){alert('تعذّر حفظ السند: '+(e&&e.code||e)+(e&&e.code=='permission-denied'?'\nأضف قاعدة مجموعة attachments في Firebase (راجع الملف المرفق).':''))}}
-function attDownload(){if(!ATT||!ATT.d)return;const a=document.createElement('a');a.href=ATT.d.data;a.download='سند-ميلاد-'+(P(ATT.id)||{name:''}).name.split(' ').slice(0,3).join('-')+'.'+attExt(ATT.d);document.body.appendChild(a);a.click();a.remove()}
-function attOpenFile(){if(!ATT||!ATT.d)return;try{const b=atob(ATT.d.data.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.open(URL.createObjectURL(new Blob([u],{type:ATT.d.type})),'_blank')}catch(_){toast('تعذّر فتح الملف، استعمل التنزيل')}}
-async function attDel(){if(!ATT)return;const id=ATT.id;if(!confirm('حذف سند الميلاد المحفوظ؟'))return;try{await deleteDoc(doc(fs,'attachments',id));if(S.role!='member')lg('حذف سند ميلاد لفرد');toast('تم حذف السند');attOpen(id)}catch(e){alert('تعذّر الحذف: '+(e&&e.code||e))}}
-document.addEventListener('change',e=>{if(e.target.id=='attf')attUpload(e.target.files&&e.target.files[0])});
-
-function sRankHtml(pr){const r=R();if(!r)return'';const SB=brAll().length?{fb:false,miss:[]}:sBr(),BR={list:brEff().map((b,_i)=>({...(P(b.head)||{}),id:b.head,name:b.name,_b:b,_i})),fb:SB.fb,miss:SB.miss},rows=BR.list.map(b=>{const g=sGrp(new Map([[b.id,true]]),b._b&&b._b.ex&&b._b.ex.length?new Set(brExp(b._b.ex)):null);return g.length?{b,...sSt(g)}:null}).filter(Boolean),key={total:x=>x.n,over:x=>x.over,pct:x=>x.pct==null?-1:x.pct,name:x=>x.b.name,year:x=>+x.b.year||9999,order:x=>x.b._i},f=key[SG.sort]||key.total,m=SG.sort=='order'?1:(SG.dir=='asc'?1:-1);rows.sort((x,y)=>{const u=f(x),v=f(y);return(typeof u=='string'?u.localeCompare(v,'ar'):u-v)*m});const act=!pr&&SL()>=2;return `<div style="overflow-x:auto"><table><tr><th>م</th><th>الفرع</th><th>سنة ميلاد الرأس</th><th>إجمالي الأفراد</th><th>${SG.age} فأكثر</th><th>النسبة (من المصنَّف عمره)</th><th>بلا سنة ميلاد</th>${act?'<th>مقارنة</th>':''}</tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.b.name)}</td><td>${x.b.year?esc(x.b.year):''}</td><td>${x.n}</td><td>${x.over}</td><td>${x.pct==null?'—':nf(x.pct)+'%'}</td><td>${x.unk.length}</td>${act?`<td><button data-a="sga" data-i="${x.b.id}">أ</button> <button data-a="sgb" data-i="${x.b.id}">ب</button></td>`:''}</tr>`).join('')||'<tr><td colspan="7">لا توجد بيانات.</td></tr>'}</table></div><p class="sub">${BR.fb?'⚠ لم يُعثر على الفروع المحددة فعُرضت الفروع الرئيسية. ':BR.miss.length?'⚠ لم يُعثر على: '+BR.miss.map(esc).join('، ')+'. ':''}كل فرع يشمل ذريته • السنة المرجعية ${SG.ref} • ${SG.alive?'الأحياء داخل البلد فقط':'جميع المسجلين (أحياء داخل البلد وفي الخارج ومتوفون)'}.</p>`}
+function sRankHtml(pr){const r=R();if(!r)return'';const BR=sBr(),rows=BR.list.map(b=>{const g=sGrp(new Map([[b.id,true]]),null);return g.length?{b,...sSt(g)}:null}).filter(Boolean),key={total:x=>x.n,over:x=>x.over,pct:x=>x.pct==null?-1:x.pct,name:x=>x.b.name},f=key[SG.sort]||key.total,m=SG.dir=='asc'?1:-1;rows.sort((x,y)=>{const u=f(x),v=f(y);return(typeof u=='string'?u.localeCompare(v,'ar'):u-v)*m});const act=!pr&&SL()>=2;return `<div style="overflow-x:auto"><table><tr><th>م</th><th>الفرع</th><th>إجمالي الأفراد</th><th>${SG.age} فأكثر</th><th>النسبة (من المصنَّف عمره)</th><th>بلا سنة ميلاد</th>${act?'<th>مقارنة</th>':''}</tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.b.name)}</td><td>${x.n}</td><td>${x.over}</td><td>${x.pct==null?'—':nf(x.pct)+'%'}</td><td>${x.unk.length}</td>${act?`<td><button data-a="sga" data-i="${x.b.id}">أ</button> <button data-a="sgb" data-i="${x.b.id}">ب</button></td>`:''}</tr>`).join('')||'<tr><td colspan="7">لا توجد بيانات.</td></tr>'}</table></div><p class="sub">${BR.fb?'⚠ لم يُعثر على الفروع المحددة فعُرضت الفروع الرئيسية. ':BR.miss.length?'⚠ لم يُعثر على: '+BR.miss.map(esc).join('، ')+'. ':''}كل فرع يشمل ذريته • السنة المرجعية ${SG.ref} • ${SG.alive?'الأحياء فقط':'كل المسجلين مع المتوفين'}.</p>`}
 function sRef(clr){const cs=$('#cndsum');if(cs)cs.textContent=cndSum();const r=$('#sgr');if(r)r.innerHTML=sRankHtml();if(clr&&SL()>=2){gRef('A');gRef('B')}}
 const sAdmin=()=>`<h3>صلاحيات التقارير</h3><p class="sub">هذا القسم مخفي عن الجميع عدا المدير العام. وتستطيع منح أي مشرف صلاحية التقارير أو سحبها منه في أي وقت من هنا، مع تحديد نطاق الفروع. ولا يستطيع المشرف منح الصلاحية لنفسه أو لغيره، ولا يحصل عليها العضو العادي. والتغيير يسري عند تسجيل الدخول التالي للمشرف.</p>${db.codes.filter(c=>c.role=='sup').map(c=>`<div class="it"><b>${esc(c.label||'')}</b> <small>${c.role=='sup'?'مشرف':'عضو'}</small> <select class="sgl" data-i="${c.id}">${Object.entries(LVN).map(([v,t])=>`<option value="${v}" ${(c.stats||'none')==v?'selected':''}>${t}</option>`).join('')}</select> <button data-a="sgs" data-i="${c.id}">النطاق: ${(c.statScope||[]).length?(c.statScope.length+' فروع'):'كل الفروع'}</button></div>`).join('')||'<p class="empty">لا يوجد مشرفون بعد.</p>'}`;
 document.addEventListener('input',e=>{const id=e.target.id;if(id=='sgqA'||id=='sgqB'){const g=id.slice(-1);SG['q'+g]=e.target.value;const b=$('#gr'+g);if(b)b.innerHTML=sgList(g)}});
 document.addEventListener('change',async e=>{const t=e.target,id=t.id;if(t.classList&&t.classList.contains('sgl')&&S&&S.role=='admin'){try{await updateDoc(doc(fs,'users',t.dataset.i),{stats:t.value});const c=db.codes.find(x=>x.id==t.dataset.i);lg('تعديل صلاحية التقارير: '+(c?c.label:'')+' ← '+LVN[t.value]);toast('تم حفظ الصلاحية')}catch(x){alert('تعذّر الحفظ: '+(x.code||x))}return}if(SL()<1)return;if(id=='sgsort'){SG.sort=t.value;sRef()}else if(id=='sgdir'){SG.dir=t.value;sRef()}else if(SL()>=2){if(id=='sgage'){SG.age=Math.max(0,+t.value||16);sRef(true)}else if(id=='sgref'){SG.ref=+t.value||new Date().getFullYear();sRef(true)}else if(id=='sgal'){SG.alive=t.value=='1';sRef(true)}else if(id=='sgmode'||id=='sgrg'){if(id=='sgmode')SG.mode=t.value;else SG.refG=t.value;if(SG.res){SG.res.mode=SG.mode;SG.res.refG=SG.refG;const o=$('#sgo');if(o)o.innerHTML=sResHtml(SG.res)}}}});
 /* النسخ الاحتياطي والاستعادة (للمدير) */
-const BK_COLS=['persons','sens','photos','users','memories','posts','posts_med','polls','votes','settings','notes','log','wareq','wajoin','waphones','mdaughters','branches'],BK_SENS=['sens','waphones','wareq','wajoin','mdaughters'],BK_DEF=['persons','sens','photos','memories','posts','posts_med','polls','votes','settings','mdaughters','branches'];
-const BK_LBL={persons:'الأفراد',sens:'البيانات الحساسة',photos:'الصور',users:'الحسابات (دون الأكواد)',memories:'ذاكرة العائلة',posts:'المنشورات',posts_med:'الوساطة',polls:'الاستفتاءات',votes:'الأصوات',settings:'الإعدادات',notes:'الإشعارات',log:'سجل التعديلات',wareq:'طلبات واتساب',wajoin:'انضمام واتساب',waphones:'أرقام واتساب',mdaughters:'الأرشيف الخاص للبنات',branches:'إدارة الفروع'};
+const BK_COLS=['persons','sens','photos','users','memories','posts','posts_med','polls','votes','settings','notes','log','wareq','wajoin','waphones','mdaughters'],BK_SENS=['sens','waphones','wareq','wajoin','mdaughters'],BK_DEF=['persons','sens','photos','memories','posts','posts_med','polls','votes','settings','mdaughters'];
+const BK_LBL={persons:'الأفراد',sens:'البيانات الحساسة',photos:'الصور',users:'الحسابات (دون الأكواد)',memories:'ذاكرة العائلة',posts:'المنشورات',posts_med:'الوساطة',polls:'الاستفتاءات',votes:'الأصوات',settings:'الإعدادات',notes:'الإشعارات',log:'سجل التعديلات',wareq:'طلبات واتساب',wajoin:'انضمام واتساب',waphones:'أرقام واتساب',mdaughters:'الأرشيف الخاص للبنات'};
 let BK={body:null,pw:''};
 const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
@@ -1913,4 +1735,549 @@ body.mdn .ah-bio-secondary{background:#223029;border-color:#354c40;color:#eef4f0
 })();
 </script>
 <!-- ===== نهاية وحدة القفل بالبصمة ===== -->
+
+<!-- ===== وحدة الفيديو التعريفي لكل تبويبة - إضافة معزولة دون أي تعديل على الكود الأصلي ===== -->
+<style id="ah-vid-css">
+.ah-vid-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#f4efe3 0%,#e9f2ec 100%);border:1px solid #d5ccb3;box-shadow:0 3px 10px rgba(35,56,44,.06);direction:rtl}
+.ah-vid-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 200px}
+.ah-vid-ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#23382c;color:#e6c76e;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ah-vid-txt{min-width:0}
+.ah-vid-txt strong{display:block;font-size:14.5px;color:#23382c;line-height:1.35}
+.ah-vid-txt small{display:block;font-size:12.5px;color:#52655a;line-height:1.35}
+.ah-vid-badge{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle}
+.ah-vid-badge.has{background:#d9f0e2;color:#1d6848}
+.ah-vid-badge.empty{background:#efe7d5;color:#7a6230}
+.ah-vid-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ah-vid-play,.ah-vid-edit{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ah-vid-play{background:#1d6848;color:#fff;border:1px solid #1d6848}
+.ah-vid-play:hover{filter:brightness(1.06)}
+.ah-vid-edit{background:#fff;color:#23382c;border:1px solid #b8892b}
+.ah-vid-edit:hover{background:#fbf6e9}
+.ah-vid-login-btn{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed #b8892b;background:#fbf7ee;color:#23382c;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+#ah-vid-modal{position:fixed;inset:0;z-index:99992;background:rgba(15,24,19,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl;font-family:inherit}
+#ah-vid-modal[hidden]{display:none!important}
+.ah-vid-card{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:#fff;border:1px solid #d5ccb3;border-radius:18px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.28);color:#23382c}
+.ah-vid-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ah-vid-head h3{margin:0;font-size:19px;color:#23382c;line-height:1.4}
+.ah-vid-head p{margin:3px 0 0;font-size:13px;color:#5a6c61}
+.ah-vid-x{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #d5ccb3;background:#fbf7ee;color:#23382c;font-size:20px;line-height:1;cursor:pointer}
+.ah-vid-stage{width:100%;background:#111;border-radius:12px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.ah-vid-stage video{width:100%;max-height:58vh;display:block;background:#000}
+.ah-vid-stage iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.ah-vid-empty{padding:34px 18px;text-align:center;color:#e8efe9;font-size:15px;line-height:1.8}
+.ah-vid-admin{margin-top:14px;padding-top:14px;border-top:1px dashed #d5ccb3}
+.ah-vid-admin h4{margin:0 0 10px;font-size:15px;color:#23382c}
+.ah-vid-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ah-vid-tab{padding:7px 12px;border-radius:9px;border:1px solid #cfdcd3;background:#f7faf8;color:#23382c;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-vid-tab.on{background:#23382c;color:#fff;border-color:#23382c}
+.ah-vid-pane label{display:block;font-size:13.5px;font-weight:700;color:#23382c;margin:6px 0 4px}
+.ah-vid-pane input[type="url"],.ah-vid-pane input[type="text"],.ah-vid-pane input[type="file"]{width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c9d5cd;font-family:inherit;font-size:14px;background:#fff;color:#23382c;box-sizing:border-box}
+.ah-vid-hint{margin:6px 0 10px;font-size:12.5px;color:#5b6d62;line-height:1.65}
+.ah-vid-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ah-vid-save{flex:1 1 150px;padding:10px 14px;border:0;border-radius:10px;background:#1d6848;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-vid-save:disabled{opacity:.6;cursor:not-allowed}
+.ah-vid-del{padding:10px 14px;border:1px solid #e3b2b2;border-radius:10px;background:#fff5f5;color:#a22;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-vid-msg{margin-top:10px;font-size:13.5px;line-height:1.65;color:#4a5d52;min-height:18px}
+.ah-vid-msg.ok{color:#1d6848;font-weight:700}
+.ah-vid-msg.err{color:#a22;font-weight:700}
+.ah-vid-prog{width:100%;height:8px;background:#e4ece6;border-radius:99px;overflow:hidden;margin-top:8px}
+.ah-vid-prog>div{height:100%;width:0%;background:#1d6848;transition:width .2s}
+body.mdn .ah-vid-bar{background:linear-gradient(135deg,#1d2b24 0%,#1a2621 100%);border-color:#2f453a}
+body.mdn .ah-vid-txt strong{color:#eef4f0}
+body.mdn .ah-vid-txt small{color:#b6c7bd}
+body.mdn .ah-vid-edit{background:#223029;color:#eef4f0;border-color:#b8892b}
+body.mdn .ah-vid-card{background:#1b2621;border-color:#2e4238;color:#eef4f0}
+body.mdn .ah-vid-head h3,body.mdn .ah-vid-admin h4,body.mdn .ah-vid-pane label{color:#eef4f0}
+body.mdn .ah-vid-head p,body.mdn .ah-vid-hint{color:#b6c7bd}
+body.mdn .ah-vid-x{background:#223029;border-color:#354c40;color:#eef4f0}
+body.mdn .ah-vid-tab{background:#223029;border-color:#354c40;color:#eef4f0}
+body.mdn .ah-vid-tab.on{background:#b8892b;border-color:#b8892b;color:#fff}
+body.mdn .ah-vid-pane input[type="url"],body.mdn .ah-vid-pane input[type="text"],body.mdn .ah-vid-pane input[type="file"]{background:#141d18;border-color:#354c40;color:#eef4f0}
+body.mdn .ah-vid-login-btn{background:#1d2b24;color:#eef4f0;border-color:#b8892b}
+</style>
+<div id="ah-vid-modal" hidden role="dialog" aria-modal="true" aria-label="فيديو تعريفي للقسم">
+  <div class="ah-vid-card">
+    <div class="ah-vid-head">
+      <div>
+        <h3 id="ah-vid-title">فيديو تعريفي</h3>
+        <p id="ah-vid-sub">شرح سريع لمدة دقيقة لآلية عمل هذا القسم</p>
+      </div>
+      <button type="button" class="ah-vid-x" id="ah-vid-close" aria-label="إغلاق">×</button>
+    </div>
+    <div class="ah-vid-stage" id="ah-vid-stage"></div>
+    <div class="ah-vid-admin" id="ah-vid-admin" hidden>
+      <h4>إدارة الفيديو (المدير فقط)</h4>
+      <div class="ah-vid-tabs">
+        <button type="button" class="ah-vid-tab on" data-mode="link">🔗 رابط فيديو (الأسرع)</button>
+        <button type="button" class="ah-vid-tab" data-mode="upload">📤 رفع ملف MP4</button>
+      </div>
+      <div class="ah-vid-pane" id="ah-vid-pane-link">
+        <label for="ah-vid-url">رابط الفيديو (YouTube أو Google Drive أو رابط MP4 مباشر)</label>
+        <input type="url" id="ah-vid-url" placeholder="https://youtu.be/... أو https://drive.google.com/file/d/.../view" dir="ltr">
+        <p class="ah-vid-hint">هذه الطريقة تعمل فوراً لجميع الزوار دون تعديل قواعد Firebase.</p>
+        <div class="ah-vid-row">
+          <button type="button" class="ah-vid-save" id="ah-vid-save-link">حفظ الرابط لهذا القسم</button>
+          <button type="button" class="ah-vid-del" id="ah-vid-del-btn" hidden>🗑 حذف الفيديو</button>
+        </div>
+      </div>
+      <div class="ah-vid-pane" id="ah-vid-pane-upload" hidden>
+        <label for="ah-vid-file">اختر ملف فيديو من الجهاز (MP4 / WebM — بحد أقصى 9 ميجابايت)</label>
+        <input type="file" id="ah-vid-file" accept="video/mp4,video/webm,video/quicktime,video/*">
+        <p class="ah-vid-hint">ملاحظة: إذا رفضت قواعد Firebase الرفع المباشر، استخدم خيار «رابط فيديو» (يوتيوب غير مدرج أو Google Drive) ليعمل فوراً.</p>
+        <div class="ah-vid-row">
+          <button type="button" class="ah-vid-save" id="ah-vid-upload-btn">رفع الفيديو وحفظه</button>
+        </div>
+        <div class="ah-vid-prog" id="ah-vid-prog" hidden><div id="ah-vid-prog-bar"></div></div>
+      </div>
+      <div class="ah-vid-msg" id="ah-vid-msg"></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+(function(){
+  const CFG = {
+    apiKey: "AIzaSyCjQxKhLzb3f81ZUCsCsm9DfPcupo22CVU",
+    authDomain: "abu-harbid-e5802.firebaseapp.com",
+    projectId: "abu-harbid-e5802",
+    storageBucket: "abu-harbid-e5802.firebasestorage.app",
+    messagingSenderId: "991072738560",
+    appId: "1:991072738560:web:6cc3d71afb895a37d8a7e5"
+  };
+  const MGR_EMAIL = 'brns.111@gmail.com';
+  const CHUNK_SIZE = 524288;
+  const MAX_BYTES = 9 * 1024 * 1024;
+
+  const fa = getApps()[0] || initializeApp(CFG);
+  const auth = getAuth(fa);
+  const fs = getFirestore(fa);
+
+  let isAdmin = false;
+  let linkMap = {};       // settings/app -> tabVideos
+  let metaMap = {};       // vidmeta/{k}
+  let blobCache = {};     // key -> { ver, url }
+  let activeKey = null;
+  let activeTitle = '';
+  let lastRenderSig = '';
+  let unsubSettings = null;
+  let unsubMeta = {};
+
+  const modalEl = document.getElementById('ah-vid-modal');
+  const titleEl = document.getElementById('ah-vid-title');
+  const subEl = document.getElementById('ah-vid-sub');
+  const stageEl = document.getElementById('ah-vid-stage');
+  const closeBtn = document.getElementById('ah-vid-close');
+  const adminEl = document.getElementById('ah-vid-admin');
+  const urlInput = document.getElementById('ah-vid-url');
+  const fileInput = document.getElementById('ah-vid-file');
+  const saveLinkBtn = document.getElementById('ah-vid-save-link');
+  const uploadBtn = document.getElementById('ah-vid-upload-btn');
+  const delBtn = document.getElementById('ah-vid-del-btn');
+  const progWrap = document.getElementById('ah-vid-prog');
+  const progBar = document.getElementById('ah-vid-prog-bar');
+  const msgEl = document.getElementById('ah-vid-msg');
+  const paneLink = document.getElementById('ah-vid-pane-link');
+  const paneUpload = document.getElementById('ah-vid-pane-upload');
+
+  function setMsg(text, kind){
+    msgEl.textContent = text || '';
+    msgEl.className = 'ah-vid-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function getActiveTabInfo(){
+    const onBtn = document.querySelector('#nv button[data-a="tab"].on');
+    if(!onBtn) return null;
+    const key = (onBtn.dataset.i || '').trim();
+    const raw = (onBtn.textContent || '').replace(/\s+/g, ' ').trim();
+    return key ? { key, title: raw || key } : null;
+  }
+
+  function hasVideoFor(key){
+    const l = linkMap && linkMap[key];
+    const m = metaMap && metaMap[key];
+    return !!((l && l.url) || (m && m.chunks > 0));
+  }
+
+  function pickSource(key){
+    const l = (linkMap && linkMap[key] && linkMap[key].url) ? linkMap[key] : null;
+    const m = (metaMap && metaMap[key] && metaMap[key].chunks > 0) ? metaMap[key] : null;
+    if(l && m){
+      return ((m.at || 0) > (l.at || 0)) ? { kind: 'upload', data: m } : { kind: 'link', data: l };
+    }
+    if(l) return { kind: 'link', data: l };
+    if(m) return { kind: 'upload', data: m };
+    return null;
+  }
+
+  function parseEmbedUrl(raw){
+    let u;
+    try{ u = new URL(raw.trim()); }catch(e){ return null; }
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+    // YouTube
+    if(host === 'youtu.be'){
+      const id = u.pathname.split('/').filter(Boolean)[0];
+      if(id) return { type: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0' };
+    }
+    if(host === 'youtube.com' || host === 'm.youtube.com'){
+      if(u.pathname.startsWith('/embed/')){
+        return { type: 'iframe', src: 'https://www.youtube-nocookie.com' + u.pathname + '?rel=0' };
+      }
+      if(u.pathname.startsWith('/shorts/')){
+        const id = u.pathname.split('/')[2];
+        if(id) return { type: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0' };
+      }
+      const v = u.searchParams.get('v');
+      if(v) return { type: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v) + '?rel=0' };
+    }
+    // Google Drive
+    if(host === 'drive.google.com'){
+      const m = u.pathname.match(/\/file\/d\/([^/]+)/);
+      const id = (m && m[1]) || u.searchParams.get('id');
+      if(id) return { type: 'iframe', src: 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview' };
+    }
+    // Direct video URL
+    if(/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(u.href)){
+      return { type: 'video', src: u.href };
+    }
+    return { type: 'video', src: u.href };
+  }
+
+  function clearStage(){
+    const v = stageEl.querySelector('video');
+    if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }
+    stageEl.innerHTML = '';
+  }
+
+  function bytesToBase64(bytes){
+    let bin = '';
+    const step = 0x8000;
+    for(let i=0;i<bytes.length;i+=step){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64){
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function ensureMetaChecked(key){
+    if(!key || unsubMeta[key]) return;
+    unsubMeta[key] = true;
+    try{
+      const snap = await getDoc(doc(fs, 'vidmeta', key));
+      if(snap.exists()){
+        metaMap[key] = snap.data();
+        lastRenderSig = '';
+        injectTabBar();
+      }
+    }catch(e){
+      // Rules may not have vidmeta yet — silently fall back to settings/app links
+    }
+  }
+
+  async function loadUploadedBlob(key, meta){
+    const ver = String(meta.at || meta.chunks || 0);
+    const cached = blobCache[key];
+    if(cached && cached.ver === ver) return cached.url;
+    const parts = [];
+    for(let i=0;i<meta.chunks;i++){
+      const s = await getDoc(doc(fs, 'vidchunks', key + '_' + i));
+      if(!s.exists()) throw new Error('أحد أجزاء الفيديو غير موجود.');
+      parts.push(base64ToBytes(s.data().d));
+    }
+    const blob = new Blob(parts, { type: meta.mime || 'video/mp4' });
+    if(cached && cached.url){ try{ URL.revokeObjectURL(cached.url); }catch(e){} }
+    const url = URL.createObjectURL(blob);
+    blobCache[key] = { ver, url };
+    return url;
+  }
+
+  async function renderStageFor(key){
+    clearStage();
+    const src = pickSource(key);
+    delBtn.hidden = !src;
+    const l = linkMap && linkMap[key];
+    urlInput.value = (l && l.url) ? l.url : '';
+
+    if(!src){
+      stageEl.innerHTML = `<div class="ah-vid-empty">لم يُضف فيديو تعريفي لهذا القسم بعد.${isAdmin ? '<br>يمكنك إضافة رابط فيديو أو رفع ملف MP4 من الأسفل.' : ''}</div>`;
+      return;
+    }
+
+    if(src.kind === 'link'){
+      const parsed = parseEmbedUrl(src.data.url);
+      if(!parsed){
+        stageEl.innerHTML = '<div class="ah-vid-empty">رابط الفيديو المحفوظ غير صالح.</div>';
+        return;
+      }
+      if(parsed.type === 'iframe'){
+        const fr = document.createElement('iframe');
+        fr.src = parsed.src;
+        fr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        fr.allowFullscreen = true;
+        fr.loading = 'lazy';
+        stageEl.appendChild(fr);
+      }else{
+        const v = document.createElement('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'metadata';
+        v.src = parsed.src;
+        stageEl.appendChild(v);
+      }
+      return;
+    }
+
+    // Uploaded chunks
+    stageEl.innerHTML = '<div class="ah-vid-empty">جاري تحميل الفيديو...</div>';
+    try{
+      const url = await loadUploadedBlob(key, src.data);
+      if(activeKey !== key || modalEl.hidden) return;
+      clearStage();
+      const v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.src = url;
+      stageEl.appendChild(v);
+    }catch(e){
+      if(activeKey !== key || modalEl.hidden) return;
+      stageEl.innerHTML = '<div class="ah-vid-empty">تعذّر تشغيل الفيديو المرفوع. جرّب إعادة تحميل الصفحة أو استخدام رابط YouTube / Google Drive.</div>';
+    }
+  }
+
+  function openModal(key, title, openEdit){
+    activeKey = key;
+    activeTitle = title;
+    titleEl.textContent = key === 'login' ? '🎬 فيديو: كيف أدخل الموقع؟' : '🎬 فيديو تعريفي: ' + title;
+    subEl.textContent = 'شرح سريع لآلية العمل — لمساعدة جميع أفراد العائلة وكبار السن';
+    adminEl.hidden = !isAdmin;
+    progWrap.hidden = true;
+    progBar.style.width = '0%';
+    setMsg('', '');
+    fileInput.value = '';
+    modalEl.hidden = false;
+    if(isAdmin && openEdit){
+      adminEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    ensureMetaChecked(key).then(()=>renderStageFor(key));
+  }
+
+  function closeModal(){
+    modalEl.hidden = true;
+    clearStage();
+    activeKey = null;
+  }
+
+  function injectTabBar(){
+    const mn = document.getElementById('mn');
+    const app = document.getElementById('app');
+    if(!mn || !app || app.hidden) return;
+    const info = getActiveTabInfo();
+    if(!info) return;
+
+    ensureMetaChecked(info.key);
+    const has = hasVideoFor(info.key);
+    const sig = info.key + '|' + (has ? '1' : '0') + '|' + (isAdmin ? 'A' : 'U');
+    const existing = document.getElementById('ah-vid-bar');
+    if(existing && existing.dataset.sig === sig && mn.contains(existing)) return;
+    if(existing) existing.remove();
+
+    const bar = document.createElement('div');
+    bar.id = 'ah-vid-bar';
+    bar.className = 'ah-vid-bar';
+    bar.dataset.sig = sig;
+    bar.innerHTML = `
+      <div class="ah-vid-info">
+        <div class="ah-vid-ic" aria-hidden="true">🎬</div>
+        <div class="ah-vid-txt">
+          <strong>شرح قسم «${info.title.replace(/[<>&"]/g,'')}»<span class="ah-vid-badge ${has ? 'has' : 'empty'}">${has ? 'متاح' : 'قريباً'}</span></strong>
+          <small>فيديو تعريفي قصير (دقيقة واحدة) يوضح طريقة الاستخدام</small>
+        </div>
+      </div>
+      <div class="ah-vid-actions">
+        <button type="button" class="ah-vid-play" id="ah-vid-open-play">▶ شاهد الشرح</button>
+        ${isAdmin ? '<button type="button" class="ah-vid-edit" id="ah-vid-open-edit">⬆ رفع / تعديل</button>' : ''}
+      </div>
+    `;
+
+    const vis = mn.querySelector('.section-visual');
+    if(vis && vis.parentNode === mn){
+      vis.insertAdjacentElement('afterend', bar);
+    }else{
+      mn.insertBefore(bar, mn.firstChild);
+    }
+
+    bar.querySelector('#ah-vid-open-play').addEventListener('click', ()=>openModal(info.key, info.title, false));
+    const ed = bar.querySelector('#ah-vid-open-edit');
+    if(ed) ed.addEventListener('click', ()=>openModal(info.key, info.title, true));
+    lastRenderSig = sig;
+  }
+
+  function injectLoginBtn(){
+    const lg = document.getElementById('lg');
+    if(!lg || document.getElementById('ah-vid-login-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ah-vid-login-btn';
+    btn.className = 'ah-vid-login-btn';
+    btn.textContent = '🎬 شاهد فيديو: كيف أدخل الموقع؟';
+    btn.addEventListener('click', ()=>openModal('login', 'طريقة الدخول للموقع', false));
+    const note = lg.querySelector('p.sub');
+    if(note) lg.insertBefore(btn, note);
+    else lg.appendChild(btn);
+  }
+
+  function subscribeSettings(){
+    if(unsubSettings) return;
+    try{
+      unsubSettings = onSnapshot(doc(fs, 'settings', 'app'), snap=>{
+        const d = snap.exists() ? snap.data() : {};
+        linkMap = (d && d.tabVideos && typeof d.tabVideos === 'object') ? d.tabVideos : {};
+        lastRenderSig = '';
+        injectTabBar();
+      }, err=>{
+        console.warn('tabVideos snapshot:', err && err.message);
+      });
+    }catch(e){}
+  }
+
+  // Modal UI events
+  closeBtn.addEventListener('click', closeModal);
+  modalEl.addEventListener('click', e=>{ if(e.target === modalEl) closeModal(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !modalEl.hidden) closeModal(); });
+
+  modalEl.querySelectorAll('.ah-vid-tab').forEach(tb=>{
+    tb.addEventListener('click', ()=>{
+      modalEl.querySelectorAll('.ah-vid-tab').forEach(x=>x.classList.remove('on'));
+      tb.classList.add('on');
+      const m = tb.dataset.mode;
+      paneLink.hidden = m !== 'link';
+      paneUpload.hidden = m !== 'upload';
+      setMsg('', '');
+    });
+  });
+
+  saveLinkBtn.addEventListener('click', async ()=>{
+    if(!isAdmin || !activeKey) return;
+    const raw = (urlInput.value || '').trim();
+    if(!raw){ setMsg('أدخل رابط الفيديو أولاً.', 'err'); return; }
+    try{ new URL(raw); }catch(e){ setMsg('الرابط غير صحيح — تأكد أنه يبدأ بـ https://', 'err'); return; }
+    saveLinkBtn.disabled = true;
+    setMsg('جاري حفظ الرابط...', '');
+    try{
+      const payload = { type: 'link', url: raw, title: activeTitle, at: Date.now() };
+      await setDoc(doc(fs, 'settings', 'app'), { tabVideos: { [activeKey]: payload } }, { merge: true });
+      linkMap[activeKey] = payload;
+      setMsg('تم حفظ رابط الفيديو بنجاح! يظهر الآن لجميع الزوار.', 'ok');
+      lastRenderSig = '';
+      injectTabBar();
+      await renderStageFor(activeKey);
+    }catch(e){
+      setMsg('تعذّر الحفظ: ' + (e && e.message || e), 'err');
+    }finally{
+      saveLinkBtn.disabled = false;
+    }
+  });
+
+  uploadBtn.addEventListener('click', async ()=>{
+    if(!isAdmin || !activeKey) return;
+    const file = fileInput.files && fileInput.files[0];
+    if(!file){ setMsg('اختر ملف فيديو أولاً.', 'err'); return; }
+    if(file.size > MAX_BYTES){
+      setMsg('حجم الفيديو أكبر من 9 ميجابايت. اضغط الفيديو أو ارفعه على YouTube / Google Drive وضع الرابط.', 'err');
+      return;
+    }
+    uploadBtn.disabled = true;
+    progWrap.hidden = false;
+    progBar.style.width = '5%';
+    setMsg('جاري قراءة الفيديو...', '');
+    try{
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const totalChunks = Math.ceil(buf.length / CHUNK_SIZE);
+      for(let i=0;i<totalChunks;i++){
+        setMsg(`جاري رفع الفيديو: جزء ${i+1} من ${totalChunks}...`, '');
+        const slice = buf.subarray(i * CHUNK_SIZE, Math.min(buf.length, (i+1) * CHUNK_SIZE));
+        await setDoc(doc(fs, 'vidchunks', activeKey + '_' + i), { d: bytesToBase64(slice), i });
+        progBar.style.width = Math.round(((i+1)/totalChunks) * 90) + '%';
+      }
+      const meta = { chunks: totalChunks, mime: file.type || 'video/mp4', size: file.size, name: file.name, at: Date.now() };
+      await setDoc(doc(fs, 'vidmeta', activeKey), meta);
+      progBar.style.width = '100%';
+      metaMap[activeKey] = meta;
+      delete blobCache[activeKey];
+      setMsg('تم رفع الفيديو وحفظه بنجاح!', 'ok');
+      lastRenderSig = '';
+      injectTabBar();
+      await renderStageFor(activeKey);
+    }catch(e){
+      const code = e && e.code || '';
+      if(code === 'permission-denied' || String(e && e.message || '').includes('permission')){
+        setMsg('قواعد Firebase الحالية لا تسمح بالرفع المباشر (vidmeta/vidchunks) بعد. استخدم خيار «🔗 رابط فيديو» (YouTube غير مدرج أو Google Drive) ليعمل فوراً للجميع دون تعديل القواعد.', 'err');
+      }else{
+        setMsg('تعذّر الرفع: ' + (e && e.message || e), 'err');
+      }
+      progWrap.hidden = true;
+    }finally{
+      uploadBtn.disabled = false;
+    }
+  });
+
+  delBtn.addEventListener('click', async ()=>{
+    if(!isAdmin || !activeKey) return;
+    if(!confirm('هل تريد حذف الفيديو التعريفي من هذا القسم؟')) return;
+    setMsg('جاري الحذف...', '');
+    try{
+      if(linkMap && linkMap[activeKey]){
+        await setDoc(doc(fs, 'settings', 'app'), { tabVideos: { [activeKey]: deleteField() } }, { merge: true });
+        delete linkMap[activeKey];
+      }
+      const oldMeta = metaMap && metaMap[activeKey];
+      if(oldMeta){
+        try{
+          for(let i=0;i<(oldMeta.chunks || 0);i++){
+            await deleteDoc(doc(fs, 'vidchunks', activeKey + '_' + i)).catch(()=>{});
+          }
+          await deleteDoc(doc(fs, 'vidmeta', activeKey));
+        }catch(e){}
+        delete metaMap[activeKey];
+      }
+      delete blobCache[activeKey];
+      urlInput.value = '';
+      setMsg('تم حذف الفيديو بنجاح.', 'ok');
+      lastRenderSig = '';
+      injectTabBar();
+      await renderStageFor(activeKey);
+    }catch(e){
+      setMsg('تعذّر الحذف: ' + (e && e.message || e), 'err');
+    }
+  });
+
+  onAuthStateChanged(auth, user=>{
+    isAdmin = !!(user && String(user.email || '').toLowerCase() === MGR_EMAIL);
+    if(user) subscribeSettings();
+    lastRenderSig = '';
+    injectTabBar();
+  });
+
+  // Also try reading public settings right away (for login video)
+  subscribeSettings();
+  injectLoginBtn();
+  injectTabBar();
+
+  const mo = new MutationObserver(()=>{ injectTabBar(); injectLoginBtn(); });
+  const appEl = document.getElementById('app');
+  const mnEl = document.getElementById('mn');
+  const nvEl = document.getElementById('nv');
+  if(appEl) mo.observe(appEl, { attributes: true, attributeFilter: ['hidden'] });
+  if(mnEl) mo.observe(mnEl, { childList: true });
+  if(nvEl) mo.observe(nvEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body></html>
