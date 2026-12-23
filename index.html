@@ -1300,177 +1300,230 @@ Object.assign(window,{$,pl,dl,fl,sq:v=>{SQ[tab]=v;flt()},dq:v=>{SQ[tab]=v;$('#dl
 
 
 
-<!-- ===== وحدة القفل بالبصمة (WebAuthn) - إضافة معزولة دون أي تعديل على الكود الأصلي ===== -->
+<!-- ===== وحدة الدخول بالبصمة بجانب زر الدخول - إضافة معزولة دون أي تعديل على الكود الأصلي ===== -->
 <style id="ah-bio-css">
-#ah-bio-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
-#ah-bio-lock{position:fixed;inset:0;z-index:99990;background:rgba(251,247,238,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;font-family:inherit}
-#ah-bio-lock[hidden]{display:none!important}
-.ah-bio-card{width:100%;max-width:360px;background:#fff;border:1px solid #d7e3da;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 14px 40px rgba(35,56,44,.14);color:#23382c}
-.ah-bio-icon{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#eaf4ee;border:2px solid #1d6848;display:flex;align-items:center;justify-content:center;font-size:38px}
-.ah-bio-card h2{margin:0 0 8px;font-size:21px;color:#23382c}
-.ah-bio-card p{margin:0 0 18px;font-size:15px;line-height:1.8;color:#4a5d52}
-.ah-bio-msg{min-height:22px;margin:10px 0 0;font-size:14px;color:#a22}
+.ah-bio-row{display:flex;align-items:stretch;gap:8px;width:100%;margin-top:8px}
+.ah-bio-row>button.btn{flex:1 1 auto;width:auto!important;margin:0!important;min-height:48px}
+#ah-bio-login-btn{flex:0 0 52px;width:52px;min-height:48px;border-radius:10px;border:1px solid #1d6848;background:#1d6848;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,filter .15s;box-shadow:0 3px 10px rgba(29,104,72,.22)}
+#ah-bio-login-btn:hover{filter:brightness(1.07)}
+#ah-bio-login-btn:active{transform:scale(.95)}
+#ah-bio-login-btn.ah-bio-ready{background:linear-gradient(135deg,#1d6848 0%,#23382c 100%);border-color:#b8892b;box-shadow:0 4px 14px rgba(35,56,44,.28)}
+#ah-bio-login-btn.ah-bio-off{background:#f4efe3;color:#23382c;border:1px solid #c9b990;box-shadow:none}
+#ah-bio-login-btn svg{width:28px;height:28px;display:block}
+#ah-bio-login-note{margin:6px 0 0;font-size:12.5px;color:#52655a;text-align:center;line-height:1.5}
+#ah-bio-hdr-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:38px;height:38px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer;margin-right:4px}
+#ah-bio-hdr-btn:hover{background:rgba(255,255,255,.24)}
+#ah-bio-modal{position:fixed;inset:0;z-index:99995;background:rgba(15,24,19,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit}
+#ah-bio-modal[hidden]{display:none!important}
+.ah-bio-card{width:100%;max-width:390px;background:#fff;border:1px solid #d5ccb3;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.28);color:#23382c}
+.ah-bio-badge{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#e9f2ec 0%,#f4efe3 100%);border:2px solid #b8892b;display:flex;align-items:center;justify-content:center;color:#1d6848}
+.ah-bio-badge svg{width:36px;height:36px}
+.ah-bio-card h3{margin:0 0 8px;font-size:21px;color:#23382c}
+.ah-bio-card p{margin:0 0 16px;font-size:14.5px;color:#4f6257;line-height:1.65}
+.ah-bio-actions{display:flex;flex-direction:column;gap:8px}
+.ah-bio-primary{width:100%;padding:12px 14px;border:0;border-radius:12px;background:#1d6848;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-bio-secondary{width:100%;padding:10px 14px;border:1px solid #cbd5ce;border-radius:12px;background:#f8faf8;color:#23382c;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-bio-danger{width:100%;padding:10px 14px;border:1px solid #e3b2b2;border-radius:12px;background:#fff5f5;color:#a22;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-bio-msg{margin-top:10px;font-size:13.5px;color:#a22;min-height:18px;line-height:1.5}
 .ah-bio-msg.ok{color:#1d6848;font-weight:700}
-.ah-bio-primary{width:100%;padding:13px 16px;border:0;border-radius:12px;background:#1d6848;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.ah-bio-primary:disabled{opacity:.6;cursor:not-allowed}
-.ah-bio-secondary{width:100%;margin-top:10px;padding:11px 14px;border:1px solid #cfdcd3;border-radius:12px;background:#fff;color:#23382c;font-size:15px;cursor:pointer;font-family:inherit}
-.ah-bio-danger{width:100%;margin-top:10px;padding:11px 14px;border:1px solid #e5b8b8;border-radius:12px;background:#fff5f5;color:#a22;font-size:15px;cursor:pointer;font-family:inherit}
-.ah-bio-link{margin-top:12px;background:none;border:0;color:#6c7d73;font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit}
-#ah-bio-modal,#ah-bio-prompt{position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;font-family:inherit}
-#ah-bio-modal[hidden],#ah-bio-prompt[hidden]{display:none!important}
-.ah-bio-status{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px}
-.ah-bio-status.on{background:#e6f4ec;color:#1d6848}
-.ah-bio-status.off{background:#f1f3f2;color:#5d6d64}
-body.mdn #ah-bio-lock{background:rgba(19,28,24,.97)}
-body.mdn .ah-bio-card{background:#1b2621;border-color:#2e4238;color:#eef4f0}
-body.mdn .ah-bio-card h2{color:#eef4f0}
-body.mdn .ah-bio-card p{color:#b9c9c0}
+body.mdn #ah-bio-login-btn.ah-bio-off{background:#223029;color:#e6c76e;border-color:#496154}
+body.mdn #ah-bio-login-note{color:#b6c7bd}
+body.mdn .ah-bio-card{background:#1b2621;border-color:#2f453a;color:#eef4f0}
+body.mdn .ah-bio-card h3{color:#eef4f0}
+body.mdn .ah-bio-card p{color:#b6c7bd}
 body.mdn .ah-bio-secondary{background:#223029;border-color:#354c40;color:#eef4f0}
 </style>
-<div id="ah-bio-lock" hidden role="dialog" aria-modal="true" aria-label="قفل التطبيق بالبصمة">
+<div id="ah-bio-modal" hidden role="dialog" aria-modal="true" aria-label="إعداد الدخول بالبصمة">
   <div class="ah-bio-card">
-    <div class="ah-bio-icon" aria-hidden="true">👆</div>
-    <h2>عائلة أبوهربيد</h2>
-    <p>التطبيق مقفل لحماية حسابك على هذا الجهاز. ضع بصمتك أو استخدم قفل الوجه للمتابعة.</p>
-    <button type="button" class="ah-bio-primary" id="ah-bio-unlock-btn">فتح بالبصمة</button>
-    <button type="button" class="ah-bio-secondary" id="ah-bio-fallback-btn">تسجيل الخروج والدخول بكلمة المرور</button>
-    <div class="ah-bio-msg" id="ah-bio-lock-msg"></div>
-  </div>
-</div>
-<div id="ah-bio-prompt" hidden role="dialog" aria-modal="true" aria-label="تفعيل الدخول بالبصمة">
-  <div class="ah-bio-card">
-    <div class="ah-bio-icon" aria-hidden="true">👆</div>
-    <h2>هل تريد تفعيل البصمة؟</h2>
-    <p>فعّل البصمة الآن لتفتح الموقع في المرات القادمة بلمسة واحدة دون كتابة الكود أو كلمة المرور.</p>
-    <button type="button" class="ah-bio-primary" id="ah-bio-prompt-ok">نعم، فعّل البصمة الآن</button>
-    <button type="button" class="ah-bio-secondary" id="ah-bio-prompt-later">لاحقاً</button>
-    <button type="button" class="ah-bio-link" id="ah-bio-prompt-never">عدم الإظهار مجدداً</button>
-    <div class="ah-bio-msg" id="ah-bio-prompt-msg"></div>
-  </div>
-</div>
-<div id="ah-bio-modal" hidden role="dialog" aria-modal="true" aria-label="إعدادات البصمة">
-  <div class="ah-bio-card">
-    <div class="ah-bio-icon" aria-hidden="true">🔒</div>
-    <h2>القفل بالبصمة</h2>
-    <div class="ah-bio-status off" id="ah-bio-status">غير مفعّل</div>
-    <p id="ah-bio-desc">يمكنك قفل التطبيق ببصمة الإصبع أو الوجه على هذا الجهاز. يُطلب التحقق عند فتح الموقع أو العودة إليه بعد دقيقة.</p>
-    <button type="button" class="ah-bio-primary" id="ah-bio-enable-btn">تفعيل البصمة على هذا الجهاز</button>
-    <button type="button" class="ah-bio-secondary" id="ah-bio-test-btn" hidden>اختبار البصمة الآن</button>
-    <button type="button" class="ah-bio-danger" id="ah-bio-disable-btn" hidden>إيقاف البصمة</button>
-    <button type="button" class="ah-bio-secondary" id="ah-bio-close-btn">إغلاق</button>
-    <div class="ah-bio-msg" id="ah-bio-modal-msg"></div>
+    <div class="ah-bio-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+        <path d="M2 12a10 10 0 0 1 18-6"/>
+        <path d="M2 16h.01"/>
+        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+      </svg>
+    </div>
+    <h3 id="ah-bio-title">هل تريد تفعيل البصمة؟</h3>
+    <p id="ah-bio-desc">يمكنك الدخول لاحقاً بلمسة إصبع واحدة من زر البصمة بجانب «دخول» دون إعادة كتابة اسم المستخدم وكلمة المرور.</p>
+    <div class="ah-bio-actions" id="ah-bio-actions"></div>
+    <div class="ah-bio-msg" id="ah-bio-msg"></div>
   </div>
 </div>
 <script type="module">
+import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 (function(){
-  const KEY = 'ah_bio_v1';
-  const OPTOUT_KEY = 'ah_bio_optout_v1';
-  const RELOCK_MS = 60 * 1000;
-  let unlocked = false;
-  let hiddenAt = 0;
-  let busy = false;
-  let lastAppHidden = true;
-  let justSubmittedLogin = false;
+  const CFG = {
+    apiKey: "AIzaSyCjQxKhLzb3f81ZUCsCsm9DfPcupo22CVU",
+    authDomain: "abu-harbid-e5802.firebaseapp.com",
+    projectId: "abu-harbid-e5802",
+    storageBucket: "abu-harbid-e5802.firebasestorage.app",
+    messagingSenderId: "991072738560",
+    appId: "1:991072738560:web:6cc3d71afb895a37d8a7e5"
+  };
+  const MGR = 'brns.111@gmail.com';
+  const STORE_KEY = 'ah_bio_v2';
+  const OPT_OUT_KEY = 'ah_bio_optout_v2';
+  const IDB_NAME = 'ah_bio_keys_v1';
+  const IDB_STORE = 'keys';
+  const IDB_KEY_ID = 'aes_cred_key';
+
+  const FP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+    <path d="M2 12a10 10 0 0 1 18-6"/>
+    <path d="M2 16h.01"/>
+    <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+    <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+  </svg>`;
+
+  const fa = getApps()[0] || initializeApp(CFG);
+  const auth = getAuth(fa);
+
+  let pendingCreds = null;   // { u, p, email, pass } held strictly in memory during login
   let promptedThisSession = false;
 
-  const lockEl = document.getElementById('ah-bio-lock');
-  const lockMsg = document.getElementById('ah-bio-lock-msg');
-  const unlockBtn = document.getElementById('ah-bio-unlock-btn');
-  const fallbackBtn = document.getElementById('ah-bio-fallback-btn');
-
-  const promptEl = document.getElementById('ah-bio-prompt');
-  const promptMsg = document.getElementById('ah-bio-prompt-msg');
-  const promptOk = document.getElementById('ah-bio-prompt-ok');
-  const promptLater = document.getElementById('ah-bio-prompt-later');
-  const promptNever = document.getElementById('ah-bio-prompt-never');
-
   const modalEl = document.getElementById('ah-bio-modal');
-  const modalMsg = document.getElementById('ah-bio-modal-msg');
-  const statusEl = document.getElementById('ah-bio-status');
-  const enableBtn = document.getElementById('ah-bio-enable-btn');
-  const testBtn = document.getElementById('ah-bio-test-btn');
-  const disableBtn = document.getElementById('ah-bio-disable-btn');
-  const closeBtn = document.getElementById('ah-bio-close-btn');
+  const titleEl = document.getElementById('ah-bio-title');
+  const descEl = document.getElementById('ah-bio-desc');
+  const actionsEl = document.getElementById('ah-bio-actions');
+  const msgEl = document.getElementById('ah-bio-msg');
 
-  function loadCfg(){
-    try{
-      const raw = localStorage.getItem(KEY);
-      if(!raw) return null;
-      const obj = JSON.parse(raw);
-      return obj && obj.enabled && obj.credId ? obj : null;
-    }catch(e){ return null; }
+  function setModalMsg(t, ok){
+    msgEl.textContent = t || '';
+    msgEl.className = 'ah-bio-msg' + (ok ? ' ok' : '');
   }
-  function saveCfg(obj){
-    localStorage.setItem(KEY, JSON.stringify(obj));
-    try{ localStorage.removeItem(OPTOUT_KEY); }catch(e){}
+  function closeModal(){
+    modalEl.hidden = true;
+    setModalMsg('', false);
   }
-  function clearCfg(){
-    localStorage.removeItem(KEY);
+  modalEl.addEventListener('click', e=>{ if(e.target === modalEl) closeModal(); });
+
+  function supportsWebAuthn(){
+    return !!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials && window.crypto && crypto.subtle && window.indexedDB);
   }
-  function isOptedOut(){
-    try{ return localStorage.getItem(OPTOUT_KEY) === '1'; }catch(e){ return false; }
-  }
-  function isSecureWebAuthn(){
-    return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
-  }
-  async function isBioAvailable(){
-    if(!isSecureWebAuthn()) return false;
-    if(typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function'){
-      return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false);
-    }
-    return true;
-  }
-  function b64uEnc(buf){
+  function b64e(buf){
     const bytes = new Uint8Array(buf);
-    let s = '';
-    for(let i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
-    return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    let bin = '';
+    for(let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
-  function b64uDec(str){
+  function b64d(str){
     const pad = '='.repeat((4 - str.length % 4) % 4);
-    const b64 = (str + pad).replace(/-/g,'+').replace(/_/g,'/');
-    const bin = atob(b64);
-    const u = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
-    return u;
+    const bin = atob(str.replace(/-/g,'+').replace(/_/g,'/') + pad);
+    const out = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
   }
   function randBytes(n){
     const a = new Uint8Array(n);
     crypto.getRandomValues(a);
     return a;
   }
-  function isGuestMode(){
-    const pb = document.getElementById('pwb');
-    return !!(pb && pb.hidden);
+  function mapCreds(u, p){
+    const uu = String(u || '').trim();
+    const pp = String(p || '').trim();
+    const isMgr = uu.toLowerCase() === 'saed19';
+    return {
+      u: uu,
+      email: isMgr ? MGR : (pp.toLowerCase() + '@abuharbid.app'),
+      pass: isMgr ? pp : (uu + pp.toUpperCase())
+    };
   }
-  function isAppVisible(){
-    const app = document.getElementById('app');
-    return !!(app && !app.hidden);
-  }
-  function setMsg(el, text, ok){
-    el.textContent = text || '';
-    el.className = 'ah-bio-msg' + (ok ? ' ok' : '');
-  }
-  function friendlyErr(e){
-    const name = e && e.name || '';
-    if(name === 'NotAllowedError') return 'تم إلغاء البصمة أو لم تتم المطابقة. اضغط الزر للمحاولة مجدداً.';
-    if(name === 'NotSupportedError') return 'هذا الجهاز أو المتصفح لا يدعم القفل بالبصمة.';
-    if(name === 'SecurityError') return 'يجب فتح الموقع عبر رابط HTTPS لتعمل البصمة.';
-    if(name === 'InvalidStateError') return 'البصمة مسجّلة مسبقاً على هذا الجهاز.';
-    return 'تعذّر إتمام التحقق بالبصمة.';
+  function loadRec(){
+    try{
+      const r = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if(r && r.enabled && r.credId && r.iv && r.ct) return r;
+    }catch(e){}
+    return null;
   }
 
-  async function registerBio(){
-    if(!isSecureWebAuthn()) throw new Error('هذا المتصفح لا يدعم البصمة أو الرابط ليس HTTPS.');
-    if(!(await isBioAvailable())) throw new Error('لا يوجد مستشعر بصمة أو قفل وجه متاح ومفعّل على هذا الجهاز.');
+  function openKeyDB(){
+    return new Promise((res, rej)=>{
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = ()=>{
+        const db = req.result;
+        if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = ()=>res(req.result);
+      req.onerror = ()=>rej(req.error);
+    });
+  }
+  async function getOrCreateAesKey(createIfMissing){
+    const db = await openKeyDB();
+    let key = await new Promise((res, rej)=>{
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const r = tx.objectStore(IDB_STORE).get(IDB_KEY_ID);
+      r.onsuccess = ()=>res(r.result || null);
+      r.onerror = ()=>rej(r.error);
+    });
+    if(!key && createIfMissing){
+      key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      await new Promise((res, rej)=>{
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(key, IDB_KEY_ID);
+        tx.oncomplete = ()=>res();
+        tx.onerror = ()=>rej(tx.error);
+      });
+    }
+    try{ db.close(); }catch(e){}
+    return key;
+  }
+  async function clearBioData(){
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    try{
+      const db = await openKeyDB();
+      await new Promise((res)=>{
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(IDB_KEY_ID);
+        tx.oncomplete = ()=>res();
+        tx.onerror = ()=>res();
+      });
+      db.close();
+    }catch(e){}
+    updateLoginBioButton();
+  }
+
+  async function encryptCreds(obj){
+    const key = await getOrCreateAesKey(true);
+    const iv = randBytes(12);
+    const encoded = new TextEncoder().encode(JSON.stringify(obj));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+    return { iv: b64e(iv), ct: b64e(ct) };
+  }
+  async function decryptCreds(rec){
+    const key = await getOrCreateAesKey(false);
+    if(!key) throw new Error('مفتاح التشفير غير موجود على هذا الجهاز.');
+    const plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64d(rec.iv) },
+      key,
+      b64d(rec.ct)
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function registerFingerprintFor(creds){
+    if(!supportsWebAuthn()){
+      throw new Error('المتصفح الحالي لا يدعم البصمة (يجب فتح الموقع عبر HTTPS).');
+    }
+    const userId = randBytes(16);
     const cred = await navigator.credentials.create({
       publicKey: {
         challenge: randBytes(32),
-        rp: { name: 'عائلة أبوهربيد', id: location.hostname },
+        rp: { name: 'شجرة عائلة أبوهربيد', id: location.hostname },
         user: {
-          id: randBytes(16),
-          name: 'abuharbid-user',
-          displayName: 'عضو عائلة أبوهربيد'
+          id: userId,
+          name: creds.email,
+          displayName: creds.u || 'مستخدم العائلة'
         },
         pubKeyCredParams: [
           { type: 'public-key', alg: -7 },
@@ -1485,258 +1538,239 @@ body.mdn .ah-bio-secondary{background:#223029;border-color:#354c40;color:#eef4f0
         attestation: 'none'
       }
     });
-    if(!cred || !cred.rawId) throw new Error('لم يتم إنشاء مفتاح البصمة.');
-    saveCfg({ enabled: true, credId: b64uEnc(cred.rawId), ts: Date.now() });
-    unlocked = true;
+    if(!cred) throw new Error('لم يكتمل تسجيل البصمة.');
+    const enc = await encryptCreds({ email: creds.email, pass: creds.pass, u: creds.u });
+    const rec = {
+      enabled: true,
+      credId: b64e(cred.rawId),
+      iv: enc.iv,
+      ct: enc.ct,
+      label: creds.u || '',
+      at: Date.now()
+    };
+    localStorage.setItem(STORE_KEY, JSON.stringify(rec));
+    localStorage.removeItem(OPT_OUT_KEY);
+    updateLoginBioButton();
+    return rec;
   }
 
-  async function verifyBio(){
-    const cfg = loadCfg();
-    if(!cfg) return true;
-    const assertion = await navigator.credentials.get({
-      publicKey: {
-        challenge: randBytes(32),
-        rpId: location.hostname,
-        allowCredentials: [{ type: 'public-key', id: b64uDec(cfg.credId) }],
-        userVerification: 'required',
-        timeout: 60000
+  async function verifyAndLogin(){
+    const le = document.getElementById('le');
+    const note = document.getElementById('ah-bio-login-note');
+    const rec = loadRec();
+    if(!supportsWebAuthn()){
+      const msg = 'البصمة تحتاج فتح الموقع عبر HTTPS على جهاز يدعم البصمة.';
+      if(le) le.textContent = msg;
+      else if(note) note.textContent = msg;
+      return;
+    }
+    if(!rec){
+      const msg = 'لتفعيل البصمة: سجّل دخولك أولاً باسم المستخدم وكلمة المرور لمرة واحدة.';
+      if(note) note.textContent = msg;
+      if(le) le.textContent = '';
+      return;
+    }
+    if(le) le.textContent = '';
+    if(note) note.textContent = 'ضع إصبعك على مستشعر البصمة للدخول...';
+    try{
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: randBytes(32),
+          allowCredentials: [{ type: 'public-key', id: b64d(rec.credId) }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+      if(!assertion) throw new Error('تم إلغاء البصمة.');
+      const creds = await decryptCreds(rec);
+      if(note) note.textContent = 'تم التحقق، جاري الدخول...';
+      await signInWithEmailAndPassword(auth, creds.email, creds.pass);
+      if(note) note.textContent = '';
+    }catch(e){
+      const nm = e && e.name || '';
+      const code = e && e.code || '';
+      if(nm === 'NotAllowedError'){
+        if(note) note.textContent = 'تم إلغاء مسح البصمة. اضغط الزر للمحاولة مرة أخرى.';
+      }else if(code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'){
+        if(note) note.textContent = 'تغيّرت كلمة المرور. سجّل الدخول بكلمة المرور لتحديث البصمة.';
+        await clearBioData();
+      }else{
+        if(note) note.textContent = 'تعذّر الدخول بالبصمة: ' + (e && e.message || e);
+      }
+    }
+  }
+
+  function updateLoginBioButton(){
+    const btn = document.getElementById('ah-bio-login-btn');
+    const note = document.getElementById('ah-bio-login-note');
+    if(!btn) return;
+    const rec = loadRec();
+    if(rec){
+      btn.className = 'ah-bio-ready';
+      btn.title = 'الدخول بالبصمة';
+      btn.setAttribute('aria-label', 'الدخول بالبصمة');
+      if(note && !note.dataset.busy) note.textContent = 'اضغط زر البصمة بجانب «دخول» للدخول مباشرة.';
+    }else{
+      btn.className = 'ah-bio-off';
+      btn.title = 'تفعيل البصمة (سجّل دخولك أولاً)';
+      btn.setAttribute('aria-label', 'البصمة غير مفعّلة بعد');
+      if(note && !note.dataset.busy) note.textContent = '';
+    }
+  }
+
+  function injectLoginBioButton(){
+    const lf = document.getElementById('lf');
+    if(!lf || document.getElementById('ah-bio-login-btn')) return;
+    const submitBtn = lf.querySelector('button.btn') || lf.querySelector('button:not([type="button"])');
+    if(!submitBtn) return;
+
+    const row = document.createElement('div');
+    row.className = 'ah-bio-row';
+    submitBtn.parentNode.insertBefore(row, submitBtn);
+    row.appendChild(submitBtn);
+
+    const fpBtn = document.createElement('button');
+    fpBtn.type = 'button';
+    fpBtn.id = 'ah-bio-login-btn';
+    fpBtn.innerHTML = FP_SVG;
+    fpBtn.addEventListener('click', verifyAndLogin);
+    row.appendChild(fpBtn);
+
+    const note = document.createElement('p');
+    note.id = 'ah-bio-login-note';
+    row.insertAdjacentElement('afterend', note);
+
+    updateLoginBioButton();
+  }
+
+  function bindLoginFormCapture(){
+    const lf = document.getElementById('lf');
+    if(!lf || lf.dataset.ahBioBound) return;
+    lf.dataset.ahBioBound = '1';
+    lf.addEventListener('submit', ()=>{
+      const u = (document.getElementById('lu') || {}).value || '';
+      const p = (document.getElementById('lp') || {}).value || '';
+      if(u.trim() && p.trim()){
+        pendingCreds = mapCreds(u, p);
+      }
+    }, true);
+  }
+
+  function openEnablePrompt(creds){
+    titleEl.textContent = 'هل تريد تفعيل البصمة؟';
+    descEl.textContent = 'في المرة القادمة ستضغط على علامة البصمة بجانب «دخول» وتضع إصبعك لتدخل مباشرة دون كتابة كلمة المرور.';
+    setModalMsg('', false);
+    actionsEl.innerHTML = `
+      <button type="button" class="ah-bio-primary" id="ah-bio-do-enable">نعم، فعّل البصمة الآن</button>
+      <button type="button" class="ah-bio-secondary" id="ah-bio-later">ليس الآن</button>
+    `;
+    modalEl.hidden = false;
+    document.getElementById('ah-bio-do-enable').addEventListener('click', async ()=>{
+      setModalMsg('ضع إصبعك على مستشعر البصمة...', false);
+      try{
+        await registerFingerprintFor(creds);
+        setModalMsg('تم تفعيل البصمة بنجاح! عند الخروج اضغط زر البصمة بجانب «دخول».', true);
+        setTimeout(closeModal, 1400);
+      }catch(e){
+        setModalMsg('تعذّر التفعيل: ' + (e && e.message || e), false);
       }
     });
-    return !!assertion;
+    document.getElementById('ah-bio-later').addEventListener('click', ()=>{
+      try{ localStorage.setItem(OPT_OUT_KEY, '1'); }catch(e){}
+      closeModal();
+    });
   }
 
-  function showLock(){
-    if(!loadCfg() || !isAppVisible() || isGuestMode()) return;
-    lockEl.hidden = false;
-    setMsg(lockMsg, '');
-  }
-  function hideLock(){
-    lockEl.hidden = true;
-    unlocked = true;
-    setMsg(lockMsg, '');
-  }
-
-  async function maybeShowEnablePrompt(){
-    if(promptedThisSession || loadCfg() || isOptedOut() || isGuestMode() || !isAppVisible()) return;
-    if(!(await isBioAvailable())) return;
-    if(loadCfg() || isGuestMode() || !isAppVisible()) return;
-    promptedThisSession = true;
-    setMsg(promptMsg, '');
-    promptOk.hidden = false;
-    promptLater.hidden = false;
-    promptNever.hidden = false;
-    promptEl.hidden = false;
-  }
-
-  async function attemptUnlock(){
-    if(busy) return;
-    busy = true;
-    unlockBtn.disabled = true;
-    setMsg(lockMsg, 'جارٍ طلب البصمة…', true);
-    try{
-      const ok = await verifyBio();
-      if(ok) hideLock();
-    }catch(e){
-      setMsg(lockMsg, friendlyErr(e), false);
-    }finally{
-      busy = false;
-      unlockBtn.disabled = false;
-    }
-  }
-
-  function refreshModal(){
-    const cfg = loadCfg();
-    if(cfg){
-      statusEl.textContent = 'مفعّل على هذا الجهاز ✓';
-      statusEl.className = 'ah-bio-status on';
-      enableBtn.hidden = true;
-      testBtn.hidden = false;
-      disableBtn.hidden = false;
+  function openSettingsModal(){
+    const rec = loadRec();
+    titleEl.textContent = 'إعدادات الدخول بالبصمة';
+    setModalMsg('', false);
+    if(rec){
+      descEl.textContent = 'البصمة مفعّلة على هذا الجهاز' + (rec.label ? ` للحساب (${rec.label})` : '') + '. عند تسجيل الخروج اضغط علامة البصمة بجانب «دخول».';
+      actionsEl.innerHTML = `
+        <button type="button" class="ah-bio-danger" id="ah-bio-disable">إلغاء البصمة من هذا الجهاز</button>
+        <button type="button" class="ah-bio-secondary" id="ah-bio-close-btn">إغلاق</button>
+      `;
+      document.getElementById('ah-bio-disable').addEventListener('click', async ()=>{
+        await clearBioData();
+        setModalMsg('تم إلغاء البصمة من هذا الجهاز.', true);
+        setTimeout(closeModal, 900);
+      });
     }else{
-      statusEl.textContent = 'غير مفعّل';
-      statusEl.className = 'ah-bio-status off';
-      enableBtn.hidden = false;
-      testBtn.hidden = true;
-      disableBtn.hidden = true;
+      descEl.textContent = 'البصمة غير مفعّلة بعد على هذا الجهاز. إذا أردت تفعيلها الآن، سجّل خروجك وادخل مرة أخرى باسم المستخدم وكلمة المرور لتظهر لك نافذة التفعيل.';
+      actionsEl.innerHTML = `
+        <button type="button" class="ah-bio-primary" id="ah-bio-reset-optout">إظهار خيار التفعيل عند الدخول القادم</button>
+        <button type="button" class="ah-bio-secondary" id="ah-bio-close-btn">إغلاق</button>
+      `;
+      document.getElementById('ah-bio-reset-optout').addEventListener('click', ()=>{
+        try{ localStorage.removeItem(OPT_OUT_KEY); }catch(e){}
+        setModalMsg('حسناً، سيظهر لك سؤال تفعيل البصمة عند تسجيل الدخول القادم.', true);
+        setTimeout(closeModal, 1100);
+      });
     }
-  }
-
-  function openModal(){
-    setMsg(modalMsg, '');
-    refreshModal();
+    document.getElementById('ah-bio-close-btn').addEventListener('click', closeModal);
     modalEl.hidden = false;
   }
-  function closeModal(){
-    modalEl.hidden = true;
+
+  function injectHeaderBioBtn(){
+    const hdr = document.querySelector('#app header');
+    if(!hdr || document.getElementById('ah-bio-hdr-btn')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'ah-bio-hdr-btn';
+    b.title = 'إعدادات البصمة';
+    b.setAttribute('aria-label', 'إعدادات البصمة');
+    b.textContent = '🔒';
+    b.addEventListener('click', openSettingsModal);
+    const h1 = hdr.querySelector('h1');
+    if(h1 && h1.nextSibling) hdr.insertBefore(b, h1.nextSibling);
+    else hdr.appendChild(b);
   }
 
-  function injectHeaderButton(){
-    const header = document.querySelector('#app header');
-    if(!header || document.getElementById('ah-bio-btn')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ah-bio-btn';
-    btn.title = 'إعدادات القفل بالبصمة';
-    btn.setAttribute('aria-label', 'إعدادات القفل بالبصمة');
-    btn.textContent = '🔒';
-    btn.addEventListener('click', openModal);
-    const ref = document.getElementById('pwb') || document.getElementById('thb');
-    if(ref && ref.parentNode === header){
-      header.insertBefore(btn, ref);
-    }else{
-      header.appendChild(btn);
-    }
-  }
+  onAuthStateChanged(auth, async user=>{
+    injectLoginBioButton();
+    bindLoginFormCapture();
+    injectHeaderBioBtn();
+    updateLoginBioButton();
 
-  function syncAppState(){
-    const visible = isAppVisible();
-    if(visible && !isGuestMode()){
-      injectHeaderButton();
-      const b = document.getElementById('ah-bio-btn');
-      if(b) b.hidden = false;
-      if(lastAppHidden){
-        if(loadCfg() && !unlocked){
-          showLock();
-        }else if(!loadCfg() && (justSubmittedLogin || !promptedThisSession)){
-          justSubmittedLogin = false;
-          setTimeout(maybeShowEnablePrompt, 600);
-        }
+    if(user && !user.isAnonymous && pendingCreds && pendingCreds.email === String(user.email || '').toLowerCase()){
+      const credsToSave = pendingCreds;
+      pendingCreds = null;
+      const existing = loadRec();
+      if(existing && supportsWebAuthn()){
+        // Update encrypted creds silently if user logged in manually with updated password
+        try{
+          const enc = await encryptCreds({ email: credsToSave.email, pass: credsToSave.pass, u: credsToSave.u });
+          existing.iv = enc.iv;
+          existing.ct = enc.ct;
+          existing.label = credsToSave.u || existing.label;
+          existing.at = Date.now();
+          localStorage.setItem(STORE_KEY, JSON.stringify(existing));
+        }catch(e){}
+      }else if(!existing && supportsWebAuthn() && !promptedThisSession && !localStorage.getItem(OPT_OUT_KEY)){
+        promptedThisSession = true;
+        setTimeout(()=>openEnablePrompt(credsToSave), 450);
       }
-    }else{
-      const b = document.getElementById('ah-bio-btn');
-      if(b) b.hidden = true;
-      lockEl.hidden = true;
-      modalEl.hidden = true;
-      promptEl.hidden = true;
-      if(!visible) unlocked = false;
-    }
-    lastAppHidden = !visible;
-  }
-
-  const lf = document.getElementById('lf');
-  if(lf){
-    lf.addEventListener('submit', ()=>{ justSubmittedLogin = true; }, { passive: true });
-  }
-
-  unlockBtn.addEventListener('click', attemptUnlock);
-  fallbackBtn.addEventListener('click', async ()=>{
-    try{
-      const { getAuth, signOut } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
-      await signOut(getAuth());
-      location.reload();
-    }catch(e){
-      const outBtn = document.querySelector('[data-a="out"]');
-      if(outBtn){ lockEl.hidden = true; outBtn.click(); return; }
-      location.reload();
     }
   });
 
-  promptOk.addEventListener('click', async ()=>{
-    if(busy) return;
-    busy = true;
-    promptOk.disabled = true;
-    setMsg(promptMsg, 'ضع بصمتك الآن لتفعيل القفل…', true);
-    try{
-      await registerBio();
-      setMsg(promptMsg, 'تم تفعيل البصمة بنجاح ✓', true);
-      promptOk.hidden = true;
-      promptLater.hidden = true;
-      promptNever.hidden = true;
-      setTimeout(()=>{ promptEl.hidden = true; }, 1400);
-    }catch(e){
-      setMsg(promptMsg, e && e.name ? friendlyErr(e) : (e && e.message || 'تعذّر تفعيل البصمة.'), false);
-    }finally{
-      busy = false;
-      promptOk.disabled = false;
-    }
-  });
-  promptLater.addEventListener('click', ()=>{ promptEl.hidden = true; });
-  promptNever.addEventListener('click', ()=>{
-    try{ localStorage.setItem(OPTOUT_KEY, '1'); }catch(e){}
-    promptEl.hidden = true;
-  });
+  injectLoginBioButton();
+  bindLoginFormCapture();
+  injectHeaderBioBtn();
 
-  enableBtn.addEventListener('click', async ()=>{
-    if(busy) return;
-    busy = true;
-    enableBtn.disabled = true;
-    setMsg(modalMsg, 'جارٍ تسجيل بصمتك…', true);
-    try{
-      await registerBio();
-      refreshModal();
-      setMsg(modalMsg, 'تم تفعيل القفل بالبصمة بنجاح!', true);
-    }catch(e){
-      setMsg(modalMsg, e && e.name ? friendlyErr(e) : (e && e.message || 'تعذّر تفعيل البصمة.'), false);
-    }finally{
-      busy = false;
-      enableBtn.disabled = false;
-    }
+  const mo = new MutationObserver(()=>{
+    injectLoginBioButton();
+    bindLoginFormCapture();
+    injectHeaderBioBtn();
   });
-
-  testBtn.addEventListener('click', async ()=>{
-    if(busy) return;
-    busy = true;
-    testBtn.disabled = true;
-    setMsg(modalMsg, 'جارٍ التحقق…', true);
-    try{
-      const ok = await verifyBio();
-      setMsg(modalMsg, ok ? 'البصمة تعمل بشكل ممتاز ✓' : 'لم تتم المطابقة.', ok);
-    }catch(e){
-      setMsg(modalMsg, friendlyErr(e), false);
-    }finally{
-      busy = false;
-      testBtn.disabled = false;
-    }
-  });
-
-  disableBtn.addEventListener('click', async ()=>{
-    if(busy) return;
-    busy = true;
-    disableBtn.disabled = true;
-    setMsg(modalMsg, 'أكّد بصمتك لإيقاف القفل…', true);
-    try{
-      const ok = await verifyBio();
-      if(ok){
-        clearCfg();
-        refreshModal();
-        setMsg(modalMsg, 'تم إيقاف القفل بالبصمة على هذا الجهاز.', true);
-      }
-    }catch(e){
-      setMsg(modalMsg, friendlyErr(e), false);
-    }finally{
-      busy = false;
-      disableBtn.disabled = false;
-    }
-  });
-
-  closeBtn.addEventListener('click', closeModal);
-  modalEl.addEventListener('click', e=>{ if(e.target === modalEl) closeModal(); });
-
-  document.addEventListener('visibilitychange', ()=>{
-    if(document.visibilityState === 'hidden'){
-      hiddenAt = Date.now();
-    }else if(document.visibilityState === 'visible'){
-      if(hiddenAt && Date.now() - hiddenAt > RELOCK_MS && loadCfg() && isAppVisible() && !isGuestMode()){
-        unlocked = false;
-        showLock();
-      }
-      hiddenAt = 0;
-    }
-  });
-
   const appEl = document.getElementById('app');
-  if(appEl){
-    const mo = new MutationObserver(syncAppState);
-    mo.observe(appEl, { attributes: true, attributeFilter: ['hidden'] });
-    const pwb = document.getElementById('pwb');
-    if(pwb) mo.observe(pwb, { attributes: true, attributeFilter: ['hidden'] });
-  }
-  syncAppState();
+  if(appEl) mo.observe(appEl, { attributes: true, attributeFilter: ['hidden'] });
+  const lgEl = document.getElementById('lg');
+  if(lgEl) mo.observe(lgEl, { childList: true, subtree: true });
 })();
 </script>
-<!-- ===== نهاية وحدة القفل بالبصمة ===== -->
 
-<!-- ===== وحدة الفيديو التعريفي لكل تبويبة - إضافة معزولة دون أي تعديل على الكود الأصلي ===== -->
+<!-- ===== وحدة الفيديو التعريفي لكل تبويبة (الرفع المباشر أولاً + دعم الفيديو الطولي) - إضافة معزولة ===== -->
 <style id="ah-vid-css">
 .ah-vid-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#f4efe3 0%,#e9f2ec 100%);border:1px solid #d5ccb3;box-shadow:0 3px 10px rgba(35,56,44,.06);direction:rtl}
 .ah-vid-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 200px}
@@ -1754,17 +1788,17 @@ body.mdn .ah-bio-secondary{background:#223029;border-color:#354c40;color:#eef4f0
 .ah-vid-edit{background:#fff;color:#23382c;border:1px solid #b8892b}
 .ah-vid-edit:hover{background:#fbf6e9}
 .ah-vid-login-btn{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed #b8892b;background:#fbf7ee;color:#23382c;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
-#ah-vid-modal{position:fixed;inset:0;z-index:99992;background:rgba(15,24,19,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl;font-family:inherit}
+#ah-vid-modal{position:fixed;inset:0;z-index:99992;background:rgba(15,24,19,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl;font-family:inherit}
 #ah-vid-modal[hidden]{display:none!important}
-.ah-vid-card{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:#fff;border:1px solid #d5ccb3;border-radius:18px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.28);color:#23382c}
-.ah-vid-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-.ah-vid-head h3{margin:0;font-size:19px;color:#23382c;line-height:1.4}
-.ah-vid-head p{margin:3px 0 0;font-size:13px;color:#5a6c61}
+.ah-vid-card{width:100%;max-width:640px;max-height:94vh;overflow-y:auto;background:#fff;border:1px solid #d5ccb3;border-radius:18px;padding:16px;box-shadow:0 18px 48px rgba(0,0,0,.3);color:#23382c}
+.ah-vid-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ah-vid-head h3{margin:0;font-size:18.5px;color:#23382c;line-height:1.4}
+.ah-vid-head p{margin:2px 0 0;font-size:12.5px;color:#5a6c61}
 .ah-vid-x{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #d5ccb3;background:#fbf7ee;color:#23382c;font-size:20px;line-height:1;cursor:pointer}
-.ah-vid-stage{width:100%;background:#111;border-radius:12px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative}
-.ah-vid-stage video{width:100%;max-height:58vh;display:block;background:#000}
-.ah-vid-stage iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
-.ah-vid-empty{padding:34px 18px;text-align:center;color:#e8efe9;font-size:15px;line-height:1.8}
+.ah-vid-stage{width:100%;background:#000;border-radius:14px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.ah-vid-stage video{width:100%;max-height:72vh;display:block;background:#000;object-fit:contain;margin:0 auto}
+.ah-vid-stage iframe{width:100%;height:min(70vh,520px);border:0;display:block;background:#000}
+.ah-vid-empty{padding:34px 18px;text-align:center;color:#e8efe9;font-size:14.5px;line-height:1.8}
 .ah-vid-admin{margin-top:14px;padding-top:14px;border-top:1px dashed #d5ccb3}
 .ah-vid-admin h4{margin:0 0 10px;font-size:15px;color:#23382c}
 .ah-vid-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -1777,6 +1811,7 @@ body.mdn .ah-bio-secondary{background:#223029;border-color:#354c40;color:#eef4f0
 .ah-vid-save{flex:1 1 150px;padding:10px 14px;border:0;border-radius:10px;background:#1d6848;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .ah-vid-save:disabled{opacity:.6;cursor:not-allowed}
 .ah-vid-del{padding:10px 14px;border:1px solid #e3b2b2;border-radius:10px;background:#fff5f5;color:#a22;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ah-vid-copy-rules{margin-top:8px;padding:8px 12px;border-radius:9px;border:1px solid #b8892b;background:#fbf6e9;color:#23382c;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .ah-vid-msg{margin-top:10px;font-size:13.5px;line-height:1.65;color:#4a5d52;min-height:18px}
 .ah-vid-msg.ok{color:#1d6848;font-weight:700}
 .ah-vid-msg.err{color:#a22;font-weight:700}
@@ -1808,28 +1843,29 @@ body.mdn .ah-vid-login-btn{background:#1d2b24;color:#eef4f0;border-color:#b8892b
     <div class="ah-vid-admin" id="ah-vid-admin" hidden>
       <h4>إدارة الفيديو (المدير فقط)</h4>
       <div class="ah-vid-tabs">
-        <button type="button" class="ah-vid-tab on" data-mode="link">🔗 رابط فيديو (الأسرع)</button>
-        <button type="button" class="ah-vid-tab" data-mode="upload">📤 رفع ملف MP4</button>
+        <button type="button" class="ah-vid-tab on" data-mode="upload">📤 رفع ملف MP4 مباشر</button>
+        <button type="button" class="ah-vid-tab" data-mode="link">🔗 رابط فيديو</button>
       </div>
-      <div class="ah-vid-pane" id="ah-vid-pane-link">
-        <label for="ah-vid-url">رابط الفيديو (YouTube أو Google Drive أو رابط MP4 مباشر)</label>
-        <input type="url" id="ah-vid-url" placeholder="https://youtu.be/... أو https://drive.google.com/file/d/.../view" dir="ltr">
-        <p class="ah-vid-hint">هذه الطريقة تعمل فوراً لجميع الزوار دون تعديل قواعد Firebase.</p>
-        <div class="ah-vid-row">
-          <button type="button" class="ah-vid-save" id="ah-vid-save-link">حفظ الرابط لهذا القسم</button>
-          <button type="button" class="ah-vid-del" id="ah-vid-del-btn" hidden>🗑 حذف الفيديو</button>
-        </div>
-      </div>
-      <div class="ah-vid-pane" id="ah-vid-pane-upload" hidden>
+      <div class="ah-vid-pane" id="ah-vid-pane-upload">
         <label for="ah-vid-file">اختر ملف فيديو من الجهاز (MP4 / WebM — بحد أقصى 9 ميجابايت)</label>
         <input type="file" id="ah-vid-file" accept="video/mp4,video/webm,video/quicktime,video/*">
-        <p class="ah-vid-hint">ملاحظة: إذا رفضت قواعد Firebase الرفع المباشر، استخدم خيار «رابط فيديو» (يوتيوب غير مدرج أو Google Drive) ليعمل فوراً.</p>
+        <p class="ah-vid-hint">يُرفع الفيديو مباشرة داخل قاعدة بيانات الموقع ويُعرض بالحجم الكامل (مناسب للفيديو الطولي والعمودي).</p>
         <div class="ah-vid-row">
           <button type="button" class="ah-vid-save" id="ah-vid-upload-btn">رفع الفيديو وحفظه</button>
+          <button type="button" class="ah-vid-del" id="ah-vid-del-btn" hidden>🗑 حذف الفيديو</button>
         </div>
         <div class="ah-vid-prog" id="ah-vid-prog" hidden><div id="ah-vid-prog-bar"></div></div>
       </div>
+      <div class="ah-vid-pane" id="ah-vid-pane-link" hidden>
+        <label for="ah-vid-url">رابط الفيديو (YouTube أو Google Drive أو رابط MP4 مباشر)</label>
+        <input type="url" id="ah-vid-url" placeholder="https://youtu.be/... أو https://example.com/video.mp4" dir="ltr">
+        <p class="ah-vid-hint">استخدم هذا الخيار إذا كان حجم الفيديو أكبر من 9 ميجابايت.</p>
+        <div class="ah-vid-row">
+          <button type="button" class="ah-vid-save" id="ah-vid-save-link">حفظ الرابط لهذا القسم</button>
+        </div>
+      </div>
       <div class="ah-vid-msg" id="ah-vid-msg"></div>
+      <button type="button" class="ah-vid-copy-rules" id="ah-vid-copy-rules" hidden>📋 نسخ قواعد Firebase للرفع المباشر</button>
     </div>
   </div>
 </div>
@@ -1850,15 +1886,16 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
   const MGR_EMAIL = 'brns.111@gmail.com';
   const CHUNK_SIZE = 524288;
   const MAX_BYTES = 9 * 1024 * 1024;
+  const RULES_SNIPPET = `match /vidmeta/{id} {\n  allow read: if true;\n  allow write: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com';\n}\nmatch /vidchunks/{id} {\n  allow read: if true;\n  allow create, update: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com' && request.resource.data.d.size() < 800000;\n  allow delete: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com';\n}`;
 
   const fa = getApps()[0] || initializeApp(CFG);
   const auth = getAuth(fa);
   const fs = getFirestore(fa);
 
   let isAdmin = false;
-  let linkMap = {};       // settings/app -> tabVideos
-  let metaMap = {};       // vidmeta/{k}
-  let blobCache = {};     // key -> { ver, url }
+  let linkMap = {};
+  let metaMap = {};
+  let blobCache = {};
   let activeKey = null;
   let activeTitle = '';
   let lastRenderSig = '';
@@ -1879,6 +1916,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
   const progWrap = document.getElementById('ah-vid-prog');
   const progBar = document.getElementById('ah-vid-prog-bar');
   const msgEl = document.getElementById('ah-vid-msg');
+  const copyRulesBtn = document.getElementById('ah-vid-copy-rules');
   const paneLink = document.getElementById('ah-vid-pane-link');
   const paneUpload = document.getElementById('ah-vid-pane-upload');
 
@@ -1886,6 +1924,15 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     msgEl.textContent = text || '';
     msgEl.className = 'ah-vid-msg' + (kind ? ' ' + kind : '');
   }
+
+  copyRulesBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(RULES_SNIPPET);
+      setMsg('تم نسخ القواعد! الصقها داخل Firestore Database → Rules ثم اضغط Publish.', 'ok');
+    }catch(e){
+      prompt('انسخ القواعد التالية وضعها داخل Firestore Database → Rules:', RULES_SNIPPET);
+    }
+  });
 
   function getActiveTabInfo(){
     const onBtn = document.querySelector('#nv button[data-a="tab"].on');
@@ -1907,8 +1954,8 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(l && m){
       return ((m.at || 0) > (l.at || 0)) ? { kind: 'upload', data: m } : { kind: 'link', data: l };
     }
-    if(l) return { kind: 'link', data: l };
     if(m) return { kind: 'upload', data: m };
+    if(l) return { kind: 'link', data: l };
     return null;
   }
 
@@ -1916,7 +1963,6 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     let u;
     try{ u = new URL(raw.trim()); }catch(e){ return null; }
     const host = u.hostname.replace(/^www\./, '').toLowerCase();
-    // YouTube
     if(host === 'youtu.be'){
       const id = u.pathname.split('/').filter(Boolean)[0];
       if(id) return { type: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0' };
@@ -1932,15 +1978,10 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       const v = u.searchParams.get('v');
       if(v) return { type: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v) + '?rel=0' };
     }
-    // Google Drive
     if(host === 'drive.google.com'){
       const m = u.pathname.match(/\/file\/d\/([^/]+)/);
       const id = (m && m[1]) || u.searchParams.get('id');
       if(id) return { type: 'iframe', src: 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview' };
-    }
-    // Direct video URL
-    if(/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(u.href)){
-      return { type: 'video', src: u.href };
     }
     return { type: 'video', src: u.href };
   }
@@ -1977,9 +2018,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         lastRenderSig = '';
         injectTabBar();
       }
-    }catch(e){
-      // Rules may not have vidmeta yet — silently fall back to settings/app links
-    }
+    }catch(e){}
   }
 
   async function loadUploadedBlob(key, meta){
@@ -2007,7 +2046,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     urlInput.value = (l && l.url) ? l.url : '';
 
     if(!src){
-      stageEl.innerHTML = `<div class="ah-vid-empty">لم يُضف فيديو تعريفي لهذا القسم بعد.${isAdmin ? '<br>يمكنك إضافة رابط فيديو أو رفع ملف MP4 من الأسفل.' : ''}</div>`;
+      stageEl.innerHTML = `<div class="ah-vid-empty">لم يُضف فيديو تعريفي لهذا القسم بعد.${isAdmin ? '<br>يمكنك رفع ملف MP4 مباشرة من الأسفل.' : ''}</div>`;
       return;
     }
 
@@ -2035,7 +2074,6 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       return;
     }
 
-    // Uploaded chunks
     stageEl.innerHTML = '<div class="ah-vid-empty">جاري تحميل الفيديو...</div>';
     try{
       const url = await loadUploadedBlob(key, src.data);
@@ -2048,7 +2086,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       stageEl.appendChild(v);
     }catch(e){
       if(activeKey !== key || modalEl.hidden) return;
-      stageEl.innerHTML = '<div class="ah-vid-empty">تعذّر تشغيل الفيديو المرفوع. جرّب إعادة تحميل الصفحة أو استخدام رابط YouTube / Google Drive.</div>';
+      stageEl.innerHTML = '<div class="ah-vid-empty">تعذّر تشغيل الفيديو المرفوع. جرّب إعادة تحميل الصفحة.</div>';
     }
   }
 
@@ -2060,6 +2098,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     adminEl.hidden = !isAdmin;
     progWrap.hidden = true;
     progBar.style.width = '0%';
+    copyRulesBtn.hidden = true;
     setMsg('', '');
     fileInput.value = '';
     modalEl.hidden = false;
@@ -2142,13 +2181,10 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         linkMap = (d && d.tabVideos && typeof d.tabVideos === 'object') ? d.tabVideos : {};
         lastRenderSig = '';
         injectTabBar();
-      }, err=>{
-        console.warn('tabVideos snapshot:', err && err.message);
-      });
+      }, ()=>{});
     }catch(e){}
   }
 
-  // Modal UI events
   closeBtn.addEventListener('click', closeModal);
   modalEl.addEventListener('click', e=>{ if(e.target === modalEl) closeModal(); });
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !modalEl.hidden) closeModal(); });
@@ -2160,6 +2196,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       const m = tb.dataset.mode;
       paneLink.hidden = m !== 'link';
       paneUpload.hidden = m !== 'upload';
+      copyRulesBtn.hidden = true;
       setMsg('', '');
     });
   });
@@ -2170,12 +2207,13 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(!raw){ setMsg('أدخل رابط الفيديو أولاً.', 'err'); return; }
     try{ new URL(raw); }catch(e){ setMsg('الرابط غير صحيح — تأكد أنه يبدأ بـ https://', 'err'); return; }
     saveLinkBtn.disabled = true;
+    copyRulesBtn.hidden = true;
     setMsg('جاري حفظ الرابط...', '');
     try{
       const payload = { type: 'link', url: raw, title: activeTitle, at: Date.now() };
       await setDoc(doc(fs, 'settings', 'app'), { tabVideos: { [activeKey]: payload } }, { merge: true });
       linkMap[activeKey] = payload;
-      setMsg('تم حفظ رابط الفيديو بنجاح! يظهر الآن لجميع الزوار.', 'ok');
+      setMsg('تم حفظ رابط الفيديو بنجاح!', 'ok');
       lastRenderSig = '';
       injectTabBar();
       await renderStageFor(activeKey);
@@ -2191,10 +2229,11 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     const file = fileInput.files && fileInput.files[0];
     if(!file){ setMsg('اختر ملف فيديو أولاً.', 'err'); return; }
     if(file.size > MAX_BYTES){
-      setMsg('حجم الفيديو أكبر من 9 ميجابايت. اضغط الفيديو أو ارفعه على YouTube / Google Drive وضع الرابط.', 'err');
+      setMsg('حجم الفيديو أكبر من 9 ميجابايت. اضغطه إلى أقل من 9 ميجابايت أو استخدم خيار «رابط فيديو».', 'err');
       return;
     }
     uploadBtn.disabled = true;
+    copyRulesBtn.hidden = true;
     progWrap.hidden = false;
     progBar.style.width = '5%';
     setMsg('جاري قراءة الفيديو...', '');
@@ -2212,14 +2251,15 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       progBar.style.width = '100%';
       metaMap[activeKey] = meta;
       delete blobCache[activeKey];
-      setMsg('تم رفع الفيديو وحفظه بنجاح!', 'ok');
+      setMsg('تم رفع الفيديو مباشرة بنجاح!', 'ok');
       lastRenderSig = '';
       injectTabBar();
       await renderStageFor(activeKey);
     }catch(e){
       const code = e && e.code || '';
       if(code === 'permission-denied' || String(e && e.message || '').includes('permission')){
-        setMsg('قواعد Firebase الحالية لا تسمح بالرفع المباشر (vidmeta/vidchunks) بعد. استخدم خيار «🔗 رابط فيديو» (YouTube غير مدرج أو Google Drive) ليعمل فوراً للجميع دون تعديل القواعد.', 'err');
+        setMsg('قواعد Firebase الحالية تمنع الرفع المباشر (vidmeta/vidchunks). اضغط الزر بالأسفل لنسخ القواعد ولصقها مرة واحدة داخل Firebase Console ← Firestore Database ← Rules ← Publish.', 'err');
+        copyRulesBtn.hidden = false;
       }else{
         setMsg('تعذّر الرفع: ' + (e && e.message || e), 'err');
       }
@@ -2266,7 +2306,6 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     injectTabBar();
   });
 
-  // Also try reading public settings right away (for login video)
   subscribeSettings();
   injectLoginBtn();
   injectTabBar();
