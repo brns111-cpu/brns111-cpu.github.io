@@ -1772,7 +1772,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https:/
 
 <!-- ===== وحدة الفيديو التعريفي لكل تبويبة (الرفع المباشر أولاً + دعم الفيديو الطولي) - إضافة معزولة ===== -->
 <style id="ah-vid-css">
-.ah-vid-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#f4efe3 0%,#e9f2ec 100%);border:1px solid #d5ccb3;box-shadow:0 3px 10px rgba(35,56,44,.06);direction:rtl}
+.ah-vid-bar{box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#f4efe3 0%,#e9f2ec 100%);border:1px solid #d5ccb3;box-shadow:0 3px 10px rgba(35,56,44,.06);direction:rtl}
 .ah-vid-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 200px}
 .ah-vid-ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#23382c;color:#e6c76e;display:flex;align-items:center;justify-content:center;font-size:19px}
 .ah-vid-txt{min-width:0}
@@ -2155,7 +2155,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         <button type="button" class="ah-vid-play" id="ah-vid-open-play">▶ شاهد الشرح</button>
         ${isAdmin ? '<button type="button" class="ah-vid-edit" id="ah-vid-open-edit">⬆ رفع / تعديل</button>' : ''}
         ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-login-adm" title="إضافة أو تعديل فيديو شاشة تسجيل الدخول">🔑 فيديو الدخول${hasLogin ? ' ✓' : ''}</button>` : ''}
-        ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-prof-adm" title="إضافة أو تعديل فيديو شرح الملف الشخصي">👤 فيديو الملف الشخصي${hasProf ? ' ✓' : ''}</button>` : ''}
+        ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-prof-adm" title="إضافة أو تعديل فيديو شرح الملف الشخصي">👤 فيديو الملف الشخصي${hasProf ? ' ✓' : ''}</button>` : (hasProf ? '<button type="button" class="ah-vid-login-adm" id="ah-vid-open-prof-usr" title="مشاهدة شرح تعبئة الملف الشخصي">👤 شرح الملف الشخصي</button>' : '')}
       </div>
     `;
 
@@ -2173,6 +2173,8 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(lgAdm) lgAdm.addEventListener('click', ()=>openModal('login', 'طريقة الدخول للموقع', true));
     const prAdm = bar.querySelector('#ah-vid-open-prof-adm');
     if(prAdm) prAdm.addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', true));
+    const prUsr = bar.querySelector('#ah-vid-open-prof-usr');
+    if(prUsr) prUsr.addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', false));
     lastRenderSig = sig;
   }
 
@@ -2180,19 +2182,26 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     const hasProf = hasVideoFor('profile');
     if(!hasProf && !isAdmin) return;
 
-    // A) Inside «من فضلك أكمل ملفك الشخصي» banner (next to button[data-a="pcb"])
-    const pcb = document.querySelector('button[data-a="pcb"]');
-    if(pcb && pcb.parentNode && !pcb.parentNode.querySelector('#ah-vid-pcb-btn')){
+    // Remove any accidental button inside <header> from older cached logic
+    const hdrBtn = document.querySelector('header #ah-vid-pcb-btn');
+    if(hdrBtn) hdrBtn.remove();
+
+    // A) Inside «من فضلك أكمل ملفك الشخصي» card ONLY when it is NOT inside <header>
+    document.querySelectorAll('button[data-a="pcb"]').forEach(pcb=>{
+      if(pcb.closest('header')) return;
+      const host = pcb.closest('.row') || pcb.parentNode;
+      if(!host || host.querySelector('.ah-vid-pcb-btn-x')) return;
+      host.style.flexWrap = 'wrap';
+      host.style.gap = '8px';
       const b = document.createElement('button');
       b.type = 'button';
-      b.id = 'ah-vid-pcb-btn';
-      b.className = 'ah-vid-prof-btn';
+      b.className = 'ah-vid-prof-btn ah-vid-pcb-btn-x';
       b.textContent = '🎬 شاهد شرح تعبئة الملف';
       b.addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', false));
       pcb.insertAdjacentElement('afterend', b);
-    }
+    });
 
-    // B) Inside Profile edit form (above the image input labeled «صورة الملف الشخصي»)
+    // B) Inside Profile edit form (above «صورة الملف الشخصي» inside the modal form, cleanly responsive)
     const imgInput = document.querySelector('form input[type="file"][name="img"]');
     if(imgInput){
       const lbl = imgInput.closest('label');
@@ -2201,7 +2210,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         const box = document.createElement('div');
         box.id = 'ah-vid-prof-top';
         box.className = 'ah-vid-prof-top';
-        box.innerHTML = '<span>🎬 محتار ماذا تعبئ؟ شاهد الشرح السريع</span><button type="button" class="ah-vid-play" id="ah-vid-prof-play">▶ شاهد الشرح</button>';
+        box.innerHTML = '<span>🎬 شرح سريع لتعبئة الملف الشخصي</span><button type="button" class="ah-vid-play" id="ah-vid-prof-play">▶ شاهد الشرح</button>';
         box.querySelector('#ah-vid-prof-play').addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', false));
         form.insertBefore(box, form.firstChild);
       }
@@ -2381,6 +2390,220 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
   if(mnEl) mo.observe(mnEl, { childList: true, subtree: true });
   mo.observe(document.body, { childList: true, subtree: true });
   if(nvEl) mo.observe(nvEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<!-- ===== وحدة خيارات الاستفتاءات المخصصة - إضافة معزولة دون تعديل الكود الأصلي ===== -->
+<style id="ah-poll-css">
+#ah-poll-custom-wrap{margin:10px 0 6px;padding:12px;border-radius:12px;background:#f7faf8;border:1px dashed #b8892b;direction:rtl}
+#ah-poll-custom-wrap[hidden]{display:none!important}
+.ah-poll-opt-row{display:flex;gap:6px;align-items:center;margin-bottom:7px}
+.ah-poll-opt-row input{flex:1 1 auto;margin:0!important;padding:8px 10px;border-radius:9px;border:1px solid #c9d5cd;font-family:inherit;font-size:14px}
+.ah-poll-opt-del{flex:0 0 34px;height:36px;border-radius:9px;border:1px solid #e3b2b2;background:#fff5f5;color:#a22;font-weight:700;cursor:pointer}
+.ah-poll-add-opt{width:100%;padding:8px 10px;border-radius:9px;border:1px solid #1d6848;background:#fff;color:#1d6848;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;margin-top:4px}
+.ah-poll-custom-box{margin-top:8px;display:flex;flex-direction:column;gap:8px;direction:rtl}
+.ah-poll-cbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cfdcd3;background:#fff;color:#23382c;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;position:relative;overflow:hidden;text-align:right}
+.ah-poll-cbtn:hover:not(:disabled){border-color:#1d6848;background:#f3faf6}
+.ah-poll-cbtn.mine{border-color:#1d6848;box-shadow:0 0 0 2px rgba(29,104,72,.18)}
+.ah-poll-cbtn:disabled{cursor:default}
+.ah-poll-cbar{position:absolute;inset:0;width:0%;background:rgba(29,104,72,.14);pointer-events:none;transition:width .25s}
+.ah-poll-cbtn>span{position:relative;z-index:1}
+.ah-poll-err{margin:6px 0 0;color:#a22;font-size:13px;font-weight:700}
+body.mdn #ah-poll-custom-wrap{background:#18241e;border-color:#b8892b}
+body.mdn .ah-poll-opt-row input{background:#141d18;border-color:#354c40;color:#eef4f0}
+body.mdn .ah-poll-cbtn{background:#1d2b24;border-color:#354c40;color:#eef4f0}
+</style>
+<script type="module">
+import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+(function(){
+  const CFG = {
+    apiKey: "AIzaSyCjQxKhLzb3f81ZUCsCsm9DfPcupo22CVU",
+    authDomain: "abu-harbid-e5802.firebaseapp.com",
+    projectId: "abu-harbid-e5802",
+    storageBucket: "abu-harbid-e5802.firebasestorage.app",
+    messagingSenderId: "991072738560",
+    appId: "1:991072738560:web:6cc3d71afb895a37d8a7e5"
+  };
+  const CUSTOM_VAL = '__AH_CUSTOM__';
+  const fa = getApps()[0] || initializeApp(CFG);
+  const auth = getAuth(fa);
+  const fs = getFirestore(fa);
+
+  let curUid = null;
+  let pollsMap = {};
+  let votesList = [];
+  let unsubs = [];
+
+  function todayStr(){
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  function enhancePollModal(){
+    const sel = document.querySelector('select[name="pair"]');
+    if(!sel || sel.dataset.ahCustomReady) return;
+    sel.dataset.ahCustomReady = '1';
+
+    const opt = document.createElement('option');
+    opt.value = CUSTOM_VAL;
+    opt.textContent = '✏️ خيارات مخصصة (أكتبها بنفسي)';
+    sel.appendChild(opt);
+
+    const form = sel.closest('form');
+    if(!form) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'ah-poll-custom-wrap';
+    wrap.hidden = true;
+    wrap.innerHTML = `
+      <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:8px">اكتب خيارات الإجابة (2 على الأقل، حتى 8 خيارات):</label>
+      <div id="ah-poll-opts-list"></div>
+      <button type="button" class="ah-poll-add-opt" id="ah-poll-add-opt">+ إضافة خيار آخر</button>
+      <div class="ah-poll-err" id="ah-poll-err"></div>
+    `;
+    const lbl = sel.closest('label') || sel;
+    lbl.insertAdjacentElement('afterend', wrap);
+
+    const listEl = wrap.querySelector('#ah-poll-opts-list');
+    const errEl = wrap.querySelector('#ah-poll-err');
+
+    function addRow(val, placeholder){
+      if(listEl.children.length >= 8) return;
+      const idx = listEl.children.length + 1;
+      const row = document.createElement('div');
+      row.className = 'ah-poll-opt-row';
+      row.innerHTML = `<input type="text" class="ah-poll-opt-in" placeholder="${placeholder || 'الخيار ' + idx}" value="${(val||'').replace(/"/g,'&quot;')}"><button type="button" class="ah-poll-opt-del" title="حذف">×</button>`;
+      row.querySelector('.ah-poll-opt-del').addEventListener('click', ()=>{
+        if(listEl.children.length > 2) row.remove();
+      });
+      listEl.appendChild(row);
+    }
+
+    addRow('', 'الخيار الأول (مثال: موافق)');
+    addRow('', 'الخيار الثاني (مثال: أرفض)');
+    addRow('', 'الخيار الثالث (اختياري)');
+
+    wrap.querySelector('#ah-poll-add-opt').addEventListener('click', ()=>addRow('', 'خيار إضافي'));
+
+    sel.addEventListener('change', ()=>{
+      wrap.hidden = sel.value !== CUSTOM_VAL;
+      errEl.textContent = '';
+    });
+
+    form.addEventListener('submit', async e=>{
+      if(sel.value !== CUSTOM_VAL) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      errEl.textContent = '';
+      const qEl = form.querySelector('textarea[name="q"], input[name="q"]');
+      const qText = (qEl && qEl.value || '').trim();
+      const opts = Array.from(listEl.querySelectorAll('.ah-poll-opt-in'))
+        .map(x=>x.value.trim())
+        .filter(Boolean);
+      if(!qText){ errEl.textContent = 'اكتب نص السؤال أولاً.'; return; }
+      if(opts.length < 2){ errEl.textContent = 'اكتب خيارين على الأقل.'; return; }
+      const subBtn = form.querySelector('button[type="submit"], button.btn');
+      if(subBtn) subBtn.disabled = true;
+      try{
+        await addDoc(collection(fs, 'polls'), { q: qText, pair: opts, custom: true, date: todayStr(), ts: Date.now() });
+        const dlg = form.closest('dialog') || form.closest('#dlg') || form.closest('.dlg');
+        if(dlg && typeof dlg.close === 'function') dlg.close();
+        else {
+          const cancelBtn = form.querySelector('button[type="button"]');
+          if(cancelBtn) cancelBtn.click();
+        }
+      }catch(err){
+        errEl.textContent = 'تعذّر حفظ الاستفتاء: ' + (err && err.message || err);
+        if(subBtn) subBtn.disabled = false;
+      }
+    }, true);
+  }
+
+  function enhanceCustomPollCards(){
+    Object.keys(pollsMap).forEach(pid=>{
+      const q = pollsMap[pid];
+      if(!q || !Array.isArray(q.pair) || q.pair.length <= 2) return;
+      const art = document.getElementById('p-' + pid);
+      if(!art) return;
+
+      const v = votesList.filter(x=>x.poll === pid);
+      const my = curUid ? v.find(x=>x.uid === curUid) : null;
+      const counts = q.pair.map((_, i)=>v.filter(x=>x.c === i).length);
+      const total = v.length;
+
+      const sig = pid + '|' + total + '|' + (my ? my.c : 'n') + '|' + counts.join(',');
+      let box = art.querySelector('.ah-poll-custom-box');
+      if(box && box.dataset.sig === sig) return;
+
+      art.querySelectorAll('button[data-a="v"], .pv, .pr').forEach(el=>{
+        if(!el.closest('.ah-poll-custom-box')) el.style.display = 'none';
+      });
+      art.querySelectorAll('.row').forEach(r=>{
+        if(r.querySelector('button[data-a="v"]') && !r.closest('.ah-poll-custom-box')) r.style.display = 'none';
+      });
+
+      if(!box){
+        box = document.createElement('div');
+        box.className = 'ah-poll-custom-box';
+        const h = art.querySelector('h3') || art.querySelector('h4') || art.firstElementChild;
+        if(h) h.insertAdjacentElement('afterend', box);
+        else art.appendChild(box);
+      }
+      box.dataset.sig = sig;
+      box.innerHTML = '';
+
+      q.pair.forEach((label, idx)=>{
+        const c = counts[idx];
+        const pct = total ? Math.round((c / total) * 100) : 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ah-poll-cbtn' + (my && my.c === idx ? ' mine' : '');
+        btn.disabled = !!my || !curUid;
+        btn.innerHTML = `<div class="ah-poll-cbar" style="width:${my ? pct : 0}%"></div><span>${label.replace(/[<>&"]/g,'')}${my && my.c === idx ? ' ✓' : ''}</span><span>${c}${my ? ` (${pct}%)` : ''}</span>`;
+        btn.addEventListener('click', async ()=>{
+          if(!curUid || my) return;
+          btn.disabled = true;
+          try{
+            await setDoc(doc(fs, 'votes', pid + '_' + curUid), { poll: pid, uid: curUid, c: idx });
+          }catch(err){
+            btn.disabled = false;
+            alert('تعذّر تسجيل صوتك: ' + (err && err.message || err));
+          }
+        });
+        box.appendChild(btn);
+      });
+    });
+  }
+
+  onAuthStateChanged(auth, user=>{
+    unsubs.forEach(f=>{ try{ f(); }catch(e){} });
+    unsubs = [];
+    curUid = user ? user.uid : null;
+    if(!user) return;
+    try{
+      unsubs.push(onSnapshot(collection(fs, 'polls'), snap=>{
+        const m = {};
+        snap.docs.forEach(d=>{ m[d.id] = d.data(); });
+        pollsMap = m;
+        enhanceCustomPollCards();
+      }, ()=>{}));
+      unsubs.push(onSnapshot(collection(fs, 'votes'), snap=>{
+        votesList = snap.docs.map(d=>({ id: d.id, ...d.data() }));
+        enhanceCustomPollCards();
+      }, ()=>{}));
+    }catch(e){}
+  });
+
+  const mo = new MutationObserver(()=>{
+    enhancePollModal();
+    enhanceCustomPollCards();
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  enhancePollModal();
+  enhanceCustomPollCards();
 })();
 </script>
 </body></html>
