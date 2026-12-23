@@ -1787,6 +1787,8 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https:/
 .ah-vid-play:hover{filter:brightness(1.06)}
 .ah-vid-edit{background:#fff;color:#23382c;border:1px solid #b8892b}
 .ah-vid-edit:hover{background:#fbf6e9}
+.ah-vid-login-adm{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;background:#f4efe3;color:#23382c;border:1px solid #c9b990}
+.ah-vid-login-adm:hover{background:#ebe2cd}
 .ah-vid-login-btn{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed #b8892b;background:#fbf7ee;color:#23382c;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 #ah-vid-modal{position:fixed;inset:0;z-index:99992;background:rgba(15,24,19,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl;font-family:inherit}
 #ah-vid-modal[hidden]{display:none!important}
@@ -2122,8 +2124,10 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(!info) return;
 
     ensureMetaChecked(info.key);
+    if(isAdmin) ensureMetaChecked('login');
     const has = hasVideoFor(info.key);
-    const sig = info.key + '|' + (has ? '1' : '0') + '|' + (isAdmin ? 'A' : 'U');
+    const hasLogin = hasVideoFor('login');
+    const sig = info.key + '|' + (has ? '1' : '0') + '|' + (hasLogin ? 'L1' : 'L0') + '|' + (isAdmin ? 'A' : 'U');
     const existing = document.getElementById('ah-vid-bar');
     if(existing && existing.dataset.sig === sig && mn.contains(existing)) return;
     if(existing) existing.remove();
@@ -2143,6 +2147,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       <div class="ah-vid-actions">
         <button type="button" class="ah-vid-play" id="ah-vid-open-play">▶ شاهد الشرح</button>
         ${isAdmin ? '<button type="button" class="ah-vid-edit" id="ah-vid-open-edit">⬆ رفع / تعديل</button>' : ''}
+        ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-login-adm" title="إضافة أو تعديل فيديو شاشة تسجيل الدخول">🔑 فيديو الدخول${hasLogin ? ' ✓' : ''}</button>` : ''}
       </div>
     `;
 
@@ -2156,6 +2161,8 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     bar.querySelector('#ah-vid-open-play').addEventListener('click', ()=>openModal(info.key, info.title, false));
     const ed = bar.querySelector('#ah-vid-open-edit');
     if(ed) ed.addEventListener('click', ()=>openModal(info.key, info.title, true));
+    const lgAdm = bar.querySelector('#ah-vid-open-login-adm');
+    if(lgAdm) lgAdm.addEventListener('click', ()=>openModal('login', 'طريقة الدخول للموقع', true));
     lastRenderSig = sig;
   }
 
