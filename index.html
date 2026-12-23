@@ -1789,6 +1789,10 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https:/
 .ah-vid-edit:hover{background:#fbf6e9}
 .ah-vid-login-adm{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;background:#f4efe3;color:#23382c;border:1px solid #c9b990}
 .ah-vid-login-adm:hover{background:#ebe2cd}
+.ah-vid-prof-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:10px;border:1px solid #b8892b;background:#fbf6e9;color:#23382c;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ah-vid-prof-btn:hover{background:#f3ead2}
+.ah-vid-prof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#f4efe3 0%,#e9f2ec 100%);border:1px solid #d5ccb3;direction:rtl}
+.ah-vid-prof-top span{font-size:13.5px;font-weight:700;color:#23382c}
 .ah-vid-login-btn{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed #b8892b;background:#fbf7ee;color:#23382c;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 #ah-vid-modal{position:fixed;inset:0;z-index:99992;background:rgba(15,24,19,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl;font-family:inherit}
 #ah-vid-modal[hidden]{display:none!important}
@@ -1886,7 +1890,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     appId: "1:991072738560:web:6cc3d71afb895a37d8a7e5"
   };
   const MGR_EMAIL = 'brns.111@gmail.com';
-  const CHUNK_SIZE = 524288;
+  const CHUNK_SIZE = 358400;
   const MAX_BYTES = 9 * 1024 * 1024;
   const RULES_SNIPPET = `match /vidmeta/{id} {\n  allow read: if true;\n  allow write: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com';\n}\nmatch /vidchunks/{id} {\n  allow read: if true;\n  allow create, update: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com' && request.resource.data.d.size() < 800000;\n  allow delete: if request.auth != null && request.auth.token.email == 'brns.111@gmail.com';\n}`;
 
@@ -2019,6 +2023,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         metaMap[key] = snap.data();
         lastRenderSig = '';
         injectTabBar();
+        injectProfileVideoBtns();
       }
     }catch(e){}
   }
@@ -2095,7 +2100,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
   function openModal(key, title, openEdit){
     activeKey = key;
     activeTitle = title;
-    titleEl.textContent = key === 'login' ? '🎬 فيديو: كيف أدخل الموقع؟' : '🎬 فيديو تعريفي: ' + title;
+    titleEl.textContent = key === 'login' ? '🎬 فيديو: كيف أدخل الموقع؟' : (key === 'profile' ? '🎬 فيديو: شرح تعبئة الملف الشخصي' : '🎬 فيديو تعريفي: ' + title);
     subEl.textContent = 'شرح سريع لآلية العمل — لمساعدة جميع أفراد العائلة وكبار السن';
     adminEl.hidden = !isAdmin;
     progWrap.hidden = true;
@@ -2124,10 +2129,12 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(!info) return;
 
     ensureMetaChecked(info.key);
+    ensureMetaChecked('profile');
     if(isAdmin) ensureMetaChecked('login');
     const has = hasVideoFor(info.key);
     const hasLogin = hasVideoFor('login');
-    const sig = info.key + '|' + (has ? '1' : '0') + '|' + (hasLogin ? 'L1' : 'L0') + '|' + (isAdmin ? 'A' : 'U');
+    const hasProf = hasVideoFor('profile');
+    const sig = info.key + '|' + (has ? '1' : '0') + '|' + (hasLogin ? 'L1' : 'L0') + '|' + (hasProf ? 'P1' : 'P0') + '|' + (isAdmin ? 'A' : 'U');
     const existing = document.getElementById('ah-vid-bar');
     if(existing && existing.dataset.sig === sig && mn.contains(existing)) return;
     if(existing) existing.remove();
@@ -2148,6 +2155,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         <button type="button" class="ah-vid-play" id="ah-vid-open-play">▶ شاهد الشرح</button>
         ${isAdmin ? '<button type="button" class="ah-vid-edit" id="ah-vid-open-edit">⬆ رفع / تعديل</button>' : ''}
         ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-login-adm" title="إضافة أو تعديل فيديو شاشة تسجيل الدخول">🔑 فيديو الدخول${hasLogin ? ' ✓' : ''}</button>` : ''}
+        ${isAdmin ? `<button type="button" class="ah-vid-login-adm" id="ah-vid-open-prof-adm" title="إضافة أو تعديل فيديو شرح الملف الشخصي">👤 فيديو الملف الشخصي${hasProf ? ' ✓' : ''}</button>` : ''}
       </div>
     `;
 
@@ -2163,7 +2171,41 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     if(ed) ed.addEventListener('click', ()=>openModal(info.key, info.title, true));
     const lgAdm = bar.querySelector('#ah-vid-open-login-adm');
     if(lgAdm) lgAdm.addEventListener('click', ()=>openModal('login', 'طريقة الدخول للموقع', true));
+    const prAdm = bar.querySelector('#ah-vid-open-prof-adm');
+    if(prAdm) prAdm.addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', true));
     lastRenderSig = sig;
+  }
+
+  function injectProfileVideoBtns(){
+    const hasProf = hasVideoFor('profile');
+    if(!hasProf && !isAdmin) return;
+
+    // A) Inside «من فضلك أكمل ملفك الشخصي» banner (next to button[data-a="pcb"])
+    const pcb = document.querySelector('button[data-a="pcb"]');
+    if(pcb && pcb.parentNode && !pcb.parentNode.querySelector('#ah-vid-pcb-btn')){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'ah-vid-pcb-btn';
+      b.className = 'ah-vid-prof-btn';
+      b.textContent = '🎬 شاهد شرح تعبئة الملف';
+      b.addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', false));
+      pcb.insertAdjacentElement('afterend', b);
+    }
+
+    // B) Inside Profile edit form (above the image input labeled «صورة الملف الشخصي»)
+    const imgInput = document.querySelector('form input[type="file"][name="img"]');
+    if(imgInput){
+      const lbl = imgInput.closest('label');
+      const form = imgInput.closest('form');
+      if(lbl && form && (lbl.textContent || '').includes('صورة الملف الشخصي') && !form.querySelector('#ah-vid-prof-top')){
+        const box = document.createElement('div');
+        box.id = 'ah-vid-prof-top';
+        box.className = 'ah-vid-prof-top';
+        box.innerHTML = '<span>🎬 محتار ماذا تعبئ؟ شاهد الشرح السريع</span><button type="button" class="ah-vid-play" id="ah-vid-prof-play">▶ شاهد الشرح</button>';
+        box.querySelector('#ah-vid-prof-play').addEventListener('click', ()=>openModal('profile', 'شرح تعبئة الملف الشخصي', false));
+        form.insertBefore(box, form.firstChild);
+      }
+    }
   }
 
   function injectLoginBtn(){
@@ -2188,6 +2230,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
         linkMap = (d && d.tabVideos && typeof d.tabVideos === 'object') ? d.tabVideos : {};
         lastRenderSig = '';
         injectTabBar();
+        injectProfileVideoBtns();
       }, ()=>{});
     }catch(e){}
   }
@@ -2244,15 +2287,25 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
     progWrap.hidden = false;
     progBar.style.width = '5%';
     setMsg('جاري قراءة الفيديو...', '');
+    let failStep = 'قراءة الملف';
     try{
       const buf = new Uint8Array(await file.arrayBuffer());
       const totalChunks = Math.ceil(buf.length / CHUNK_SIZE);
       for(let i=0;i<totalChunks;i++){
+        const chunkId = activeKey + '_' + i;
+        failStep = `vidchunks/${chunkId}`;
         setMsg(`جاري رفع الفيديو: جزء ${i+1} من ${totalChunks}...`, '');
         const slice = buf.subarray(i * CHUNK_SIZE, Math.min(buf.length, (i+1) * CHUNK_SIZE));
-        await setDoc(doc(fs, 'vidchunks', activeKey + '_' + i), { d: bytesToBase64(slice), i });
+        const b64 = bytesToBase64(slice);
+        try{
+          await setDoc(doc(fs, 'vidchunks', chunkId), { d: b64, i });
+        }catch(chunkErr){
+          await new Promise(r=>setTimeout(r, 600));
+          await setDoc(doc(fs, 'vidchunks', chunkId), { d: b64, i });
+        }
         progBar.style.width = Math.round(((i+1)/totalChunks) * 90) + '%';
       }
+      failStep = `vidmeta/${activeKey}`;
       const meta = { chunks: totalChunks, mime: file.type || 'video/mp4', size: file.size, name: file.name, at: Date.now() };
       await setDoc(doc(fs, 'vidmeta', activeKey), meta);
       progBar.style.width = '100%';
@@ -2263,12 +2316,14 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
       injectTabBar();
       await renderStageFor(activeKey);
     }catch(e){
-      const code = e && e.code || '';
+      const code = (e && e.code) || 'error';
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      const detail = `[${failStep} | ${code} | ${mb}MB]`;
       if(code === 'permission-denied' || String(e && e.message || '').includes('permission')){
-        setMsg('قواعد Firebase الحالية تمنع الرفع المباشر (vidmeta/vidchunks). اضغط الزر بالأسفل لنسخ القواعد ولصقها مرة واحدة داخل Firebase Console ← Firestore Database ← Rules ← Publish.', 'err');
+        setMsg(`رفضت قواعد Firebase الرفع عند ${detail}. اضغط الزر بالأسفل لنسخ القواعد ولصقها داخل Firebase Console ← Firestore Database ← Rules ← Publish.`, 'err');
         copyRulesBtn.hidden = false;
       }else{
-        setMsg('تعذّر الرفع: ' + (e && e.message || e), 'err');
+        setMsg(`تعذّر الرفع عند ${detail}: ` + (e && e.message || e), 'err');
       }
       progWrap.hidden = true;
     }finally{
@@ -2316,13 +2371,15 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, onSnapshot }
   subscribeSettings();
   injectLoginBtn();
   injectTabBar();
+  injectProfileVideoBtns();
 
-  const mo = new MutationObserver(()=>{ injectTabBar(); injectLoginBtn(); });
+  const mo = new MutationObserver(()=>{ injectTabBar(); injectLoginBtn(); injectProfileVideoBtns(); });
   const appEl = document.getElementById('app');
   const mnEl = document.getElementById('mn');
   const nvEl = document.getElementById('nv');
   if(appEl) mo.observe(appEl, { attributes: true, attributeFilter: ['hidden'] });
-  if(mnEl) mo.observe(mnEl, { childList: true });
+  if(mnEl) mo.observe(mnEl, { childList: true, subtree: true });
+  mo.observe(document.body, { childList: true, subtree: true });
   if(nvEl) mo.observe(nvEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
