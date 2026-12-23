@@ -1273,7 +1273,7 @@ else if(a=='rp'){const v=$('#rt').value,o=$('#ori').value;if(v=='tree'&&!selIds(
 /* التقارير والإحصائيات */
 let SG={A:new Map(),B:new Map(),xA:new Set(),xB:new Set(),ack:false,mode:'both',refG:'B',age:16,ref:new Date().getFullYear(),alive:true,sort:'total',dir:'desc',qA:'',qB:'',res:null};
 const LVN={none:'عدم السماح',view:'المشاهدة فقط',work:'المشاهدة والعمل',manage:'إدارة التقارير (دون منح الصلاحيات)'};
-const SL=()=>!S||S.guest?0:S.role=='admin'?3:S.role!='sup'?0:({view:1,work:2,manage:3})[S.stats]||0;
+function SL(){return !S||S.guest?0:S.role=='admin'?3:S.role!='sup'?0:({view:1,work:2,manage:3})[S.stats]||0;}
 const sPool=()=>{if(!S||S.role=='admin'||!(S.scope||[]).length)return db.persons;const z=new Set();S.scope.forEach(id=>{if(P(id)){z.add(id);desc(id).forEach(x=>z.add(x))}});return db.persons.filter(p=>z.has(p.id))};
 const nf=x=>String(Math.round(x*100)/100);
 const SBN=['محمد صالح علي أبوهربيد','ذيب محمد إسماعيل أبوهربيد','يوسف صالح علي أبوهربيد','عبدالله إبراهيم سالم أبوهربيد','عثمان خليل محمد أبوهربيد','محمد إبراهيم محمود أبوهربيد','محمود إبراهيم محمود أبوهربيد','محمد حسن أحمد أبوهربيد'];
